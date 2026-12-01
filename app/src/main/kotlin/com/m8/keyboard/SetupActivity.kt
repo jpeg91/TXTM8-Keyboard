@@ -420,6 +420,18 @@ class SetupActivity : ThemedScreen() {
         if (look.tapEffect != null) addEffectAmountControl(lookCard)
         lookCard.addView(label("Typing pulse"))
         addPulseControls(lookCard)
+        addChoice(
+            lookCard, "Animation smoothness", KeyboardSettings.KEY_FRAME_RATE,
+            listOf("Smooth (60 frames a second)", "Balanced (30)", "Battery saver (24)"),
+            listOf(AnimationClock.FPS_SMOOTH, AnimationClock.FPS_BALANCED, AnimationClock.FPS_SAVER),
+            AnimationClock.FPS_SMOOTH,
+            note = "Lower settings use less processor and battery on slower devices, but animations look less smooth.",
+        )
+        addToggle(
+            lookCard, "Reduce animations", KeyboardSettings.KEY_REDUCE_ANIMATIONS, false,
+            note = "Turns off the animated backgrounds, overlays, twinkling stars and tap animations, which helps on slower " +
+                "devices. The typing pulse and blinking cursor stay (the pulse has its own switch above).",
+        )
 
         for ((name, heading) in anchors) {
             jumpRow.addView(
@@ -613,7 +625,6 @@ class SetupActivity : ThemedScreen() {
                     KeyStyle.TICKET -> notes.add("betting slip")
                     KeyStyle.SPEECH -> notes.add("speech bubble")
                     KeyStyle.GOTHIC -> notes.add("gothic arch")
-                    KeyStyle.CLAY -> notes.add("clay")
                     KeyStyle.MENU -> notes.add("game menu")
                     KeyStyle.SHELL -> notes.add("moulded buttons")
                     KeyStyle.PLAYER -> notes.add("player buttons")
@@ -633,7 +644,6 @@ class SetupActivity : ThemedScreen() {
                 if (theme.backgroundBottom != 0) notes.add("gradient")
                 if (theme.backdrop == Backdrop.HEARTS) notes.add("hearts")
                 if (theme.backdrop == Backdrop.STRIPES) notes.add("stripes")
-                if (theme.stripStyle == StripStyle.PIXEL_SCREEN) notes.add("pixel screen")
                 if (theme.stripStyle == StripStyle.WINDOW) notes.add("menu window")
                 if (theme.stripStyle == StripStyle.HANDHELD_SCREEN) notes.add("handheld screen")
                 if (theme.stripStyle == StripStyle.SPECTRUM_PAPER) notes.add("rainbow paper")

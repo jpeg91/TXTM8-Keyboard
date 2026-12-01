@@ -152,9 +152,6 @@ enum class KeyStyle {
     /** A tall key with a pointed gothic arch for its top and a fine line of tracery inside it, like Fallen. */
     GOTHIC,
 
-    /** A lump of modelling clay with a hand-pressed outline, a highlight and a thumbprint, like the Primus videos. */
-    CLAY,
-
     /** A square metal player button with a light and dark bevel and, on action keys, a small lamp, like Winamp's transport buttons. */
     PLAYER,
 
@@ -293,9 +290,6 @@ enum class AmbientKind {
 
     /** Four greyhounds in coloured jackets racing across the lower half. Meant to be drawn over the keys ([KeyboardTheme.overlay]). */
     DOGS,
-
-    /** Stop-motion clay: lumpy blobs drifting about that are re-modelled a little every few frames. */
-    CLAYMATION,
 
     /** A still halftone screen: staggered dots that grow from nothing at one corner to nearly touching at the other. */
     HALFTONE,
@@ -724,8 +718,13 @@ class AmbientBackground(
     private val fire: DoomFire? = if (kind == AmbientKind.FIRE) DoomFire(density, colours) else null
     private val pipBoy: PipBoyScreen? = if (kind == AmbientKind.PIPBOY) PipBoyScreen(density, colours) else null
 
-    // Lines of text for the scrolling kind, made once.
+    // Lines of text for the scrolling kind, made once, and drawn once into one tall strip (see drawScroll).
     private val scrollLines: Array<String> = if (kind == AmbientKind.SCROLL) Array(SCROLL_LINES) { scrollText(it) } else emptyArray()
+    private var scrollStrip: Bitmap? = null
+    private var scrollRows = 0
+    private var scrollLineW = 0f
+    private val scrollSrc = Rect()
+    private val scrollDst = RectF()
 
     // The three drawings of the Memphis kind, each drawn once into a bitmap and then just blitted (see drawMemphis).
     private val memphisFrames = arrayOfNulls<Bitmap>(3)
@@ -766,7 +765,6 @@ class AmbientBackground(
         AmbientKind.FEATHERS -> 60L
         AmbientKind.TURF -> 1000L
         AmbientKind.DOGS -> 50L
-        AmbientKind.CLAYMATION -> 80L
         AmbientKind.HALFTONE -> 1000L
         AmbientKind.PULSAR -> 1000L
         AmbientKind.VHS -> 60L
@@ -788,6 +786,9 @@ class AmbientBackground(
 
     /** Lets go of the cached Memphis drawings (when the keyboard is hidden or resized); they are redrawn when next needed. */
     private fun releaseMemphisFrames() {
+        fire?.release()
+        scrollStrip?.recycle()
+        scrollStrip = null
         chevShaders = arrayOfNulls(0)
         chevTiles.forEach { it?.recycle() }
         chevTiles = arrayOfNulls(0)
@@ -874,7 +875,6 @@ class AmbientBackground(
             AmbientKind.CATHEDRAL -> MusicAmbient.cathedral(canvas, paint, path, w, h, frame, density, colours)
             AmbientKind.FEATHERS -> MusicAmbient.feathers(canvas, paint, w, h, frame, density, colours)
             AmbientKind.DOGS -> MusicAmbient.dogs(canvas, paint, path, w, h, frame, density, colours)
-            AmbientKind.CLAYMATION -> MusicAmbient.claymation(canvas, paint, path, w, h, frame, density, colours)
             AmbientKind.TURF -> {
                 animating = false
                 MusicAmbient.turf(canvas, paint, w, h, density, colours)
@@ -1309,18 +1309,39 @@ class AmbientBackground(
         return sb.toString()
     }
 
-    /** [colours]: the text colours, used in turn row by row (ARGB: the alpha is how strong the lines are). */
+    /**
+     * [colours]: the text colours, used in turn row by row (ARGB: the alpha is how strong the lines are).
+     *
+     * Every row of text is drawn once into one tall alpha-only bitmap (the strip), and each frame just slides a piece of
+     * it across, tinted with the row's colour. Before, every frame laid out about 80 long strings of text.
+     */
     private fun drawScroll(canvas: Canvas, w: Float, h: Float, frame: Int) {
         val d = density
         val size = 10.5f * d
         val rowH = 13f * d
         paint.style = Paint.Style.FILL
-        paint.textSize = size
-        val charW = paint.measureText("0")
         val rows = minOf((h / rowH).toInt() + 1, scrollLines.size)
+        var strip = scrollStrip
+        if (strip == null || scrollRows != rows) {
+            strip?.recycle()
+            paint.textSize = size
+            val charW = paint.measureText("0")
+            val lineW = charW * scrollLines[0].length // every line has the same length
+            val stripW = kotlin.math.ceil(lineW).toInt().coerceAtLeast(1)
+            val stripH = kotlin.math.ceil(rows * rowH).toInt().coerceAtLeast(1)
+            strip = Bitmap.createBitmap(stripW, stripH, Bitmap.Config.ALPHA_8)
+            val into = Canvas(strip)
+            paint.color = 0xFF000000.toInt()
+            paint.shader = null
+            for (r in 0 until rows) into.drawText(scrollLines[r], 0f, r * rowH + size, paint)
+            scrollStrip = strip
+            scrollRows = rows
+            scrollLineW = lineW
+        }
+        paint.isFilterBitmap = false
+        val total = scrollLineW
+        val bandH = kotlin.math.ceil(rowH).toInt()
         for (r in 0 until rows) {
-            val line = scrollLines[r]
-            val total = charW * line.length
             val speed = (0.8f + (hash3(r, 5, 1) % 6) * 0.45f) * d
             val off = (frame * speed) % total
             val colour = col(r)
@@ -1328,14 +1349,17 @@ class AmbientBackground(
             val glitch = hash3(r, frame / 3, 4) % 17 == 0
             paint.color = colour
             paint.alpha = if (glitch) 255 else base
-            val y = r * rowH + size
-            if (r % 2 == 0) {
-                canvas.drawText(line, -off, y, paint)
-                canvas.drawText(line, total - off, y, paint)
-            } else {
-                canvas.drawText(line, off - total, y, paint)
-                canvas.drawText(line, off, y, paint)
-            }
+            // The rows were drawn rowH apart, so each one's piece of the strip starts there.
+            val srcTop = kotlin.math.floor(r * rowH).toInt()
+            scrollSrc.set(0, srcTop, strip.width, minOf(srcTop + bandH, strip.height))
+            val top = srcTop.toFloat()
+            // Two copies side by side wrap the line round: one starts at the offset and the other follows (or precedes) it.
+            val first = if (r % 2 == 0) -off else off - total
+            val second = if (r % 2 == 0) total - off else off
+            scrollDst.set(Math.round(first).toFloat(), top, Math.round(first).toFloat() + strip.width, top + scrollSrc.height())
+            canvas.drawBitmap(strip, scrollSrc, scrollDst, paint)
+            scrollDst.set(Math.round(second).toFloat(), top, Math.round(second).toFloat() + strip.width, top + scrollSrc.height())
+            canvas.drawBitmap(strip, scrollSrc, scrollDst, paint)
         }
         // The odd bar of glitch.
         paint.alpha = 255

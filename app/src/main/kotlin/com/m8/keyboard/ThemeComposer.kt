@@ -29,7 +29,7 @@ object ThemeComposer {
         KeyStyle.BACKLIT, KeyStyle.BUBBLE, KeyStyle.UNDERGLOW, KeyStyle.PETAL, KeyStyle.DISH, KeyStyle.PLATE,
         KeyStyle.ETCHED, KeyStyle.MOULDED, KeyStyle.RIVETED, KeyStyle.WINDOW, KeyStyle.PHOSPHOR, KeyStyle.DECO,
         KeyStyle.TERRAIN, KeyStyle.CHECKER, KeyStyle.BLOCK, KeyStyle.SCRATCHED, KeyStyle.STITCH, KeyStyle.TICKET,
-        KeyStyle.SPEECH, KeyStyle.GOTHIC, KeyStyle.CLAY, KeyStyle.MENU, KeyStyle.SHELL, KeyStyle.GLOWLINE,
+        KeyStyle.SPEECH, KeyStyle.GOTHIC, KeyStyle.MENU, KeyStyle.SHELL, KeyStyle.GLOWLINE,
         KeyStyle.TEXTBOX, KeyStyle.FRETTED, KeyStyle.RIBBED, KeyStyle.TILE, KeyStyle.MAZE,
     )
     private val SHADOWED = setOf(
@@ -107,7 +107,6 @@ object ThemeComposer {
             candidateFont = font?.candidateFont ?: CandidateFont.NORMAL,
             candidateStyle = keys?.candidateStyle,
             shoutLabels = font?.shoutLabels ?: false,
-            rainbowLetters = c.rainbowLetters,
             backgroundBottom = backgroundBottom,
             squareKeys = keys?.squareKeys ?: false,
             tapEffect = animation?.tapEffect,

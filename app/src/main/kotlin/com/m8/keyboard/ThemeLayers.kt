@@ -21,14 +21,23 @@ import android.view.ViewGroup
 class ThemeLayers(host: ViewGroup, theme: KeyboardTheme, settings: KeyboardSettings) {
     private val density = host.resources.displayMetrics.density
     private val tracker = KeyTracker(host)
-    private val tapEffect: TapEffectDrawable? = theme.tapEffectDrawable(host, settings)
+
+    // "Reduce animations" leaves out the heavy layers (the background animation, overlay, stars and tap animation).
+    // The typing pulse and the blinking cursor are light, so they stay.
+    private val reduce = settings.reduceAnimations
+    private val tapEffect: TapEffectDrawable? = if (reduce) null else theme.tapEffectDrawable(host, settings)
     private val cursor: KeyCursorDrawable? = theme.cursorDrawable(tracker, density)
-    private val overlay: Drawable? = theme.overlayDrawable(host, settings.effectAmount)
-    private val stars: GlitterTwinkleDrawable? = if (theme.stars) theme.twinkleDrawable(host, settings) else null
+    private val overlay: Drawable? = if (reduce) null else theme.overlayDrawable(host, settings.effectAmount)
+    private val stars: GlitterTwinkleDrawable? = if (theme.stars && !reduce) theme.twinkleDrawable(host, settings) else null
+
+    init {
+        // Every animated layer shares one clock; this is the frame rate it runs at.
+        AnimationClock.setFrameRate(settings.frameRate)
+    }
 
     /** The view's background: the theme's backdrop, with the typing pulse on top. */
     val background: Drawable = PulseBackground(
-        theme.backgroundDrawable(host, animated = true, effectAmount = settings.effectAmount),
+        theme.backgroundDrawable(host, animated = !reduce, effectAmount = settings.effectAmount),
         if (theme.pulseColour != 0) theme.pulseColour else theme.accent,
         settings.pulseStrength,
     )

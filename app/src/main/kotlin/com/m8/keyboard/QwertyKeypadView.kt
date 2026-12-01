@@ -130,7 +130,6 @@ class QwertyKeypadView(
             val leftFrac = if (first) pad / weight else 0f
             val rightFrac = if (last) pad / weight else 0f
             val keyColour = when {
-                theme.rainbowLetters && isLetter -> gbaKeyColour(ch)
                 isLetter -> theme.keyCycle?.let { it[(ch.lowercaseChar() - 'a').mod(it.size)] }
                 else -> theme.keyCycle?.let { it[ch.code.mod(it.size)] } // symbols and digits take the colours too
             }
@@ -257,14 +256,6 @@ class QwertyKeypadView(
         LinearLayout.LayoutParams(0, dp(settings.keyHeightDp + 2 * GAP_Y_DP)).apply {
             this.weight = weight
         }
-
-    /** GBA letter caps use the same vivid pixel palette as the candidate display. */
-    private fun gbaKeyColour(ch: Char): Int = when (ch.lowercaseChar()) {
-        'a' -> GBA_PIXEL_COLOURS[0] // A: red
-        's' -> GBA_PIXEL_COLOURS[1] // S: yellow
-        'd' -> GBA_PIXEL_COLOURS[3] // D: blue
-        else -> GBA_PIXEL_COLOURS[(ch.lowercaseChar() - 'a').coerceAtLeast(0) % GBA_PIXEL_COLOURS.size]
-    }
 
     /**
      * [leftFrac]/[rightFrac] shift the drawn shape inwards for the wide end keys of indented rows;

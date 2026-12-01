@@ -50,8 +50,6 @@ class KeyboardTheme(
     val candidateStyle: CandidateStyle? = null,
     /** Capital-letter labels ("SPACE", "NEXT") for the themes that shout. */
     val shoutLabels: Boolean = false,
-    /** Digit legends and QWERTY keys in the bright Game Boy Advance colours. */
-    val rainbowLetters: Boolean = false,
     /** When not 0, the background fades from [background] at the top to this colour at the bottom. */
     val backgroundBottom: Int = 0,
     /** Square corners on the keys (and on the settings screens' buttons), whatever the key style. */

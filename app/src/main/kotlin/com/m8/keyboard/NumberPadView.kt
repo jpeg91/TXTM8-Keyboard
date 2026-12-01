@@ -319,26 +319,15 @@ class NumberPadView(
         else -> twoLine(
             k.toString(),
             KeypadMap.keyLetters.getValue(k).let { if (upperLetters) it.uppercase() else it },
-            if (theme.rainbowLetters) gbaLetterColour(k) else null,
         )
     }
 
-    private fun twoLine(big: String, small: String, smallColour: Int? = null): CharSequence {
+    private fun twoLine(big: String, small: String): CharSequence {
         if (small.isEmpty()) return big
         val s = SpannableString("$big\n$small")
         s.setSpan(RelativeSizeSpan(0.55f), big.length + 1, s.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-        s.setSpan(ForegroundColorSpan(smallColour ?: theme.keySub), big.length + 1, s.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        s.setSpan(ForegroundColorSpan(theme.keySub), big.length + 1, s.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
         return s
-    }
-
-    /** Bright GBA letter legends; yellow is deliberately excluded for contrast. */
-    private fun gbaLetterColour(key: Char): Int = when (key) {
-        '2', '5' -> GBA_PIXEL_COLOURS[0] // pink-red
-        '3', '6' -> GBA_PIXEL_COLOURS[2] // mint
-        '4', '7' -> GBA_PIXEL_COLOURS[3] // blue
-        '8' -> GBA_PIXEL_COLOURS[4] // violet
-        '9' -> GBA_PIXEL_COLOURS[5] // orange
-        else -> GBA_PIXEL_COLOURS[0]
     }
 
     private fun makeKey(

@@ -1,6 +1,7 @@
 // app/src/main/kotlin/com/m8/keyboard/GameEffects.kt
 package com.m8.keyboard
 
+import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.LinearGradient
 import android.graphics.Paint
@@ -54,6 +55,13 @@ internal class DoomFire(private val density: Float, colours: IntArray) {
     private var lastFrame = Int.MIN_VALUE
     private var sizedFor = 0f
 
+    // The flames are written into a tiny bitmap, one pixel per heat cell, and drawn scaled up in a single call.
+    // (Before, every cell was its own drawRect on every frame: over a thousand calls.)
+    private var image: Bitmap? = null
+    private var pixels = IntArray(0)
+    private val target = RectF()
+    private var dirty = true
+
     init {
         val stops = if (colours.size >= 2) colours else intArrayOf(0xFF8B0000.toInt(), 0xFFD75F00.toInt(), 0xFFC79B2B.toInt())
         for (i in 1 until levels) {
@@ -71,6 +79,8 @@ internal class DoomFire(private val density: Float, colours: IntArray) {
         cols = ceil(w / cell).toInt() + 1
         rows = max(3, ceil(h * 0.42f / cell).toInt())
         heat = IntArray(cols * rows)
+        release()
+        pixels = IntArray(cols * rows)
         for (x in 0 until cols) heat[(rows - 1) * cols + x] = levels - 1
         sizedFor = w * 31f + h
         // Run it for a while so the first frame already has flames.
@@ -94,24 +104,41 @@ internal class DoomFire(private val density: Float, colours: IntArray) {
         }
     }
 
+    /** Lets go of the bitmap (the keyboard is hidden or resized); it is made again when next needed. */
+    fun release() {
+        image?.recycle()
+        image = null
+        dirty = true
+    }
+
     fun draw(canvas: Canvas, w: Float, h: Float, frame: Int) {
         if (heat.isEmpty() || sizedFor != w * 31f + h) resize(w, h)
         if (frame != lastFrame) {
             step(frame)
             lastFrame = frame
+            dirty = true
+        }
+        var bitmap = image
+        if (bitmap == null) {
+            bitmap = Bitmap.createBitmap(cols, rows, Bitmap.Config.ARGB_8888)
+            image = bitmap
+            dirty = true
+        }
+        // The flames only change when the frame does; other layers redrawing the keyboard just redraw the same picture.
+        if (dirty) {
+            for (i in heat.indices) {
+                val level = heat[i]
+                pixels[i] = if (level <= 0) 0 else ramp[min(level, levels - 1)]
+            }
+            bitmap.setPixels(pixels, 0, cols, 0, 0, cols, rows)
+            dirty = false
         }
         val top = h - rows * cell
+        target.set(0f, top, cols * cell, top + rows * cell)
         paint.style = Paint.Style.FILL
-        for (y in 0 until rows) {
-            for (x in 0 until cols) {
-                val level = heat[y * cols + x]
-                if (level <= 0) continue
-                paint.color = ramp[min(level, levels - 1)]
-                val px = x * cell
-                val py = top + y * cell
-                canvas.drawRect(px, py, px + cell, py + cell, paint)
-            }
-        }
+        paint.color = 0xFFFFFFFF.toInt()
+        paint.isFilterBitmap = false // keep the cells square-edged, as the rectangles were
+        canvas.drawBitmap(bitmap, null, target, paint)
     }
 }
 
@@ -125,6 +152,10 @@ internal class PipBoyScreen(private val density: Float, private val colours: Int
     private var vignette: Shader? = null
     private var vw = 0f
     private var vh = 0f
+
+    // The rolling band's two gradients are drawn at the origin and moved into place, so they are made only once.
+    private var bandIn: Shader? = null
+    private var bandOut: Shader? = null
 
     fun draw(canvas: Canvas, w: Float, h: Float, frame: Int) {
         val d = density
@@ -145,10 +176,21 @@ internal class PipBoyScreen(private val density: Float, private val colours: Int
         val period = h + band * 2f
         val top = (frame * 2.4f * d) % period - band
         val bandColour = colourAt(colours, 1, 0x2A1AFF80)
-        paint.shader = LinearGradient(0f, top, 0f, top + band / 2f, withAlpha(bandColour, 0), bandColour, Shader.TileMode.CLAMP)
-        canvas.drawRect(0f, top, w, top + band / 2f, paint)
-        paint.shader = LinearGradient(0f, top + band / 2f, 0f, top + band, bandColour, withAlpha(bandColour, 0), Shader.TileMode.CLAMP)
-        canvas.drawRect(0f, top + band / 2f, w, top + band, paint)
+        var fadeIn = bandIn
+        var fadeOut = bandOut
+        if (fadeIn == null || fadeOut == null) {
+            fadeIn = LinearGradient(0f, 0f, 0f, band / 2f, withAlpha(bandColour, 0), bandColour, Shader.TileMode.CLAMP)
+            fadeOut = LinearGradient(0f, band / 2f, 0f, band, bandColour, withAlpha(bandColour, 0), Shader.TileMode.CLAMP)
+            bandIn = fadeIn
+            bandOut = fadeOut
+        }
+        canvas.save()
+        canvas.translate(0f, top)
+        paint.shader = fadeIn
+        canvas.drawRect(0f, 0f, w, band / 2f, paint)
+        paint.shader = fadeOut
+        canvas.drawRect(0f, band / 2f, w, band, paint)
+        canvas.restore()
         paint.shader = null
 
         // A flicker: now and then the whole glass brightens for a frame.
@@ -177,6 +219,10 @@ internal class PipBoyScreen(private val density: Float, private val colours: Int
 
 /** The scenery drawn for the other game backgrounds. Each function draws one frame and leaves [paint] clean. */
 internal object GameAmbient {
+    // Sunset's two gradients only change when the keyboard is resized, so they are kept between frames.
+    private val sunGradient = CachedVerticalGradient()
+    private val glowGradient = CachedVerticalGradient()
+
     /**
      * Vice City at dusk: a striped neon sun sinking into the sea, its reflection shimmering in bars below the
      * horizon, and a palm tree at each side swaying slightly. [colours]: 0 the top of the sun, 1 its bottom,
@@ -207,7 +253,7 @@ internal object GameAmbient {
         val cy = horizon - r * 0.55f
         // A shader is drawn at the paint's own alpha, so the paint is made opaque first (the stars leave it translucent).
         paint.color = 0xFFFFFFFF.toInt()
-        paint.shader = LinearGradient(0f, cy - r, 0f, horizon, sunTop, sunBottom, Shader.TileMode.CLAMP)
+        paint.shader = sunGradient.get(cy - r, horizon, sunTop, sunBottom)
         canvas.save()
         path.reset()
         path.addCircle(cx, cy, r, Path.Direction.CW)
@@ -229,7 +275,7 @@ internal object GameAmbient {
 
         // The glow along the horizon, steady, and the horizon line.
         paint.color = 0xFFFFFFFF.toInt()
-        paint.shader = LinearGradient(0f, horizon - 26f * d, 0f, horizon, withAlpha(glow, 0), withAlpha(glow, 0x60), Shader.TileMode.CLAMP)
+        paint.shader = glowGradient.get(horizon - 26f * d, horizon, withAlpha(glow, 0), withAlpha(glow, 0x60))
         canvas.drawRect(0f, horizon - 26f * d, w, horizon, paint)
         paint.shader = null
         paint.color = withAlpha(glow, 0xB0)

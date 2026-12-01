@@ -10,9 +10,9 @@ import android.os.SystemClock
  *
  * Before, each layer ran its own timer, so a keyboard with a backdrop, stars and a cursor redrew the whole
  * background several times in every 100 ms, at slightly different moments. Now a layer says when it next needs
- * a frame ([request]) and the clock rounds that up to a fixed grid ([GRID_MS], about 24 frames a second). Every
- * layer that falls due on the same grid tick is invalidated together, from a single message, so Android draws
- * once for all of them instead of once each.
+ * a frame ([request]) and the clock rounds that up to a fixed grid (set by [setFrameRate]: 60 frames a second by
+ * default, or 30 or 24 to save power). Every layer that falls due on the same grid tick is invalidated together,
+ * from a single message, so Android draws once for all of them instead of once each.
  *
  * Layers still work out their own frame from the time ([SystemClock.uptimeMillis]) when they draw, so their
  * speed does not change: the grid only decides when a redraw happens, never how far an animation has moved.
@@ -20,8 +20,18 @@ import android.os.SystemClock
  * Everything runs on the main thread.
  */
 object AnimationClock {
-    /** The length of one tick in milliseconds. 42 ms is about 24 frames a second. */
-    const val GRID_MS = 42L
+    /** The frame rates the setting offers, fastest first. */
+    const val FPS_SMOOTH = 60
+    const val FPS_BALANCED = 30
+    const val FPS_SAVER = 24
+
+    /** The length of one tick in milliseconds: 17 ms at 60 frames a second, 33 at 30, 42 at 24. */
+    private var gridMs = 17L
+
+    /** Sets how many frames a second the animations may use (the "Animation smoothness" setting). */
+    fun setFrameRate(fps: Int) {
+        gridMs = Math.round(1000f / fps.coerceIn(10, 120)).toLong()
+    }
 
     private class Entry {
         var drawable: Drawable? = null
@@ -36,7 +46,7 @@ object AnimationClock {
     private val run = Runnable { fire() }
 
     /** The first grid tick at or after [uptime]. */
-    fun align(uptime: Long): Long = (uptime + GRID_MS - 1) / GRID_MS * GRID_MS
+    fun align(uptime: Long): Long = (uptime + gridMs - 1) / gridMs * gridMs
 
     /**
      * Asks for [drawable] to be invalidated at the first grid tick at or after [uptime] (a time on the

@@ -21,6 +21,8 @@ data class KeyboardSettings(
     val pulseIntensity: Int = 50, // 0..100
     val starDensity: Int = 50, // 0..100: how many twinkling stars appear (the twinkling-star themes)
     val effectAmount: Int = 50, // 0..100: how much appears when you tap (the tap-animation themes)
+    val frameRate: Int = AnimationClock.FPS_SMOOTH, // frames a second for the animations: 60, 30 or 24
+    val reduceAnimations: Boolean = false, // turns off the backdrop, overlay, stars and tap animations (the pulse stays)
     val nextWord: Boolean = true,
     val autoCap: Boolean = true,
     val doubleSpace: Boolean = true,
@@ -64,6 +66,8 @@ data class KeyboardSettings(
         const val KEY_PULSE_LEVEL = "pulse_level"
         const val KEY_STAR_DENSITY = "star_density"
         const val KEY_EFFECT_AMOUNT = "effect_amount"
+        const val KEY_FRAME_RATE = "frame_rate"
+        const val KEY_REDUCE_ANIMATIONS = "reduce_animations"
         const val KEY_NEXT_WORD = "next_word"
         const val KEY_AUTO_CAP = "auto_cap"
         const val KEY_DOUBLE_SPACE = "double_space"
@@ -251,6 +255,10 @@ data class KeyboardSettings(
                 pulseIntensity = p.getInt(KEY_PULSE_LEVEL, 50),
                 starDensity = p.getInt(KEY_STAR_DENSITY, 50).coerceIn(0, 100),
                 effectAmount = p.getInt(KEY_EFFECT_AMOUNT, 50).coerceIn(0, 100),
+                frameRate = p.getInt(KEY_FRAME_RATE, AnimationClock.FPS_SMOOTH).let {
+                    if (it == AnimationClock.FPS_BALANCED || it == AnimationClock.FPS_SAVER) it else AnimationClock.FPS_SMOOTH
+                },
+                reduceAnimations = p.getBoolean(KEY_REDUCE_ANIMATIONS, false),
                 nextWord = p.getBoolean(KEY_NEXT_WORD, true),
                 autoCap = p.getBoolean(KEY_AUTO_CAP, true),
                 doubleSpace = p.getBoolean(KEY_DOUBLE_SPACE, true),

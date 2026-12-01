@@ -200,59 +200,6 @@ class NokiaKeyDrawable(
     override fun getOpacity(): Int = PixelFormat.TRANSLUCENT
 }
 
-/** Shared bright pixel colours used by the Game Boy Advance theme. */
-internal val GBA_PIXEL_COLOURS = intArrayOf(
-    0xFFFF6B8A.toInt(), // pink-red
-    0xFFFFD45C.toInt(), // yellow
-    0xFF65D6C4.toInt(), // mint
-    0xFF78A7FF.toInt(), // blue
-    0xFFC58BFF.toInt(), // violet
-    0xFFFFA45C.toInt(), // orange
-)
-
-/** Small block-colour pixel pattern used behind the Game Boy Advance candidate strip. */
-class PixelScreenDrawable(
-    private val base: Int,
-    private val density: Float,
-) : Drawable() {
-    private val paint = Paint().apply { isAntiAlias = false }
-    private val pixels = GBA_PIXEL_COLOURS
-
-    override fun draw(canvas: Canvas) {
-        val b = bounds
-        paint.color = base
-        canvas.drawRect(b, paint)
-        val cell = 6f * density
-        val cols = (b.width() / cell).toInt().coerceAtLeast(1)
-        val rows = (b.height() / cell).toInt().coerceAtLeast(1)
-        for (y in 0 until rows) {
-            for (x in 0 until cols) {
-                // A fixed pattern keeps the tiny pixel-art blocks stable between redraws.
-                val n = (x * 7 + y * 11 + (x * y) % 5) % 13
-                if (n < 4) {
-                    paint.color = pixels[(x + y * 2) % pixels.size]
-                    val inset = cell * 0.12f
-                    canvas.drawRect(
-                        b.left + x * cell + inset,
-                        b.top + y * cell + inset,
-                        b.left + (x + 1) * cell - inset,
-                        b.top + (y + 1) * cell - inset,
-                        paint,
-                    )
-                }
-            }
-        }
-        // Dark translucent wash keeps candidate labels readable over the coloured pixels.
-        paint.color = 0x33201938
-        canvas.drawRect(b, paint)
-    }
-
-    override fun setAlpha(alpha: Int) { paint.alpha = alpha }
-    override fun setColorFilter(colorFilter: ColorFilter?) { paint.colorFilter = colorFilter }
-    @Suppress("OVERRIDE_DEPRECATION")
-    override fun getOpacity(): Int = PixelFormat.OPAQUE
-}
-
 /** The marker in front of a choice: a diamond, filled with the accent when picked. */
 class DiamondDrawable(
     private val selected: Boolean,
@@ -774,9 +721,6 @@ enum class TapEffectKind {
     /** A few particle tracks, as in a bubble-chamber photograph, that leave the tap, curl tighter and fade. */
     TRACK,
 
-    /** Lumps of modelling clay flung from the tap that move in jerky stop-motion steps. */
-    CLAY,
-
     /** A burst of coloured square sprites that fly out in eight directions in steps, and flicker out, like a handheld game. */
     PIXELS,
 
@@ -864,7 +808,6 @@ class TapEffectDrawable(
             TapEffectKind.COINS -> 1f
             TapEffectKind.STARBURST -> 1f
             TapEffectKind.TRACK -> 3f
-            TapEffectKind.CLAY -> 6f
             TapEffectKind.FEATHER -> 1f
             TapEffectKind.PIXELS -> 8f
             TapEffectKind.WINDOW -> 1f
@@ -1108,13 +1051,6 @@ class TapEffectDrawable(
                         bornAt = now, life = rnd(650f, 950f).toLong(),
                         colour = colour, phase = 0f, spin = 0f,
                     )
-                    TapEffectKind.CLAY -> Particle(
-                        x = x + rnd(-6f, 6f) * d, y = y,
-                        vx = rnd(-120f, 120f) * d, vy = -rnd(90f, 200f) * d,
-                        size = rnd(3f, 6f) * d,
-                        bornAt = now, life = rnd(800f, 1200f).toLong(),
-                        colour = colour, phase = rnd(0f, 6.28f), spin = 0f,
-                    )
                 },
             )
         }
@@ -1197,16 +1133,6 @@ class TapEffectDrawable(
                 TapEffectKind.SMILEYS -> DeviceTap.smiley(canvas, paint, p.x, p.y, p.size, t, p.phase, density, p.colour)
                 TapEffectKind.TETROMINO -> DeviceTap.tetromino(canvas, paint, p.x, p.y, p.phase.toInt(), t, density, p.colour)
                 TapEffectKind.DEBRIS -> DeviceTap.debris(canvas, paint, p.x, p.y, p.vx, p.vy, p.size, sec, t, p.colour, density)
-                TapEffectKind.CLAY -> {
-                    // Moves only eight times a second, like a stop-motion figure.
-                    val step = (sec * 8f).toInt()
-                    val frozen = step / 8f
-                    val gravity = 500f * density
-                    MusicTap.lump(
-                        canvas, paint, oval, p.x + p.vx * frozen, p.y + p.vy * frozen + 0.5f * gravity * frozen * frozen,
-                        p.size, step, (fade * 255f).toInt().coerceIn(0, 255), p.colour,
-                    )
-                }
             }
         }
         if (particles.isNotEmpty()) AnimationClock.request(this, now + 1) // next frame on the shared clock's grid
@@ -1608,7 +1534,6 @@ private fun KeyboardTheme.flatBackgroundDrawable(view: View): Drawable =
 fun KeyboardTheme.stripDrawable(density: Float): Drawable = when (stripStyle) {
     StripStyle.FLAT -> ColorDrawable(strip)
     StripStyle.PATTERN -> GlitterPatternDrawable(strip, density, stripMode = true)
-    StripStyle.PIXEL_SCREEN -> PixelScreenDrawable(strip, density)
     StripStyle.HANDHELD_SCREEN -> HandheldScreenDrawable(strip, border, density)
     StripStyle.LCD_PANEL -> LcdPanelDrawable(strip, deep, false, density)
     StripStyle.LCD_DIGITS -> LcdPanelDrawable(strip, deep, true, density)
@@ -1983,9 +1908,6 @@ fun KeyboardTheme.keyBackground(
             )
             KeyStyle.SHELL -> return framed(
                 ShellKeyDrawable(color, shadow, isPressed, gapXDp * density, gapYDp * density, density),
-            )
-            KeyStyle.CLAY -> return framed(
-                ClayKeyDrawable(color, border, isPressed, gapXDp * density, gapYDp * density, density),
             )
             KeyStyle.MENU -> return framed(
                 MenuKeyDrawable(color, border, isPressed, gapXDp * density, gapYDp * density, density),

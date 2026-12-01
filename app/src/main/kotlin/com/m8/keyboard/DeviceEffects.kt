@@ -13,6 +13,11 @@ private fun colourAt(colours: IntArray, i: Int, fallback: Int): Int =
 
 /** The ambient animations for the themes that copy a phone or a piece of software. Each is drawn by [AmbientBackground]. */
 internal object DeviceAmbient {
+    // The backlight band's gradient, kept between frames (see [backlight]).
+    private var bandGradient: Shader? = null
+    private var bandHalf = -1f
+    private var bandLight = 0
+
     /**
      * A keypad's backlight: a faint even glow over everything, and a soft band of brighter light that rolls up the keyboard
      * from the bottom to the top and then starts again, with a second, dimmer one a little behind it, like the keypad of a
@@ -27,17 +32,32 @@ internal object DeviceAmbient {
         paint.color = withAlpha(light, (strength * 0.22f).toInt())
         canvas.drawRect(0f, 0f, w, h, paint)
 
+        // The band's gradient is made once, centred on the origin, and moved into place. Its strength changes every
+        // frame, so that is applied as a scale on the paint's alpha (the paint already carries the glow's alpha, which
+        // scales the band as it always has).
+        val half = h * 0.28f
+        var gradient = bandGradient
+        if (gradient == null || bandHalf != half || bandLight != light) {
+            gradient = LinearGradient(
+                0f, -half, 0f, half,
+                intArrayOf(withAlpha(light, 0), withAlpha(light, strength.toInt()), withAlpha(light, 0)),
+                floatArrayOf(0f, 0.5f, 1f), Shader.TileMode.CLAMP,
+            )
+            bandGradient = gradient
+            bandHalf = half
+            bandLight = light
+        }
+        val glowAlpha = paint.alpha
         for (band in 0 until 2) {
             val progress = ((frame * 0.0065f + band * 0.37f) % 1.5f) - 0.25f
             val centre = h * (1f - progress)
-            val half = h * 0.28f
-            val alpha = (strength * (if (band == 0) 1f else 0.55f) * (0.75f + 0.25f * sin(frame * 0.05f + band))).toInt()
-            paint.shader = LinearGradient(
-                0f, centre - half, 0f, centre + half,
-                intArrayOf(withAlpha(light, 0), withAlpha(light, alpha), withAlpha(light, 0)),
-                floatArrayOf(0f, 0.5f, 1f), Shader.TileMode.CLAMP,
-            )
-            canvas.drawRect(0f, centre - half, w, centre + half, paint)
+            val scale = (if (band == 0) 1f else 0.55f) * (0.75f + 0.25f * sin(frame * 0.05f + band))
+            paint.alpha = (glowAlpha * scale).toInt().coerceIn(0, 255)
+            paint.shader = gradient
+            canvas.save()
+            canvas.translate(0f, centre)
+            canvas.drawRect(0f, -half, w, half, paint)
+            canvas.restore()
         }
         paint.shader = null
     }

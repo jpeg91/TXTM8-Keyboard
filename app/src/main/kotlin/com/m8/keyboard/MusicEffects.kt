@@ -42,6 +42,17 @@ private fun tidy(paint: Paint) {
 internal object MusicAmbient {
     private val oval = RectF()
 
+    // Shapes and gradients kept between frames. They only change when the keyboard is resized, so they are made then
+    // and reused instead of being rebuilt on every frame.
+    private val crossGlow = CachedRadialGradient()
+    private val moonGlow = CachedRadialGradient()
+    private val arch = Path()
+    private var archW = -1f
+    private var archH = -1f
+    private var archCx = 0f
+    private var archCy = 0f
+    private var archRadius = 0f
+
     /**
      * The Downward Spiral: two arms of a spiral turn slowly and breathe in and out, descending into the centre, with
      * the odd band of photocopier noise flickering across the screen. [colours]: 0 the thin arm, 1 the heavy arm
@@ -145,7 +156,7 @@ internal object MusicAmbient {
         val cx = w * 0.5f
         val cy = h * 0.5f
         paint.style = Paint.Style.FILL
-        paint.shader = RadialGradient(cx, cy, h * 0.7f, glow, withAlpha(glow, 0), Shader.TileMode.CLAMP)
+        paint.shader = crossGlow.get(cx, cy, h * 0.7f, glow, withAlpha(glow, 0))
         canvas.drawRect(0f, 0f, w, h, paint)
         paint.shader = null
 
@@ -331,9 +342,11 @@ internal object MusicAmbient {
         val pulse = 0.85f + 0.15f * sin(frame * 0.06f)
 
         paint.style = Paint.Style.FILL
-        paint.shader = RadialGradient(
-            cx, cy, radius * 1.9f, withAlpha(moon, ((moon ushr 24) * pulse).toInt()), withAlpha(moon, 0), Shader.TileMode.CLAMP,
-        )
+        // The glow is kept at full strength and the pulse is applied as the paint's alpha, which scales the whole
+        // gradient the same way, so the gradient does not have to be rebuilt every frame.
+        paint.color = 0xFFFFFFFF.toInt()
+        paint.alpha = (pulse * 255f).toInt().coerceIn(0, 255)
+        paint.shader = moonGlow.get(cx, cy, radius * 1.9f, moon, withAlpha(moon, 0))
         canvas.drawRect(0f, 0f, w, h, paint)
         paint.shader = null
 
@@ -357,14 +370,22 @@ internal object MusicAmbient {
         paint.strokeJoin = Paint.Join.ROUND
         paint.color = stone
         paint.strokeWidth = 3f * d
-        val archW = radius * 1.35f
-        path.reset()
-        path.moveTo(cx - archW, h)
-        path.lineTo(cx - archW, cy + radius * 0.4f)
-        path.quadTo(cx - archW, cy - radius * 1.1f, cx, cy - radius * 1.55f)
-        path.quadTo(cx + archW, cy - radius * 1.1f, cx + archW, cy + radius * 0.4f)
-        path.lineTo(cx + archW, h)
-        canvas.drawPath(path, paint)
+        // The arch never moves, so its path is built again only when the size changes.
+        if (archW != w || archH != h || archCx != cx || archCy != cy || archRadius != radius) {
+            val half = radius * 1.35f
+            arch.reset()
+            arch.moveTo(cx - half, h)
+            arch.lineTo(cx - half, cy + radius * 0.4f)
+            arch.quadTo(cx - half, cy - radius * 1.1f, cx, cy - radius * 1.55f)
+            arch.quadTo(cx + half, cy - radius * 1.1f, cx + half, cy + radius * 0.4f)
+            arch.lineTo(cx + half, h)
+            archW = w
+            archH = h
+            archCx = cx
+            archCy = cy
+            archRadius = radius
+        }
+        canvas.drawPath(arch, paint)
         paint.strokeWidth = 2f * d
         canvas.drawCircle(cx, cy, radius, paint)
         canvas.drawCircle(cx, cy, radius * 0.8f, paint)
@@ -403,41 +424,6 @@ internal object MusicAmbient {
             val x = w * (0.05f + 0.9f * unit(i, 4, 61)) + sin(frame * 0.05f + i * 2.1f) * 14f * d
             val angle = sin(frame * 0.045f + i) * 40f + 20f * (i % 3 - 1)
             MusicTap.feather(canvas, paint, oval, x, y, size, angle, colourAt(colours, i, 0x80EFF3F6.toInt()), d)
-        }
-        tidy(paint)
-    }
-
-    /**
-     * Stop-motion clay, for Primus: lumpy blobs of clay that drift about the background and are re-modelled a little
-     * every few frames, so their outlines jerk the way a claymation does. [colours]: the blobs take them in turn
-     * (ARGB, so the alpha is how strong they are).
-     */
-    fun claymation(canvas: Canvas, paint: Paint, path: Path, w: Float, h: Float, frame: Int, d: Float, colours: IntArray) {
-        val step = frame / 4 // about three drawings a second
-        paint.style = Paint.Style.FILL
-        for (i in 0 until 9) {
-            val r = (22f + unit(i, 1, 71) * 26f) * d
-            val x = w * unit(i, 2, 71) + sin(step * 0.5f + i * 1.7f) * 6f * d
-            val y = h * unit(i, 3, 71) + cos(step * 0.4f + i * 2.3f) * 6f * d
-            val points = 11
-            path.reset()
-            for (k in 0 until points) {
-                val a = k * TWO_PI / points
-                val rr = r * (0.78f + 0.4f * unit(i * 31 + k, step, 72))
-                val px = x + cos(a) * rr
-                val py = y + sin(a) * rr
-                if (k == 0) path.moveTo(px, py) else path.lineTo(px, py)
-            }
-            path.close()
-            val colour = colourAt(colours, i, 0x55C48A31)
-            paint.color = colour
-            canvas.drawPath(path, paint)
-            // A thumbprint pressed into it.
-            paint.style = Paint.Style.STROKE
-            paint.strokeWidth = max(1f, 0.9f * d)
-            paint.color = withAlpha(0xFF000000.toInt(), (colour ushr 24) / 2)
-            for (k in 1..3) canvas.drawCircle(x - r * 0.15f, y + r * 0.1f, r * 0.12f * k, paint)
-            paint.style = Paint.Style.FILL
         }
         tidy(paint)
     }
@@ -633,26 +619,4 @@ internal object MusicTap {
         tidy(paint)
     }
 
-    /**
-     * A lump of clay flung from the tap. Like a stop-motion figure it only moves a few times a second: [step] is the
-     * frame it is on, and it squashes and stretches from one frame to the next. [oval] is scratch space.
-     */
-    fun lump(canvas: Canvas, paint: Paint, oval: RectF, x: Float, y: Float, radius: Float, step: Int, alpha: Int, colour: Int) {
-        val squash = if (step % 2 == 0) 1.18f else 0.85f
-        val rw = radius * squash
-        val rh = radius / squash
-        paint.style = Paint.Style.FILL
-        paint.color = withAlpha(darken(colour, 0.7f), alpha)
-        oval.set(x - rw, y - rh + radius * 0.2f, x + rw, y + rh + radius * 0.2f)
-        canvas.drawOval(oval, paint)
-        paint.color = withAlpha(colour, alpha)
-        oval.set(x - rw, y - rh, x + rw, y + rh)
-        canvas.drawOval(oval, paint)
-        paint.color = withAlpha(0xFFFFFFFF.toInt(), alpha / 3)
-        oval.set(x - rw * 0.6f, y - rh * 0.65f, x, y - rh * 0.1f)
-        canvas.drawOval(oval, paint)
-        paint.color = withAlpha(0xFF000000.toInt(), alpha / 4)
-        oval.set(x + rw * 0.05f, y + rh * 0.05f, x + rw * 0.5f, y + rh * 0.45f)
-        canvas.drawOval(oval, paint)
-    }
 }

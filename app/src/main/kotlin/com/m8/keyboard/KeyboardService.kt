@@ -17,6 +17,9 @@ import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.ExtractedTextRequest
 import android.view.inputmethod.InputConnection
 import android.widget.Toast
+import java.util.concurrent.Callable
+import java.util.concurrent.Executors
+import java.util.concurrent.Future
 import predictive.Contractions
 import predictive.PredictiveEngine
 import predictive.KeypadMap
@@ -51,8 +54,27 @@ class KeyboardService :
     private enum class CaseMode { LOWER, CAP_NEXT, UPPER }
     private enum class InputMode { PREDICTIVE, MULTI_TAP }
 
-    private lateinit var engine: PredictiveEngine
-    private lateinit var session: PredictiveSession
+    // The dictionary (about 40,000 words) and the user's saved words are read on a background thread, so the keyboard
+    // can appear straight away. [engineOrNull] and [sessionOrNull] stay null until that has finished and been picked
+    // up (see [adoptEngine]). Anything that needs the engine just asks for [engine] or [session], which waits for the
+    // load if it is still running (no worse than loading on the main thread, and only if someone types very early);
+    // the start-up paths use the OrNull versions so they never wait.
+    private var engineOrNull: PredictiveEngine? = null
+    private var sessionOrNull: PredictiveSession? = null
+    private val engine: PredictiveEngine get() = engineOrNull ?: adoptEngine()
+    private val session: PredictiveSession
+        get() {
+            if (sessionOrNull == null) adoptEngine()
+            return sessionOrNull!!
+        }
+
+    /** True while a word is being typed in predictive mode. False (without waiting) if the dictionary is still loading. */
+    private val composing: Boolean get() = sessionOrNull?.isComposing == true
+    private var engineLoad: Future<PredictiveEngine>? = null
+    private var loadGeneration = 0
+    private val loader = Executors.newSingleThreadExecutor { task ->
+        Thread(task, "txtm8-dictionary").apply { isDaemon = true }
+    }
     private lateinit var store: UserDataStore
     private val uiHandler = Handler(Looper.getMainLooper())
 
@@ -115,22 +137,51 @@ class KeyboardService :
         uiHandler.removeCallbacks(mtTimeout)
         uiHandler.removeCallbacks(saveTask)
         saveNow()
+        loader.shutdown()
         super.onDestroy()
     }
 
+    /** Starts reading the dictionary and the user's saved words in the background. */
     private fun loadEngine() {
-        val e = PredictiveEngine()
-        try {
-            assets.open("dictionaries/en.txt").use { e.loadFrom(it) }
+        engineOrNull = null
+        sessionOrNull = null
+        val generation = ++loadGeneration
+        engineLoad = loader.submit(
+            Callable {
+                val e = PredictiveEngine()
+                try {
+                    assets.open("dictionaries/en.txt").use { e.loadFrom(it) }
+                } catch (ex: Exception) {
+                    e.build() // no dictionary packaged: start empty, user words still work
+                }
+                for ((w, s) in Contractions.WORDS) e.add(w, s) // only adds the ones the dictionary lacks
+                store.load(e)
+                uiHandler.post { onEngineLoaded(generation) }
+                e
+            },
+        )
+    }
+
+    /** The background load has finished: start using the engine and show the suggestions that were waiting for it. */
+    private fun onEngineLoaded(generation: Int) {
+        if (generation != loadGeneration || engineOrNull != null) return
+        adoptEngine()
+        refreshUi()
+    }
+
+    /** Takes the loaded engine into use, waiting for the load if it is still running. */
+    private fun adoptEngine(): PredictiveEngine {
+        val loaded = try {
+            engineLoad?.get()
         } catch (ex: Exception) {
-            e.build() // no dictionary packaged: start empty, user words still work
-        }
-        for ((w, s) in Contractions.WORDS) e.add(w, s) // only adds the ones the dictionary lacks
-        store.load(e)
-        engine = e
-        session = PredictiveSession(e)
-        session.learning = settings.learnWords
-        lastSaved = e.changeCount
+            null
+        } ?: PredictiveEngine().also { it.build() }
+        engineOrNull = loaded
+        val s = PredictiveSession(loaded)
+        s.learning = settings.learnWords
+        sessionOrNull = s
+        lastSaved = loaded.changeCount
+        return loaded
     }
 
     override fun onCreateInputView(): View {
@@ -146,7 +197,7 @@ class KeyboardService :
         super.onStartInputView(info, restarting)
         resetState()
         reloadSettings()
-        session.learning = settings.learnWords
+        sessionOrNull?.learning = settings.learnWords
         emojiOpen = false
 
         val type = info.inputType
@@ -183,7 +234,7 @@ class KeyboardService :
         candidatesEnd: Int,
     ) {
         super.onUpdateSelection(oldSelStart, oldSelEnd, newSelStart, newSelEnd, candidatesStart, candidatesEnd)
-        val busy = session.isComposing || mtKey != null
+        val busy = composing || mtKey != null
         if (busy && candidatesEnd >= 0 && (newSelStart != candidatesEnd || newSelEnd != candidatesEnd)) {
             // The cursor moved away from our word: drop our state.
             resetState()
@@ -379,7 +430,7 @@ class KeyboardService :
             acceptTypedWord() // the strip shows the word typed so far; tapping it teaches the keyboard
             return
         }
-        if (!session.isComposing) {
+        if (!composing) {
             acceptNextWord(index)
             return
         }
@@ -507,7 +558,7 @@ class KeyboardService :
             multiTapPress(key)
         } else {
             commitMultiTap() // a pending punctuation mark or digit, if any
-            if (!session.isComposing) session.previousWord = previousWordBefore(currentInputConnection)
+            if (!composing) session.previousWord = previousWordBefore(currentInputConnection)
             session.pressDigit(key)
             showComposing()
         }
@@ -523,7 +574,7 @@ class KeyboardService :
 
     /** * = next candidate while composing; otherwise open the symbol picker. */
     private fun onStar() {
-        if (mode == InputMode.PREDICTIVE && session.isComposing) {
+        if (mode == InputMode.PREDICTIVE && composing) {
             session.next()
             showComposing()
         } else {
@@ -539,7 +590,7 @@ class KeyboardService :
             CaseMode.CAP_NEXT -> CaseMode.UPPER
             CaseMode.UPPER -> CaseMode.LOWER
         }
-        if (session.isComposing) showComposing()
+        if (composing) showComposing()
     }
 
     /** Hold a number key: type the digit and carry on cycling (hold 7, tap 4 more times -> S). */
@@ -568,7 +619,7 @@ class KeyboardService :
                 mtKey = null
                 mtIndex = 0
             }
-            mode == InputMode.PREDICTIVE && session.isComposing -> {
+            mode == InputMode.PREDICTIVE && composing -> {
                 session.backspace()
                 showComposing()
             }
@@ -604,7 +655,7 @@ class KeyboardService :
             mtKey = null
             mtIndex = 0
         }
-        if (session.isComposing) {
+        if (composing) {
             // the word being typed is the word before the cursor
             session.cancel()
             ic.setComposingText("", 1)
@@ -855,7 +906,7 @@ class KeyboardService :
      * suggestions for good; on a next-word suggestion it only forgets that word pair.
      */
     private fun removeSuggestion(index: Int) {
-        if (session.isComposing) {
+        if (composing) {
             val word = session.stripWords.getOrNull(index) ?: return
             if (!engine.removeWord(word)) return
             session.restore(session.digitString) // look the keys up again, without the word
@@ -914,7 +965,8 @@ class KeyboardService :
         val word = head + tail
         if (word.length < 2 || word.length > 28) return false
         val keys = KeypadMap.encode(word) ?: return false
-        if (engine.lookup(keys).none { !it.isCompletion && it.word.equals(word, ignoreCase = true) }) return false
+        val loaded = engineOrNull ?: return false // still loading: leave the word alone
+        if (loaded.lookup(keys).none { !it.isCompletion && it.word.equals(word, ignoreCase = true) }) return false
 
         // Only plain cases (abc, Abc, ABC): a word like "iPhone" would change if it were typed back in.
         val plainCase = word == word.lowercase() || word == word.lowercase().replaceFirstChar { it.uppercaseChar() } || word == word.uppercase()
@@ -943,7 +995,7 @@ class KeyboardService :
 
     private fun showComposing() {
         val ic = currentInputConnection ?: return
-        if (session.isComposing) {
+        if (composing) {
             ic.setComposingText(displayWord(session.displayText), 1)
         } else {
             ic.setComposingText("", 1)
@@ -953,7 +1005,7 @@ class KeyboardService :
     /** Commits whatever is in progress: a predictive word and/or a pending multi-tap character. */
     private fun commitWord() {
         commitMultiTap()
-        if (!session.isComposing) return
+        if (!composing) return
         val shown = displayWord(session.displayText)
         session.commit() // teaches the engine the dictionary form and the word pair
         currentInputConnection?.commitText(shown, 1)
@@ -1073,7 +1125,8 @@ class KeyboardService :
     private fun findNextWords(): List<String> {
         if (!settings.nextWord || digitsOnly || mtKey != null) return emptyList()
         val prev = previousWordBefore(currentInputConnection) ?: return emptyList()
-        return engine.nextWords(prev)
+        // Still loading: no suggestions yet; they are shown as soon as the engine is ready.
+        return engineOrNull?.nextWords(prev) ?: emptyList()
     }
 
     private fun previousWordBefore(ic: InputConnection?): String? {
@@ -1085,19 +1138,22 @@ class KeyboardService :
         uiHandler.removeCallbacks(mtTimeout)
         mtKey = null
         mtIndex = 0
-        session.cancel()
+        sessionOrNull?.cancel()
     }
 
     private fun scheduleSave() {
-        if (engine.changeCount == lastSaved) return
+        val e = engineOrNull ?: return
+        if (e.changeCount == lastSaved) return
         uiHandler.removeCallbacks(saveTask)
         uiHandler.postDelayed(saveTask, SAVE_DELAY_MS)
     }
 
     private fun saveNow() {
-        if (!::engine.isInitialized || engine.changeCount == lastSaved) return
-        store.save(engine)
-        lastSaved = engine.changeCount
+        // Nothing is saved while the dictionary is still loading, so the saved words are never overwritten by an empty engine.
+        val e = engineOrNull ?: return
+        if (e.changeCount == lastSaved) return
+        store.save(e)
+        lastSaved = e.changeCount
     }
 
     // ---------------------------------------------------------------- case & text helpers
@@ -1145,14 +1201,14 @@ class KeyboardService :
             // word is being typed the case is already fixed, so a one-shot capital is not shown.
             k.setUpperCase(
                 caseMode == CaseMode.UPPER ||
-                    (caseMode == CaseMode.CAP_NEXT && !(mode == InputMode.PREDICTIVE && session.isComposing)),
+                    (caseMode == CaseMode.CAP_NEXT && !(mode == InputMode.PREDICTIVE && composing)),
             )
             if (mode == InputMode.MULTI_TAP) {
                 // The word typed so far sits in the strip; tap it to teach the keyboard the word.
                 nextWords = emptyList()
                 val typed = typedWord()
                 if (typed != null) k.setCandidates(listOf(typed), 0) else k.setCandidates(emptyList(), -1)
-            } else if (!session.isComposing) {
+            } else if (!composing) {
                 // Nothing being typed: offer the words that usually come next.
                 nextWords = findNextWords()
                 k.setCandidates(nextWords.map { displayWord(it) }, -1)
