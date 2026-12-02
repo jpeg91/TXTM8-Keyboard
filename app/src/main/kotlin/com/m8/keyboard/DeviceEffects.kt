@@ -318,6 +318,10 @@ internal object DeviceTap {
         paint.style = Paint.Style.FILL
     }
 
+    // Scratch space for the turned cells of a falling block, reused instead of made on every draw.
+    private val tetroX = IntArray(4)
+    private val tetroY = IntArray(4)
+
     /** The four cells, as (column, row), of each of the seven falling-block shapes. */
     private val shapes = arrayOf(
         intArrayOf(0, 0, 1, 0, 2, 0, 3, 0),
@@ -339,8 +343,8 @@ internal object DeviceTap {
         val cells = shapes[shape.coerceIn(0, 6)]
         val turns = (t * 3.4f).toInt() % 4
         val fall = Math.round(110f * d * t * t / cell) * cell
-        val xs = IntArray(4)
-        val ys = IntArray(4)
+        val xs = tetroX
+        val ys = tetroY
         for (k in 0 until 4) {
             var c = cells[k * 2]
             var r = cells[k * 2 + 1]

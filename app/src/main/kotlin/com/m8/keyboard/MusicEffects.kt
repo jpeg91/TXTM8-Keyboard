@@ -45,6 +45,19 @@ internal object MusicAmbient {
     // Shapes and gradients kept between frames. They only change when the keyboard is resized, so they are made then
     // and reused instead of being rebuilt on every frame.
     private val crossGlow = CachedRadialGradient()
+
+    // The cross outline, in the cover's own coordinates, made once instead of on every frame.
+    private val crossX = floatArrayOf(275f, 332f, 338f, 432f, 447f, 432f, 372f, 402f, 388f, 213f, 198f, 228f, 168f, 152f, 165f, 268f)
+    private val crossY = floatArrayOf(97f, 97f, 145f, 153f, 185f, 262f, 268f, 422f, 510f, 510f, 422f, 268f, 262f, 185f, 153f, 145f)
+
+    // The fine lines inside it: x1, y1, x2, y2 for each.
+    private val crossLines = floatArrayOf(
+        152f, 185f, 255f, 187f, // the left arm
+        345f, 187f, 447f, 185f, // the right arm
+        255f, 187f, 228f, 268f, // the left edge of the stem
+        345f, 187f, 372f, 268f, // the right edge of the stem
+        198f, 422f, 402f, 422f, // the top of the foot
+    )
     private val moonGlow = CachedRadialGradient()
     private val arch = Path()
     private var archW = -1f
@@ -161,16 +174,9 @@ internal object MusicAmbient {
         paint.shader = null
 
         // The outline, in the cover's own coordinates (a 600 unit square; the cross spans x 150..450, y 97..512).
-        val xs = floatArrayOf(275f, 332f, 338f, 432f, 447f, 432f, 372f, 402f, 388f, 213f, 198f, 228f, 168f, 152f, 165f, 268f)
-        val ys = floatArrayOf(97f, 97f, 145f, 153f, 185f, 262f, 268f, 422f, 510f, 510f, 422f, 268f, 262f, 185f, 153f, 145f)
-        // The fine lines inside it: x1, y1, x2, y2 for each.
-        val lines = floatArrayOf(
-            152f, 185f, 255f, 187f, // the left arm
-            345f, 187f, 447f, 185f, // the right arm
-            255f, 187f, 228f, 268f, // the left edge of the stem
-            345f, 187f, 372f, 268f, // the right edge of the stem
-            198f, 422f, 402f, 422f, // the top of the foot
-        )
+        val xs = crossX
+        val ys = crossY
+        val lines = crossLines
         val scale = h * 0.92f / 415f
         fun px(x: Float) = cx + (x - 300f) * scale
         fun py(y: Float) = cy + (y - 304f) * scale

@@ -513,14 +513,7 @@ internal object GameTap {
         val alpha = (fadeInOut(t, 0.12f, 0.65f) * 255f).toInt()
         val slide = if (t < 0.2f) -(1f - t / 0.2f) * 16f * d else 0f
         // Left, top, right, bottom and corner radius of each part, in dp, fingertip at the origin.
-        val parts = arrayOf(
-            floatArrayOf(-35f, -7f, -27f, 7f, 2f),
-            floatArrayOf(-28f, -7.5f, -11f, 7.5f, 4f),
-            floatArrayOf(-16f, 3f, -10f, 8.5f, 2.5f),
-            floatArrayOf(-11f, 3f, -5f, 8.5f, 2.5f),
-            floatArrayOf(-23f, -12f, -13f, -6f, 3f),
-            floatArrayOf(-16f, -3.2f, 0f, 3.2f, 3.2f),
-        )
+        val parts = POINTER_PARTS
         canvas.save()
         canvas.translate(x + slide - 4f * d, y)
         for (pass in 0 until 3) {
@@ -560,20 +553,24 @@ internal object GameTap {
         val bob = sin(sec * 5f + phase) * size * 0.15f
         val cy = y + bob
         val frontX = x + turn * half * 0.35f
-        val facets = arrayOf(
-            floatArrayOf(x, cy - size, x - half, cy, frontX, cy + size * 0.1f),
-            floatArrayOf(x, cy - size, x + half, cy, frontX, cy + size * 0.1f),
-            floatArrayOf(x - half, cy, x, cy + size * 0.95f, frontX, cy + size * 0.1f),
-            floatArrayOf(x + half, cy, x, cy + size * 0.95f, frontX, cy + size * 0.1f),
-        )
-        val shades = intArrayOf(lighten(colour, 0.55f), colour, darken(colour, 0.18f), darken(colour, 0.45f))
+        // The four triangles' corners, six numbers each, in scratch arrays that are reused on every draw.
+        val facets = gemFacets
+        setFacet(facets, 0, x, cy - size, x - half, cy, frontX, cy + size * 0.1f)
+        setFacet(facets, 1, x, cy - size, x + half, cy, frontX, cy + size * 0.1f)
+        setFacet(facets, 2, x - half, cy, x, cy + size * 0.95f, frontX, cy + size * 0.1f)
+        setFacet(facets, 3, x + half, cy, x, cy + size * 0.95f, frontX, cy + size * 0.1f)
+        val shades = gemShades
+        shades[0] = lighten(colour, 0.55f)
+        shades[1] = colour
+        shades[2] = darken(colour, 0.18f)
+        shades[3] = darken(colour, 0.45f)
         paint.style = Paint.Style.FILL
-        for (i in facets.indices) {
-            val f = facets[i]
+        for (i in 0 until 4) {
+            val o = i * 6
             path.reset()
-            path.moveTo(f[0], f[1])
-            path.lineTo(f[2], f[3])
-            path.lineTo(f[4], f[5])
+            path.moveTo(facets[o], facets[o + 1])
+            path.lineTo(facets[o + 2], facets[o + 3])
+            path.lineTo(facets[o + 4], facets[o + 5])
             path.close()
             paint.color = withAlpha(shades[i], (fade * 235f).toInt())
             canvas.drawPath(path, paint)
@@ -696,7 +693,7 @@ internal object GameTap {
         val lift = 4f * t * (1f - t) * 46f * d
         val cy = y - 8f * d - lift
         // Four steps of the spin, like the four frames of the original.
-        val frames = floatArrayOf(1f, 0.6f, 0.22f, 0.6f)
+        val frames = COIN_FRAMES
         val width = 6.5f * d * frames[(sec * 14f).toInt() % frames.size]
         val halfHeight = 8f * d
         val alpha = ((if (t > 0.8f) (1f - t) / 0.2f else 1f) * 255f).toInt()
@@ -784,4 +781,32 @@ internal object GameTap {
         paint.color = colour
         canvas.drawRect(px - snap / 2f, py - snap / 2f, px + snap / 2f, py + snap / 2f, paint)
     }
+}
+
+// Shapes and scratch space for the tap effects, made once. They used to be built again on every frame of every tap.
+
+/** Left, top, right, bottom and corner radius of each part of the Final Fantasy VII glove, in dp, fingertip at the origin. */
+private val POINTER_PARTS = arrayOf(
+    floatArrayOf(-35f, -7f, -27f, 7f, 2f),
+    floatArrayOf(-28f, -7.5f, -11f, 7.5f, 4f),
+    floatArrayOf(-16f, 3f, -10f, 8.5f, 2.5f),
+    floatArrayOf(-11f, 3f, -5f, 8.5f, 2.5f),
+    floatArrayOf(-23f, -12f, -13f, -6f, 3f),
+    floatArrayOf(-16f, -3.2f, 0f, 3.2f, 3.2f),
+)
+
+/** The width of the spinning coin on each of its four frames. */
+private val COIN_FRAMES = floatArrayOf(1f, 0.6f, 0.22f, 0.6f)
+
+private val gemFacets = FloatArray(24)
+private val gemShades = IntArray(4)
+
+private fun setFacet(into: FloatArray, index: Int, x0: Float, y0: Float, x1: Float, y1: Float, x2: Float, y2: Float) {
+    val o = index * 6
+    into[o] = x0
+    into[o + 1] = y0
+    into[o + 2] = x1
+    into[o + 3] = y1
+    into[o + 4] = x2
+    into[o + 5] = y2
 }

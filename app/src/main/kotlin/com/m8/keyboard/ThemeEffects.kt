@@ -592,6 +592,7 @@ class PillKeyDrawable(
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val path = Path()
     private val rect = RectF()
+    private val radii = FloatArray(8)
 
     override fun draw(canvas: Canvas) {
         val b = bounds
@@ -600,7 +601,9 @@ class PillKeyDrawable(
         val left = rect.height() / 2f
         val right = 3f * density
         path.reset()
-        path.addRoundRect(rect, floatArrayOf(left, left, right, right, right, right, left, left), Path.Direction.CW)
+        radii[0] = left; radii[1] = left; radii[2] = right; radii[3] = right
+        radii[4] = right; radii[5] = right; radii[6] = left; radii[7] = left
+        path.addRoundRect(rect, radii, Path.Direction.CW)
         paint.style = Paint.Style.FILL
         paint.color = fill
         canvas.drawPath(path, paint)
@@ -721,6 +724,7 @@ class AmbientBackground(
     // Lines of text for the scrolling kind, made once, and drawn once into one tall strip (see drawScroll).
     private val scrollLines: Array<String> = if (kind == AmbientKind.SCROLL) Array(SCROLL_LINES) { scrollText(it) } else emptyArray()
     private var scrollStrip: Bitmap? = null
+    private val chevMatrix = Matrix() // reused for every chevron row on every frame
     private var scrollRows = 0
     private var scrollLineW = 0f
     private val scrollSrc = Rect()
@@ -1446,7 +1450,7 @@ class AmbientBackground(
         paint.strokeWidth = 2.4f * d
         paint.strokeJoin = Paint.Join.MITER
         paint.isFilterBitmap = true
-        val m = Matrix()
+        val m = chevMatrix
         for (r in 0 until rows) {
             val ci = if (colours.isEmpty()) 0 else r % colours.size
             var shader = chevShaders[r]

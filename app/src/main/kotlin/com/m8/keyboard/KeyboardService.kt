@@ -137,7 +137,13 @@ class KeyboardService :
         uiHandler.removeCallbacks(mtTimeout)
         uiHandler.removeCallbacks(saveTask)
         saveNow()
+        // Let a save that is still queued or running finish before the service goes (it is a small file).
         loader.shutdown()
+        try {
+            loader.awaitTermination(1, java.util.concurrent.TimeUnit.SECONDS)
+        } catch (ex: InterruptedException) {
+            Thread.currentThread().interrupt()
+        }
         super.onDestroy()
     }
 
@@ -1152,8 +1158,11 @@ class KeyboardService :
         // Nothing is saved while the dictionary is still loading, so the saved words are never overwritten by an empty engine.
         val e = engineOrNull ?: return
         if (e.changeCount == lastSaved) return
-        store.save(e)
+        // The engine is read here, on the main thread; only the file write happens on the background thread. That thread
+        // does one job at a time, so saves land in order and never overlap with the load.
+        val text = e.exportUserData()
         lastSaved = e.changeCount
+        if (loader.isShutdown) store.write(text) else loader.execute { store.write(text) }
     }
 
     // ---------------------------------------------------------------- case & text helpers

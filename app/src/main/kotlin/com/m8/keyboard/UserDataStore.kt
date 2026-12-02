@@ -19,9 +19,15 @@ class UserDataStore(context: Context) {
         }
     }
 
-    fun save(engine: PredictiveEngine) {
+    fun save(engine: PredictiveEngine) = write(engine.exportUserData())
+
+    /**
+     * Writes already-exported data ([PredictiveEngine.exportUserData]) to the file. The keyboard exports on the main
+     * thread (the engine is not thread-safe) and calls this on its background thread, so the disk write never holds up typing.
+     */
+    fun write(text: String) {
         try {
-            tmp.writeText(engine.exportUserData(), Charsets.UTF_8)
+            tmp.writeText(text, Charsets.UTF_8)
             if (!tmp.renameTo(file)) {
                 file.delete()
                 tmp.renameTo(file)
