@@ -88,7 +88,8 @@ class AboutActivity : ThemedScreen() {
             root, "It learns from you",
             "Words you use are ranked higher over time, and the keyboard remembers which words tend to follow " +
                 "which. Everything it learns stays on your phone, and nothing is learned in password fields. " +
-                "\"Clear learned words\" in Settings wipes it.",
+                "\"Back up learned words\" in Settings saves it to a text file, \"Restore learned words\" brings it back " +
+                "(merged into what you have, or replacing it), and \"Clear learned words\" wipes it.",
         )
         feature(
             root, "Next-word suggestions",

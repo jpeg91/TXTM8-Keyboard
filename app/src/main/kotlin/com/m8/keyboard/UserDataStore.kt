@@ -4,6 +4,7 @@ package com.m8.keyboard
 import android.content.Context
 import java.io.File
 import predictive.PredictiveEngine
+import predictive.UserData
 
 /** Saves and restores what the engine has learned (boosted words, added words, word pairs). */
 class UserDataStore(context: Context) {
@@ -36,6 +37,16 @@ class UserDataStore(context: Context) {
             // Best effort: losing one save is not worth crashing the keyboard.
         }
     }
+
+    /** What is saved on the phone right now (empty if nothing has been learned). Used by Back up and by Restore's merge. */
+    fun current(): UserData = try {
+        if (file.exists()) UserData.parse(file.readText(Charsets.UTF_8)) else UserData.parse("")
+    } catch (e: Exception) {
+        UserData.parse("")
+    }
+
+    /** Makes [data] the saved words. The keyboard picks it up the next time it opens (see KEY_CLEAR_TOKEN). */
+    fun replaceWith(data: UserData) = write(data.toText())
 
     fun clear() {
         file.delete()

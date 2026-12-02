@@ -1,8 +1,10 @@
 // app/src/main/kotlin/com/m8/keyboard/SettingsActivity.kt
 package com.m8.keyboard
 
+import android.app.Activity
 import android.app.AlertDialog
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.Gravity
 import android.view.View
@@ -12,9 +14,19 @@ import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
+import java.io.ByteArrayOutputStream
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import predictive.UserData
 
 private const val WRAP = ViewGroup.LayoutParams.WRAP_CONTENT
 private const val MATCH = ViewGroup.LayoutParams.MATCH_PARENT
+
+private const val REQUEST_BACKUP = 41
+private const val REQUEST_RESTORE = 42
+private const val STATE_MERGE = "restore_merge"
+private const val MAX_BACKUP_BYTES = 16 * 1024 * 1024 // a real backup is far smaller; this stops a huge wrong file being read
 
 /** Set when Reset settings is used here, so the main screen rebuilds itself with the default look when it comes back. */
 internal var settingsWereReset = false
@@ -25,8 +37,17 @@ internal var settingsWereReset = false
  */
 class SettingsActivity : ThemedScreen() {
 
+    /** Whether the Restore that is waiting for a file should merge (true) or replace (false). Kept across a rotation. */
+    private var restoreMerges = true
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(STATE_MERGE, restoreMerges)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        restoreMerges = savedInstanceState?.getBoolean(STATE_MERGE, true) ?: true
 
         val root = newPage()
         val anchors = LinkedHashMap<String, View>() // section headings the shortcut chips scroll to
@@ -149,6 +170,21 @@ class SettingsActivity : ThemedScreen() {
             wordsCard, "Learn new words", KeyboardSettings.KEY_LEARN, true,
             note = "Words you use rank higher. A word typed in multi-tap is added when you tap it in the strip, and words typed on the full keyboard are added as you go. Nothing is learned in password fields, and it all stays on your phone.",
         )
+        wordsCard.addView(label("Back up and restore"))
+        wordsCard.addView(
+            hint(
+                "Save your learned words to a text file, to keep safe or move to another phone. Restore can merge a backup " +
+                    "into what you have now, or replace it.",
+            ).apply { setPadding(0, 0, 0, dp(4)) },
+        )
+        wordsCard.addView(
+            button("Back up learned words", action = true) { startBackup() },
+            LinearLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(6) },
+        )
+        wordsCard.addView(
+            button("Restore learned words", action = false) { askHowToRestore() },
+            LinearLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(10) },
+        )
         wordsCard.addView(
             button("Clear learned words", action = false) {
                 AlertDialog.Builder(this, AlertDialog.THEME_DEVICE_DEFAULT_DARK)
@@ -207,6 +243,130 @@ class SettingsActivity : ThemedScreen() {
         }
 
         showPage(root)
+    }
+
+    // ---- Back up and restore the learned words (a plain text file, chosen with the system file picker) ----
+
+    private fun startBackup() {
+        if (UserDataStore(this).current().isEmpty) {
+            Toast.makeText(this, "Nothing learned yet, so there is nothing to back up", Toast.LENGTH_LONG).show()
+            return
+        }
+        val stamp = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+        val intent = Intent(Intent.ACTION_CREATE_DOCUMENT)
+            .addCategory(Intent.CATEGORY_OPENABLE)
+            .setType("text/plain")
+            .putExtra(Intent.EXTRA_TITLE, "txtm8-learned-words-$stamp.txt")
+        launchPicker(intent, REQUEST_BACKUP)
+    }
+
+    /** Asks whether the backup should be merged into the current words or replace them, then lets the user pick the file. */
+    private fun askHowToRestore() {
+        AlertDialog.Builder(this, AlertDialog.THEME_DEVICE_DEFAULT_DARK)
+            .setTitle("Restore learned words")
+            .setMessage(
+                "Merge adds the backup to your current words. Nothing you have learned since is lost, and a word in both " +
+                    "keeps its higher count.\n\n" +
+                    "Replace wipes your current words and uses only the backup, so words learned since the backup are lost.",
+            )
+            .setPositiveButton("Merge") { _, _ -> pickBackupFile(merge = true) }
+            .setNegativeButton("Replace") { _, _ -> pickBackupFile(merge = false) }
+            .setNeutralButton("Cancel", null)
+            .show()
+    }
+
+    private fun pickBackupFile(merge: Boolean) {
+        restoreMerges = merge
+        val intent = Intent(Intent.ACTION_OPEN_DOCUMENT)
+            .addCategory(Intent.CATEGORY_OPENABLE)
+            .setType("*/*") // some file managers label .txt files oddly, so anything can be chosen and is checked after
+        launchPicker(intent, REQUEST_RESTORE)
+    }
+
+    private fun launchPicker(intent: Intent, request: Int) {
+        try {
+            @Suppress("DEPRECATION")
+            startActivityForResult(intent, request)
+        } catch (e: Exception) {
+            Toast.makeText(this, "No file picker is available on this phone", Toast.LENGTH_LONG).show()
+        }
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        @Suppress("DEPRECATION")
+        super.onActivityResult(requestCode, resultCode, data)
+        val uri = data?.data
+        if (resultCode != Activity.RESULT_OK || uri == null) return // cancelled
+        when (requestCode) {
+            REQUEST_BACKUP -> writeBackup(uri)
+            REQUEST_RESTORE -> readBackupAndRestore(uri)
+        }
+    }
+
+    private fun writeBackup(uri: Uri) {
+        val learned = UserDataStore(this).current() // read now, so the file holds what was saved up to this moment
+        if (learned.isEmpty) {
+            Toast.makeText(this, "Nothing learned yet, so there is nothing to back up", Toast.LENGTH_LONG).show()
+            return
+        }
+        try {
+            val out = contentResolver.openOutputStream(uri, "wt") ?: throw java.io.IOException("no stream")
+            out.use { it.write(learned.toText(withHeader = true).toByteArray(Charsets.UTF_8)) }
+            Toast.makeText(this, "Backed up ${describe(learned)}", Toast.LENGTH_LONG).show()
+        } catch (e: Exception) {
+            Toast.makeText(this, "Could not save the backup there", Toast.LENGTH_LONG).show()
+        }
+    }
+
+    private fun readBackupAndRestore(uri: Uri) {
+        val text = readSmallText(uri)
+        val backup = if (text == null) null else UserData.parse(text)
+        if (backup == null || backup.isEmpty) {
+            Toast.makeText(this, "That file is not a TXTM8 learned words backup", Toast.LENGTH_LONG).show()
+            return
+        }
+        if (restoreMerges) {
+            applyRestore(backup, merge = true)
+        } else {
+            AlertDialog.Builder(this, AlertDialog.THEME_DEVICE_DEFAULT_DARK)
+                .setTitle("Replace your learned words?")
+                .setMessage("Your current words will be wiped and replaced with the backup, which has ${describe(backup)}.")
+                .setPositiveButton("Replace") { _, _ -> applyRestore(backup, merge = false) }
+                .setNegativeButton("Cancel", null)
+                .show()
+        }
+    }
+
+    private fun applyRestore(backup: UserData, merge: Boolean) {
+        val store = UserDataStore(this)
+        store.replaceWith(if (merge) UserData.merge(store.current(), backup) else backup)
+        // Tells the keyboard to read the saved words again the next time it opens, the same as Clear learned words does.
+        prefs.edit().putLong(KeyboardSettings.KEY_CLEAR_TOKEN, System.currentTimeMillis()).apply()
+        val result = store.current()
+        Toast.makeText(this, (if (merge) "Merged. You now have " else "Restored ") + describe(result), Toast.LENGTH_LONG).show()
+    }
+
+    private fun describe(d: UserData): String =
+        "${d.words.size} " + (if (d.words.size == 1) "word" else "words") + " and ${d.pairs.size} word " + (if (d.pairs.size == 1) "pair" else "pairs")
+
+    /** The file's text, or null if it cannot be read or is too large to be a backup. */
+    private fun readSmallText(uri: Uri): String? = try {
+        contentResolver.openInputStream(uri)?.use { input ->
+            val out = ByteArrayOutputStream()
+            val chunk = ByteArray(8192)
+            var total = 0
+            while (true) {
+                val n = input.read(chunk)
+                if (n < 0) break
+                total += n
+                if (total > MAX_BACKUP_BYTES) return null
+                out.write(chunk, 0, n)
+            }
+            out.toString("UTF-8")
+        }
+    } catch (e: Exception) {
+        null
     }
 
     /** A section heading with a line of explanation under it; the heading is remembered so a chip can scroll to it. */
