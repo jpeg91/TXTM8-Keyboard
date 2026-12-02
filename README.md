@@ -6,7 +6,7 @@ Press each number once for the letter you want. The keyboard works out the word,
 
 You can also switch to multi-tap, where repeated presses cycle through the letters, or use the full QWERTY keyboard when you need it.
 
-The predictive engine starts with a 40,000-word English dictionary, ranked by frequency, in American (US) or British (UK) spelling, whichever you choose in Settings. It also learns from your typing, including which words tend to follow each other.
+The predictive engine starts with a 40,000-word English dictionary, ranked by frequency, in American (US) or British (UK) spelling. By default it follows the region the phone is set to; you can also choose US or UK in Settings. It also learns from your typing, including which words tend to follow each other.
 
 There are more than 60 themes to choose from, including Nokia phones, game consoles, old operating systems and 90s anime, plus a Custom mix theme where you build your own from the parts of the others. On top of that there is a range of typing, editing and layout settings.
 
@@ -114,7 +114,7 @@ The Settings page, opened with the cog at the top right, is split into sections:
 - **Typing:** Next-word suggestions, a space after tapping a suggestion, capitalising sentences, double-space full stops, capital I, contractions, re-opening words, which mode to start in, and the multi-tap timeout.
 - **Gestures:** Slide gestures on or off, and slide speed.
 - **Feedback:** Vibration and key click sounds, each on or off.
-- **Your words:** Choose the US or UK dictionary, switch learning on or off, back up what the keyboard has learned to a text file, restore it (merged into what you have now, or replacing it), or clear everything learned.
+- **Your words:** Choose the dictionary (Automatic, which follows the phone's region, or US or UK), switch learning on or off, back up what the keyboard has learned to a text file, restore it (merged into what you have now, or replacing it), or clear everything learned.
 - **More:** The About page with a full feature guide, and Reset settings.
 
 ### Password and number fields
@@ -138,7 +138,7 @@ The main screen shows these steps first. Once both are done, the theme and test 
 ## Requirements
 
 - Android 8.0 (API 26) or later.
-- Two English dictionaries are included: US spelling (color, realize) and UK spelling (colour, realise).
+- Two English dictionaries are included: US spelling (color, realize) and UK spelling (colour, realise). Automatic picks one from the phone's region, and any region without UK spelling gets the US list.
 
 ---
 

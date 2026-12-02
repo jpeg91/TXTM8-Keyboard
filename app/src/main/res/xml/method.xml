@@ -1,8 +1,5 @@
 <!-- app/src/main/res/xml/method.xml -->
 <input-method xmlns:android="http://schemas.android.com/apk/res/android"
     android:settingsActivity="com.m8.keyboard.SetupActivity">
-    <subtype
-        android:imeSubtypeLocale="en_US"
-        android:imeSubtypeMode="keyboard"
-        android:label="English" />
+    <!-- No fixed language here: the keyboard tells Android which English it is using (see KeyboardService.publishLanguage). -->
 </input-method>

@@ -18,6 +18,7 @@ import java.io.ByteArrayOutputStream
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import predictive.SpellingRegion
 import predictive.UserData
 
 private const val WRAP = ViewGroup.LayoutParams.WRAP_CONTENT
@@ -166,12 +167,15 @@ class SettingsActivity : ThemedScreen() {
         addHeading(root, anchors, "Your words", "What the keyboard learns from you. It never leaves your phone.")
         val wordsCard = card()
         root.addView(wordsCard)
+        val autoDictionary = if (SpellingRegion.usesUk(KeyboardSettings.systemRegion())) "Automatic (UK)" else "Automatic (US)"
         addChoice(
             wordsCard, "Dictionary", KeyboardSettings.KEY_DICTIONARY,
-            listOf("English (US)", "English (UK)"), listOf(KeyboardSettings.DICTIONARY_US, KeyboardSettings.DICTIONARY_UK),
-            KeyboardSettings.DICTIONARY_US,
-            note = "The spelling of the word list: color or colour, realize or realise. Both lists have the same words. " +
-                "What you have learned stays when you switch, and it carries over for every word spelled the same in both.",
+            listOf(autoDictionary, "English (US)", "English (UK)"),
+            listOf(KeyboardSettings.DICTIONARY_AUTO, KeyboardSettings.DICTIONARY_US, KeyboardSettings.DICTIONARY_UK),
+            KeyboardSettings.DICTIONARY_AUTO,
+            note = "The spelling of the word list: color or colour, realize or realise. Automatic follows the region your " +
+                "phone is set to. Both lists have the same words. What you have learned stays when you switch, and it " +
+                "carries over for every word spelled the same in both.",
         )
         wordsCard.addView(divider())
         addToggle(

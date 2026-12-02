@@ -3,6 +3,7 @@ package com.m8.keyboard
 
 import android.content.ClipData
 import android.content.ClipboardManager
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.inputmethodservice.InputMethodService
@@ -15,6 +16,8 @@ import android.view.KeyEvent
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.ExtractedTextRequest
+import android.view.inputmethod.InputMethodManager
+import android.view.inputmethod.InputMethodSubtype
 import android.view.inputmethod.InputConnection
 import android.widget.Toast
 import java.util.concurrent.Callable
@@ -130,6 +133,7 @@ class KeyboardService :
         userMode = startModeOf(settings)
         clearToken = getSharedPreferences(KeyboardSettings.PREFS, MODE_PRIVATE)
             .getLong(KeyboardSettings.KEY_CLEAR_TOKEN, 0L)
+        publishLanguage()
         loadEngine()
     }
 
@@ -145,6 +149,30 @@ class KeyboardService :
             Thread.currentThread().interrupt()
         }
         super.onDestroy()
+    }
+
+    /**
+     * Tells Android which English the keyboard is using, so the language shown for it in the phone's keyboard settings
+     * (Languages and input) matches the dictionary in use. Only asks when it has changed.
+     */
+    private fun publishLanguage() {
+        val uk = settings.ukDictionary
+        val locale = if (uk) "en_GB" else "en_US"
+        val prefs = getSharedPreferences(KeyboardSettings.PREFS, MODE_PRIVATE)
+        if (prefs.getString(KEY_PUBLISHED_LANGUAGE, null) == locale) return
+        try {
+            val subtype = InputMethodSubtype.InputMethodSubtypeBuilder()
+                .setSubtypeNameResId(if (uk) R.string.language_en_gb else R.string.language_en_us)
+                .setSubtypeLocale(locale)
+                .setSubtypeMode("keyboard")
+                .setIsAsciiCapable(true)
+                .build()
+            val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
+            imm.setAdditionalInputMethodSubtypes(ComponentName(this, KeyboardService::class.java).flattenToShortString(), arrayOf(subtype))
+            prefs.edit().putString(KEY_PUBLISHED_LANGUAGE, locale).apply()
+        } catch (e: Exception) {
+            // Best effort: the dictionary still works if the phone does not show the language.
+        }
     }
 
     /** Starts reading the dictionary and the user's saved words in the background. */
@@ -284,13 +312,14 @@ class KeyboardService :
     private fun reloadSettings() {
         val s = KeyboardSettings.load(this)
         val th = KeyboardTheme.resolve(this, s.theme, s.p5Accent, s.custom)
-        val dictionaryChanged = s.dictionary != settings.dictionary
+        val dictionaryChanged = s.dictionaryAsset != settings.dictionaryAsset
         if (s != settings || th !== kbTheme) {
             // A changed default applies at once; otherwise a layout or mode chosen while typing is kept.
             if (s.defaultQwerty != settings.defaultQwerty) userFull = s.defaultQwerty
             if (s.startMode != settings.startMode) userMode = startModeOf(s)
             settings = s
             kbTheme = th
+            publishLanguage()
             padView = null
             qwertyView = null
             emojiView = null
@@ -1245,6 +1274,7 @@ class KeyboardService :
         private const val TAP_QUIET_MS = 350L // a cursor move this soon after a key touch is our own typing, not a tap
         val PREV_WORD = Regex("([A-Za-z']+) $")
         const val SAVE_DELAY_MS = 4000L
+        const val KEY_PUBLISHED_LANGUAGE = "published_language"
         const val DOUBLE_SPACE_MS = 500L
 
         /** How long after a tapped suggestion's automatic space punctuation may still take it back. */

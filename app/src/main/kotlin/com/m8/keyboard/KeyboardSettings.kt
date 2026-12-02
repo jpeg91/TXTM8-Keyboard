@@ -3,9 +3,11 @@ package com.m8.keyboard
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.content.res.Resources
 import android.media.AudioManager
 import android.view.HapticFeedbackConstants
 import android.view.View
+import predictive.SpellingRegion
 
 /** User-adjustable options, stored in SharedPreferences by [SetupActivity]. */
 data class KeyboardSettings(
@@ -28,7 +30,8 @@ data class KeyboardSettings(
     val doubleSpace: Boolean = true,
     val fixContractions: Boolean = true,
     val learnWords: Boolean = true,
-    val dictionary: Int = DICTIONARY_US, // which English spelling the word list uses: US or UK
+    val dictionary: Int = DICTIONARY_AUTO, // which English word list: automatic (by the phone's region), US or UK
+    val phoneRegion: String = "", // the region the phone is set to, such as GB or US (used by the automatic choice)
     val slideGestures: Boolean = true,
     val slideSpeed: Int = 1, // 0 slow, 1 normal, 2 fast
     val custom: CustomParts = CustomParts(), // where each part of the "Custom mix" theme comes from
@@ -45,9 +48,17 @@ data class KeyboardSettings(
     val pulseStrength: Float
         get() = if (pulse) pulseIntensity.coerceIn(0, 100) / 100f * 0.85f else 0f
 
-    /** The word list in the app's assets for the chosen spelling. */
+    /** True when the UK word list is in use: chosen directly, or by the automatic choice for this phone's region. */
+    val ukDictionary: Boolean
+        get() = when (dictionary) {
+            DICTIONARY_UK -> true
+            DICTIONARY_US -> false
+            else -> SpellingRegion.usesUk(phoneRegion)
+        }
+
+    /** The word list in the app's assets for the spelling in use. */
     val dictionaryAsset: String
-        get() = if (dictionary == DICTIONARY_UK) "dictionaries/en_GB.txt" else "dictionaries/en.txt"
+        get() = if (ukDictionary) "dictionaries/en_GB.txt" else "dictionaries/en.txt"
 
     val keyHeightDp: Int
         get() = when (keySize) {
@@ -97,9 +108,16 @@ data class KeyboardSettings(
         const val KEY_SWAP_QWERTY = "swap_qwerty_keys"
         const val KEY_SWAP_EMOJI = "swap_emoji_keys"
 
-        /** The English word list: American spellings (the original) or British ones. */
+        /** The English word list: automatic (by the phone's region), American spellings (the original) or British ones. */
         const val DICTIONARY_US = 0
         const val DICTIONARY_UK = 1
+        const val DICTIONARY_AUTO = 2
+
+        /** The region the phone is set to (the country of the first language in its language list), or "" if none. */
+        fun systemRegion(): String {
+            val locales = Resources.getSystem().configuration.locales
+            return if (locales.isEmpty) "" else locales.get(0).country
+        }
 
         /** The input mode a new typing session starts in. */
         const val START_PREDICTIVE = 0
@@ -274,7 +292,8 @@ data class KeyboardSettings(
                 doubleSpace = p.getBoolean(KEY_DOUBLE_SPACE, true),
                 fixContractions = p.getBoolean(KEY_CONTRACTIONS, true),
                 learnWords = p.getBoolean(KEY_LEARN, true),
-                dictionary = p.getInt(KEY_DICTIONARY, DICTIONARY_US).coerceIn(DICTIONARY_US, DICTIONARY_UK),
+                dictionary = p.getInt(KEY_DICTIONARY, DICTIONARY_AUTO).coerceIn(DICTIONARY_US, DICTIONARY_AUTO),
+                phoneRegion = systemRegion(),
                 slideGestures = p.getBoolean(KEY_SLIDE, true),
                 slideSpeed = p.getInt(KEY_SLIDE_SPEED, 1),
                 custom = CustomParts.load(p),

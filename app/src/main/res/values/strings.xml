@@ -1,4 +1,6 @@
 <!-- app/src/main/res/values/strings.xml -->
 <resources>
     <string name="app_name">TXTM8 Keyboard</string>
+    <string name="language_en_us">English (US)</string>
+    <string name="language_en_gb">English (UK)</string>
 </resources>

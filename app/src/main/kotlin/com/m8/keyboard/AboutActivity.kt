@@ -36,8 +36,8 @@ class AboutActivity : ThemedScreen() {
                     "a number pad with letters on the keys, and a predictive engine that works out the word " +
                     "you want from a single press per letter.\n\n" +
                     "The engine aims for the quality of the old Sony Ericsson predictive text. It starts from a " +
-                    "large English dictionary ranked by how common each word is (American or British spelling, your choice in " +
-                    "Settings), then learns from you as you type.",
+                    "large English dictionary ranked by how common each word is (American or British spelling, picked by your " +
+                    "phone's region or chosen in Settings), then learns from you as you type.",
             ),
         )
 
