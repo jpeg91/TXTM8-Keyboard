@@ -114,7 +114,7 @@ The Settings page, opened with the cog at the top right, is split into sections:
 - **Typing:** Next-word suggestions, a space after tapping a suggestion, capitalising sentences, double-space full stops, capital I, contractions, re-opening words, which mode to start in, and the multi-tap timeout.
 - **Gestures:** Slide gestures on or off, and slide speed.
 - **Feedback:** Vibration and key click sounds, each on or off.
-- **Your words:** Switch learning on or off, or clear everything learned.
+- **Your words:** Switch learning on or off, back up what the keyboard has learned to a text file, restore it (merged into what you have now, or replacing it), or clear everything learned.
 - **More:** The About page with a full feature guide, and Reset settings.
 
 ### Password and number fields
@@ -228,6 +228,7 @@ The predictive engine has a Kotlin test suite covering:
 - Learning and user-added words.
 - Previous-word suggestions.
 - Saving and restoring learned data.
+- Backing up learned data to text, and merging or replacing it on restore.
 - Removing words and word pairs.
 - Multi-tap session behaviour.
 - Contraction handling.
@@ -269,7 +270,7 @@ This is an early version, and some things are missing or rough. Here is what to 
 - **English only.** There is one English dictionary, and the contraction and capital-I fixes are English too. Other languages are not supported yet.
 - **Words that aren't in the dictionary.** Names, slang and newer words may be missing. The dictionary comes from film and TV subtitles, so it also has a few odd entries. Add a missing word once with multi-tap or QWERTY, and hold a suggestion to remove one you don't want.
 - **QWERTY is deliberately plain.** There is no typo correction and no accented letters. The number pad is where the prediction lives.
-- **Learned words can't be backed up.** There is no export or restore, and clearing is all or nothing. Uninstalling the app loses everything it has learned.
+- **Learned words are backed up by hand.** Settings can save them to a text file and restore them, but nothing is backed up automatically. Uninstalling the app loses everything it has learned, so back up first.
 - **The emoji page is simple.** There is no search, no recently used section and no skin tone options. How the emoji look depends on your phone's emoji font.
 - **Changing a setting restarts the keyboard.** If it's open in the test box on the main screen, it closes and reopens so that it picks up the change.
 - **Gestures can be triggered by accident.** The slide and flick gestures are on by default. If they get in the way, slow them down or switch them off in Settings.
