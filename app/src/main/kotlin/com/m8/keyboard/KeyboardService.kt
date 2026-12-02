@@ -152,11 +152,12 @@ class KeyboardService :
         engineOrNull = null
         sessionOrNull = null
         val generation = ++loadGeneration
+        val asset = settings.dictionaryAsset // read here, on the main thread, so the load uses the spelling chosen now
         engineLoad = loader.submit(
             Callable {
                 val e = PredictiveEngine()
                 try {
-                    assets.open("dictionaries/en.txt").use { e.loadFrom(it) }
+                    assets.open(asset).use { e.loadFrom(it) }
                 } catch (ex: Exception) {
                     e.build() // no dictionary packaged: start empty, user words still work
                 }
@@ -283,6 +284,7 @@ class KeyboardService :
     private fun reloadSettings() {
         val s = KeyboardSettings.load(this)
         val th = KeyboardTheme.resolve(this, s.theme, s.p5Accent, s.custom)
+        val dictionaryChanged = s.dictionary != settings.dictionary
         if (s != settings || th !== kbTheme) {
             // A changed default applies at once; otherwise a layout or mode chosen while typing is kept.
             if (s.defaultQwerty != settings.defaultQwerty) userFull = s.defaultQwerty
@@ -299,6 +301,11 @@ class KeyboardService :
             // "Clear learned words" was pressed in the settings screen.
             clearToken = token
             uiHandler.removeCallbacks(saveTask)
+            loadEngine()
+        } else if (dictionaryChanged) {
+            // The English spelling was changed in the settings screen: save what has been learned, then read the other word list.
+            uiHandler.removeCallbacks(saveTask)
+            saveNow()
             loadEngine()
         }
     }

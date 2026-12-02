@@ -14,6 +14,10 @@ Usage:
     python3 tools/build_dictionary.py dictionaries/raw/en_50k.txt \
         -o dictionaries/en.txt --max-words 40000 --allow path/to/valid_words.txt
 
+    # the English (UK) dictionary: the same list with British spellings (see tools/uk_spelling.py)
+    python3 tools/build_dictionary.py dictionaries/raw/en_50k.txt \
+        -o dictionaries/en_GB.txt --max-words 40000 --spelling gb
+
 --allow is optional but recommended: a plain list of valid words (one per line,
 e.g. a spell-checker word list). Subtitle corpora contain names, typos and
 tokenizer junk; this keeps only real words. Known contractions are always kept.
@@ -24,6 +28,8 @@ import re
 import sys
 import unicodedata
 from collections import defaultdict
+
+from uk_spelling import to_gb
 
 SCALE = 100.0
 WORD_RE = re.compile(r"^[a-z]+(?:'[a-z]+)*$")
@@ -69,6 +75,15 @@ def read_counts(path):
     return counts
 
 
+def to_british(counts):
+    """Re-spells every word the British way. A word and its American spelling become one entry whose count is
+    the sum of both, so "colour" ranks by how often either spelling is used."""
+    out = defaultdict(int)
+    for word, count in counts.items():
+        out[to_gb(word)] += count
+    return out
+
+
 def read_allow(path):
     allow = set()
     with open(path, encoding="utf-8", errors="replace") as f:
@@ -102,12 +117,21 @@ def main():
     ap.add_argument("--max-words", type=int, default=50000)
     ap.add_argument("--allow", help="file of valid words, one per line")
     ap.add_argument(
+        "--spelling",
+        choices=["us", "gb"],
+        default="us",
+        help="gb: use British spellings (colour, centre, realise ...), adding the counts of the two spellings together",
+    )
+    ap.add_argument(
         "--note",
         default="Derived from hermitdave/FrequencyWords (OpenSubtitles), CC BY-SA 4.0. See dictionaries/ATTRIBUTION.md",
     )
     args = ap.parse_args()
 
     counts = read_counts(args.input)
+    if args.spelling == "gb":
+        counts = to_british(counts)
+        args.note += ". Spellings changed to British English by tools/uk_spelling.py"
     allow = read_allow(args.allow) if args.allow else None
 
     kept = [(w, c) for w, c in counts.items() if keep(w, allow)]

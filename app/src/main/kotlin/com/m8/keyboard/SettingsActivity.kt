@@ -166,6 +166,14 @@ class SettingsActivity : ThemedScreen() {
         addHeading(root, anchors, "Your words", "What the keyboard learns from you. It never leaves your phone.")
         val wordsCard = card()
         root.addView(wordsCard)
+        addChoice(
+            wordsCard, "Dictionary", KeyboardSettings.KEY_DICTIONARY,
+            listOf("English (US)", "English (UK)"), listOf(KeyboardSettings.DICTIONARY_US, KeyboardSettings.DICTIONARY_UK),
+            KeyboardSettings.DICTIONARY_US,
+            note = "The spelling of the word list: color or colour, realize or realise. Both lists have the same words. " +
+                "What you have learned stays when you switch, and it carries over for every word spelled the same in both.",
+        )
+        wordsCard.addView(divider())
         addToggle(
             wordsCard, "Learn new words", KeyboardSettings.KEY_LEARN, true,
             note = "Words you use rank higher. A word typed in multi-tap is added when you tap it in the strip, and words typed on the full keyboard are added as you go. Nothing is learned in password fields, and it all stays on your phone.",

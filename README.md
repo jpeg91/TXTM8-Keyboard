@@ -6,7 +6,7 @@ Press each number once for the letter you want. The keyboard works out the word,
 
 You can also switch to multi-tap, where repeated presses cycle through the letters, or use the full QWERTY keyboard when you need it.
 
-The predictive engine starts with a 40,000-word English dictionary, ranked by frequency. It also learns from your typing, including which words tend to follow each other.
+The predictive engine starts with a 40,000-word English dictionary, ranked by frequency, in American (US) or British (UK) spelling, whichever you choose in Settings. It also learns from your typing, including which words tend to follow each other.
 
 There are more than 60 themes to choose from, including Nokia phones, game consoles, old operating systems and 90s anime, plus a Custom mix theme where you build your own from the parts of the others. On top of that there is a range of typing, editing and layout settings.
 
@@ -114,7 +114,7 @@ The Settings page, opened with the cog at the top right, is split into sections:
 - **Typing:** Next-word suggestions, a space after tapping a suggestion, capitalising sentences, double-space full stops, capital I, contractions, re-opening words, which mode to start in, and the multi-tap timeout.
 - **Gestures:** Slide gestures on or off, and slide speed.
 - **Feedback:** Vibration and key click sounds, each on or off.
-- **Your words:** Switch learning on or off, back up what the keyboard has learned to a text file, restore it (merged into what you have now, or replacing it), or clear everything learned.
+- **Your words:** Choose the US or UK dictionary, switch learning on or off, back up what the keyboard has learned to a text file, restore it (merged into what you have now, or replacing it), or clear everything learned.
 - **More:** The About page with a full feature guide, and Reset settings.
 
 ### Password and number fields
@@ -138,7 +138,7 @@ The main screen shows these steps first. Once both are done, the theme and test 
 ## Requirements
 
 - Android 8.0 (API 26) or later.
-- An English-language dictionary is included.
+- Two English dictionaries are included: US spelling (color, realize) and UK spelling (colour, realise).
 
 ---
 
@@ -169,7 +169,7 @@ Removed suggestions and learned data are saved in a local file and restored when
 
 ### Dictionary
 
-The bundled English dictionary contains 40,000 words.
+Each bundled English dictionary (US and UK spelling) contains 40,000 words.
 
 It is derived from [FrequencyWords](https://github.com/hermitdave/FrequencyWords), using word-frequency data from the OpenSubtitles corpus.
 
@@ -183,7 +183,7 @@ The dictionary is filtered to remove invalid words, fragments and unwanted apost
 
 The dictionary's source and licence information is in `dictionaries/ATTRIBUTION.md`.
 
-The dictionary can be rebuilt using `tools/build_dictionary.py`.
+The dictionaries can be rebuilt using `tools/build_dictionary.py`. `dictionaries/en.txt` is the US list; `dictionaries/en_GB.txt` is built from the same word counts with `--spelling gb`, which respells each word the British way (`tools/uk_spelling.py`) and adds the counts of the two spellings together, so "colour" ranks by how often either spelling is used. Words that are right in both countries (tire, check, license, program) are left alone.
 
 ### Key mapping
 
@@ -267,7 +267,7 @@ app/build/outputs/apk/debug/
 
 This is an early version, and some things are missing or rough. Here is what to expect.
 
-- **English only.** There is one English dictionary, and the contraction and capital-I fixes are English too. Other languages are not supported yet.
+- **English only.** There are two English dictionaries (US and UK spelling), and the contraction and capital-I fixes are English too. Other languages are not supported yet.
 - **Words that aren't in the dictionary.** Names, slang and newer words may be missing. The dictionary comes from film and TV subtitles, so it also has a few odd entries. Add a missing word once with multi-tap or QWERTY, and hold a suggestion to remove one you don't want.
 - **QWERTY is deliberately plain.** There is no typo correction and no accented letters. The number pad is where the prediction lives.
 - **Learned words are backed up by hand.** Settings can save them to a text file and restore them, but nothing is backed up automatically. Uninstalling the app loses everything it has learned, so back up first.

@@ -26,7 +26,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    // Bundle only dictionaries/en.txt (not the raw download) as an asset.
+    // Bundle only the word lists, dictionaries/en.txt and en_GB.txt (not the raw download), as assets.
     sourceSets.getByName("main").assets.srcDir(layout.buildDirectory.get().asFile.resolve("generated/dictionary-assets"))
 }
 
@@ -36,7 +36,7 @@ kotlin {
 
 val copyDictionaries = tasks.register<Copy>("copyDictionaries") {
     from(rootProject.layout.projectDirectory.dir("dictionaries")) {
-        include("en.txt")
+        include("en.txt", "en_GB.txt")
     }
     into(layout.buildDirectory.get().asFile.resolve("generated/dictionary-assets/dictionaries"))
 }
