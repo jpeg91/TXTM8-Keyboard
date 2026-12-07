@@ -26,7 +26,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    // Bundle only the word lists (dictionaries/en.txt and en_GB.txt) and the capitals list, not the raw download or extras, as assets.
+    // Bundle only dictionaries/en.txt (both spellings and the capitals in one file), not the raw download or the lists it is built from.
     sourceSets.getByName("main").assets.srcDir(layout.buildDirectory.get().asFile.resolve("generated/dictionary-assets"))
 }
 
@@ -36,7 +36,7 @@ kotlin {
 
 val copyDictionaries = tasks.register<Copy>("copyDictionaries") {
     from(rootProject.layout.projectDirectory.dir("dictionaries")) {
-        include("en.txt", "en_GB.txt", "capitals.txt")
+        include("en.txt")
     }
     into(layout.buildDirectory.get().asFile.resolve("generated/dictionary-assets/dictionaries"))
 }

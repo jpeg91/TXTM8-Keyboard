@@ -180,21 +180,16 @@ class KeyboardService :
         engineOrNull = null
         sessionOrNull = null
         val generation = ++loadGeneration
-        val asset = settings.dictionaryAsset // read here, on the main thread, so the load uses the spelling chosen now
+        val uk = settings.ukDictionary // read here, on the main thread, so the load uses the spelling chosen now
         engineLoad = loader.submit(
             Callable {
                 val e = PredictiveEngine()
                 try {
-                    assets.open(asset).use { e.loadFrom(it) }
+                    assets.open("dictionaries/en.txt").use { e.loadFrom(it, uk) } // one file: both spellings and the capitals
                 } catch (ex: Exception) {
                     e.build() // no dictionary packaged: start empty, user words still work
                 }
                 for ((w, s) in Contractions.WORDS) e.add(w, s) // only adds the ones the dictionary lacks
-                try {
-                    assets.open("dictionaries/capitals.txt").use { e.loadCapitalsFrom(it) } // London, Monday, iPhone ...
-                } catch (ex: Exception) {
-                    // no capitals list packaged: words just show in lower case
-                }
                 store.load(e)
                 uiHandler.post { onEngineLoaded(generation) }
                 e
@@ -317,7 +312,7 @@ class KeyboardService :
     private fun reloadSettings() {
         val s = KeyboardSettings.load(this)
         val th = KeyboardTheme.resolve(this, s.theme, s.p5Accent, s.custom)
-        val dictionaryChanged = s.dictionaryAsset != settings.dictionaryAsset
+        val dictionaryChanged = s.ukDictionary != settings.ukDictionary
         if (s != settings || th !== kbTheme) {
             // A changed default applies at once; otherwise a layout or mode chosen while typing is kept.
             if (s.defaultQwerty != settings.defaultQwerty) userFull = s.defaultQwerty

@@ -9,7 +9,7 @@ Only spellings that are wrong in Britain are changed. Words that are fine in bot
 British form of those either does not exist or means something different, and the frequency list
 already holds the genuinely British words (tyre, cheque, kerb ...) with their own counts.
 
-Used by tools/build_dictionary.py with --spelling gb. Checked by tools/test_uk_spelling.py.
+Used by tools/build_dictionary.py for the UK half of the dictionary. Checked by tools/test_uk_spelling.py.
 """
 from itertools import product
 

@@ -7,15 +7,21 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
-/** dictionaries/capitals.txt (capitalised forms) and dictionaries/extras.txt (texting and regional words). */
+/**
+ * The capitalised forms (dictionaries/capitals.txt, built into en.txt) and the texting and regional words
+ * (dictionaries/extras.txt, also built into en.txt).
+ */
 class CapitalsTest {
 
     private fun capitalsFile() = File("dictionaries/capitals.txt").readLines().map { it.substringBefore('#').trim() }.filter { it.isNotEmpty() }
 
-    private fun engineWithCapitals() = PredictiveEngine().apply { File("dictionaries/capitals.txt").inputStream().use { loadCapitalsFrom(it) } }
+    private fun engineWithCapitals() = PredictiveEngine().apply { File("dictionaries/en.txt").inputStream().use { loadFrom(it) } }
 
-    private fun words(name: String) =
-        File("dictionaries/$name").readLines().filter { !it.startsWith("#") && it.isNotBlank() }.map { it.substringBefore(' ') }.toSet()
+    /** The words en.txt gives one spelling: a line tagged for the other spelling is skipped. */
+    private fun words(uk: Boolean) =
+        File("dictionaries/en.txt").readLines().filter { it.isNotBlank() && !it.startsWith("#") }
+            .filter { line -> val tags = line.split(' ').filter { it == "@us" || it == "@gb" }; tags.isEmpty() || tags[0] == (if (uk) "@gb" else "@us") }
+            .map { it.substringBefore(' ') }.toSet()
 
     @Test
     fun properFormsAreShownForNamesPlacesAndBrands() {
@@ -56,24 +62,24 @@ class CapitalsTest {
 
     @Test
     fun everyCapitalisedWordIsInBothDictionaries() {
-        val us = words("en.txt")
-        val uk = words("en_GB.txt")
+        val us = words(uk = false)
+        val uk = words(uk = true)
         for (f in capitalsFile()) {
-            assertTrue(f.lowercase() in us, "${f.lowercase()} missing from en.txt (rebuild the dictionaries)")
-            assertTrue(f.lowercase() in uk, "${f.lowercase()} missing from en_GB.txt (rebuild the dictionaries)")
+            assertTrue(f.lowercase() in us, "${f.lowercase()} missing from the US list (rebuild the dictionary)")
+            assertTrue(f.lowercase() in uk, "${f.lowercase()} missing from the UK list (rebuild the dictionary)")
         }
     }
 
     @Test
     fun textingWordsAreInBothDictionariesAndRegionalWordsOnlyWhereTheyBelong() {
-        val us = words("en.txt")
-        val uk = words("en_GB.txt")
+        val us = words(uk = false)
+        val uk = words(uk = true)
         for (w in listOf("lol", "omg", "brb", "idk", "tbh", "btw", "wtf", "lmao", "selfie", "emoji", "tiktok")) {
             assertTrue(w in us && w in uk, w)
         }
         for (w in listOf("brolly", "minging", "naff", "sarnie")) {
-            assertTrue(w in uk, "$w should be in en_GB.txt")
-            assertFalse(w in us, "$w should not be in en.txt")
+            assertTrue(w in uk, "$w should be in the UK list")
+            assertFalse(w in us, "$w should not be in the US list")
         }
         assertTrue("yall" in us)
         assertFalse("yall" in uk)

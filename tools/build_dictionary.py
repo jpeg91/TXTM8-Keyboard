@@ -12,14 +12,21 @@ picks (PredictiveEngine.userWeight) can meaningfully re-rank words.
 
 Usage:
     python3 tools/build_dictionary.py dictionaries/raw/en_50k.txt \
-        -o dictionaries/en.txt --max-words 40000 --allow path/to/valid_words.txt
+        -o dictionaries/en.txt --max-words 40000 \
+        --extras dictionaries/extras.txt --capitals dictionaries/capitals.txt
 
-    # the English (UK) dictionary: the same list with British spellings (see tools/uk_spelling.py)
-    python3 tools/build_dictionary.py dictionaries/raw/en_50k.txt \
-        -o dictionaries/en_GB.txt --max-words 40000 --spelling gb
+One run builds both the US and the UK word list and writes them to ONE file, so the many words that are the same in
+both are stored once. Each line is
 
-    # both lists also take the texting and regional words in dictionaries/extras.txt and the proper nouns in
-    # dictionaries/capitals.txt (--extras / --capitals); the workflow passes both
+    word score [Capitalised] [@us|@gb]
+
+    - a line with no @us / @gb tag is used for both spellings;
+    - @us or @gb marks a word (or a score) used for that spelling only;
+    - Capitalised is the form to show (London, Monday, iPhone), when the word is a name, place or brand.
+
+The UK list is the same frequency list with British spellings (tools/uk_spelling.py), adding the counts of the two
+spellings together. dictionaries/extras.txt adds or raises texting and regional words, and dictionaries/capitals.txt
+lists the capitalised forms (a word in it that the list lacks is added).
 
 --allow is optional but recommended: a plain list of valid words (one per line,
 e.g. a spell-checker word list). Subtitle corpora contain names, typos and
@@ -113,6 +120,32 @@ def read_capitals(path):
     return out
 
 
+def select(counts, allow, must, max_words):
+    """The words to keep, as {word: score}: valid words by count, cut to max_words, plus every word in must."""
+    kept = [(w, c) for w, c in counts.items() if w in must or keep(w, allow)]
+    kept.sort(key=lambda wc: (-wc[1], wc[0]))
+    top = kept[:max_words]
+    chosen = {w for w, _ in top}
+    top += [(w, c) for w, c in kept[max_words:] if w in must and w not in chosen]
+    return {w: max(1, round(SCALE * math.log(c))) for w, c in top}
+
+
+def combine(us, gb, capitals):
+    """The lines of the one dictionary file from the two lists {word: score} and {word: Capitalised form}.
+    A word with the same score in both is one plain line; otherwise each spelling gets its own tagged line."""
+    out = []
+    for w in sorted(set(us) | set(gb), key=lambda w: (-max(us.get(w, 0), gb.get(w, 0)), w)):
+        cap = " " + capitals[w] if w in capitals else ""
+        if w in us and w in gb and us[w] == gb[w]:
+            out.append(f"{w} {us[w]}{cap}")
+        else:
+            if w in us:
+                out.append(f"{w} {us[w]}{cap} @us")
+            if w in gb:
+                out.append(f"{w} {gb[w]}{cap} @gb")
+    return out
+
+
 def read_allow(path):
     allow = set()
     with open(path, encoding="utf-8", errors="replace") as f:
@@ -143,14 +176,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("input")
     ap.add_argument("-o", "--output", required=True)
-    ap.add_argument("--max-words", type=int, default=50000)
+    ap.add_argument("--max-words", type=int, default=50000, help="words kept in each of the US and UK lists")
     ap.add_argument("--allow", help="file of valid words, one per line")
-    ap.add_argument(
-        "--spelling",
-        choices=["us", "gb"],
-        default="us",
-        help="gb: use British spellings (colour, centre, realise ...), adding the counts of the two spellings together",
-    )
     ap.add_argument("--extras", help="file of words to add or raise: lines of 'word count [all|us|gb]'")
     ap.add_argument("--capitals", help="file of capitalised forms (London, Monday ...); any missing from the list are added")
     ap.add_argument("--capital-count", type=int, default=500, help="count given to a capitalised word the list lacks")
@@ -160,39 +187,39 @@ def main():
     )
     args = ap.parse_args()
 
-    counts = read_counts(args.input)
-    if args.spelling == "gb":
-        counts = to_british(counts)
-        args.note += ". Spellings changed to British English by tools/uk_spelling.py"
+    raw = read_counts(args.input)
     allow = read_allow(args.allow) if args.allow else None
+    forms = read_capitals(args.capitals) if args.capitals else []
+    capitals = {f.lower(): f for f in forms if f != f.lower()}
 
-    # Words we add on purpose are always kept: they skip the valid-word check and the size limit below.
-    must = set()
-    if args.extras:
-        extras = read_extras(args.extras, args.spelling)
-        for w, c in extras.items():
-            counts[w] = max(counts.get(w, 0), c)
-        must |= set(extras)
-        args.note += ". Texting and regional words added from dictionaries/extras.txt"
-    if args.capitals:
-        for form in read_capitals(args.capitals):
+    lists = {}
+    for spelling in ("us", "gb"):
+        counts = to_british(raw) if spelling == "gb" else defaultdict(int, raw)
+        must = set()  # words we add on purpose are always kept: they skip the valid-word check and the size limit
+        if args.extras:
+            extras = read_extras(args.extras, spelling)
+            for w, c in extras.items():
+                counts[w] = max(counts.get(w, 0), c)
+            must |= set(extras)
+        for form in forms:
             w = form.lower()
             counts[w] = max(counts.get(w, 0), args.capital_count)
             must.add(w)
+        lists[spelling] = select(counts, allow, must, args.max_words)
 
-    kept = [(w, c) for w, c in counts.items() if w in must or keep(w, allow)]
-    kept.sort(key=lambda wc: (-wc[1], wc[0]))
-    top = kept[: args.max_words]
-    chosen = {w for w, _ in top}
-    kept = top + [(w, c) for w, c in kept[args.max_words:] if w in must and w not in chosen]
-
+    lines = combine(lists["us"], lists["gb"], capitals)
     with open(args.output, "w", encoding="utf-8", newline="\n") as out:
-        out.write('# Dictionary: "word score" per line, score = round(100 * ln(count))\n')
-        out.write(f"# {args.note}\n")
-        for w, c in kept:
-            out.write(f"{w} {max(1, round(SCALE * math.log(c)))}\n")
+        out.write('# Dictionary: "word score [Capitalised] [@us|@gb]" per line, score = round(100 * ln(count))\n')
+        out.write("# No tag: used for both US and UK spelling. @us / @gb: used for that spelling only.\n")
+        out.write(f"# {args.note}. UK spellings from tools/uk_spelling.py; texting and regional words from extras.txt;\n")
+        out.write("# capitalised forms from capitals.txt.\n")
+        for line in lines:
+            out.write(line + "\n")
 
-    print(f"read {len(counts)} words, kept {len(kept)} -> {args.output}", file=sys.stderr)
+    print(
+        f"US {len(lists['us'])} words, UK {len(lists['gb'])} words, {len(lines)} lines -> {args.output}",
+        file=sys.stderr,
+    )
 
 
 if __name__ == "__main__":

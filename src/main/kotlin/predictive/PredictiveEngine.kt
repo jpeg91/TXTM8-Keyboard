@@ -65,39 +65,39 @@ class PredictiveEngine(
         if (built) refreshPath(digits)
     }
 
-    /** Loads lines of "word<space or tab>frequency". Blank lines and #comments are skipped. */
-    fun load(lines: Sequence<String>) {
+    /**
+     * Loads lines of "word score [Capitalised] [@us|@gb]" (fields separated by spaces or tabs). Blank lines and #comments
+     * are skipped. A line tagged @us or @gb is used only for that spelling ([uk] true for British), so one file holds both
+     * lists. Capitalised is the form to show for a name, place or brand (London, Monday, iPhone): the engine still learns
+     * and suggests the lower-case word, only what is shown changes (see [properForm]).
+     */
+    fun load(lines: Sequence<String>, uk: Boolean = false) {
         built = false
         for (line in lines) {
             val t = line.trim()
             if (t.isEmpty() || t.startsWith("#")) continue
             val parts = t.split('\t', ' ')
-            add(parts[0], parts.getOrNull(1)?.toLongOrNull() ?: 1L)
+            var skip = false
+            var capital: String? = null
+            for (i in 2 until parts.size) {
+                when (val p = parts[i]) {
+                    "@us" -> if (uk) skip = true
+                    "@gb" -> if (!uk) skip = true
+                    "" -> {}
+                    else -> capital = p
+                }
+            }
+            if (skip) continue
+            val word = parts[0]
+            add(word, parts.getOrNull(1)?.toLongOrNull() ?: 1L)
+            if (capital != null && capital != word) capitals[word] = capital
         }
         build()
     }
 
     /** Loads a dictionary file (UTF-8, same format as [load]), e.g. from Android assets. */
-    fun loadFrom(stream: InputStream) {
-        stream.bufferedReader(Charsets.UTF_8).useLines { load(it) }
-    }
-
-    /**
-     * Loads the capitalised forms of names, places and so on, one per line ("London", "Monday", "iPhone", "BBC").
-     * Blank lines and #comments are skipped. Learning and suggestions still use the lower-case word; only what is
-     * shown and typed changes (see [properForm]).
-     */
-    fun loadCapitals(lines: Sequence<String>) {
-        for (line in lines) {
-            val t = line.substringBefore('#').trim()
-            if (t.isEmpty()) continue
-            val key = t.lowercase()
-            if (key != t) capitals[key] = t
-        }
-    }
-
-    fun loadCapitalsFrom(stream: InputStream) {
-        stream.bufferedReader(Charsets.UTF_8).useLines { loadCapitals(it) }
+    fun loadFrom(stream: InputStream, uk: Boolean = false) {
+        stream.bufferedReader(Charsets.UTF_8).useLines { load(it, uk) }
     }
 
     /** The form to show for a dictionary word: "London" for "london", and the word itself if it has no special form. */

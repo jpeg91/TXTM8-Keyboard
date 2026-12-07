@@ -4,7 +4,7 @@
 # The count is on the same scale as the frequency list (see tools/build_dictionary.py): about 1000 is an
 # uncommon word, 10000 a fairly common one, 50000 an everyday one. A word is only worth listing here when the
 # subtitle list ranks it too low for how people text.
-# Rebuilt into en.txt and en_GB.txt by the "Build dictionary" workflow.
+# Rebuilt into en.txt by the "Build dictionary" workflow.
 
 # ---- texting ---------------------------------------------------------------------------------
 lol 40000

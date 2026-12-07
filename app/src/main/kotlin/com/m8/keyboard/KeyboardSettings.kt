@@ -56,10 +56,6 @@ data class KeyboardSettings(
             else -> SpellingRegion.usesUk(phoneRegion)
         }
 
-    /** The word list in the app's assets for the spelling in use. */
-    val dictionaryAsset: String
-        get() = if (ukDictionary) "dictionaries/en_GB.txt" else "dictionaries/en.txt"
-
     val keyHeightDp: Int
         get() = when (keySize) {
             0 -> 48
