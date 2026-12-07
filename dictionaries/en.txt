@@ -444,7 +444,7 @@ fire 1197
 game 1197
 married 1197
 children 1196
-mr 1196 Mr
+mr 1196
 nobody 1196
 side 1196
 cut 1195
@@ -562,7 +562,7 @@ perfect 1163
 small 1163
 white 1163
 himself 1161
-john 1161 John
+john 1161
 lives 1161
 parents 1161
 special 1161
@@ -636,7 +636,7 @@ lucky 1143
 somewhere 1143
 bet 1142
 calling 1142
-jesus 1142 Jesus
+jesus 1142
 longer 1142
 worked 1142
 beat 1141
@@ -695,7 +695,7 @@ president 1131
 quick 1131
 figure 1130
 moving 1130
-sam 1130 Sam
+sam 1130
 state 1130
 strong 1130
 amazing 1129
@@ -752,7 +752,7 @@ suppose 1120
 birthday 1119
 mouth 1119
 totally 1119
-tv 1119 TV
+tv 1119
 born 1118
 certainly 1118
 definitely 1118
@@ -762,11 +762,11 @@ imagine 1118
 information 1118
 instead 1118
 security 1118
-christmas 1117 Christmas
+christmas 1117
 clothes 1117
 hotel 1117
 lying 1117
-michael 1117 Michael
+michael 1117
 month 1117
 seven 1117
 train 1117
@@ -775,7 +775,7 @@ wear 1117
 attack 1116
 round 1116
 expect 1115
-george 1115 George
+george 1115
 sing 1115
 terrible 1115
 bag 1114
@@ -784,12 +784,12 @@ broke 1114
 history 1114
 near 1114
 station 1114
-david 1113 David
+david 1113
 entire 1113
 except 1113
 forever 1113
 frank 1113
-joe 1113 Joe
+joe 1113
 message 1113
 seriously 1113
 thinks 1113
@@ -815,7 +815,7 @@ ring 1110
 situation 1110
 spend 1110
 swear 1110
-york 1110 York
+york 1110
 army 1109
 attention 1109
 bought 1109
@@ -839,13 +839,13 @@ join 1107
 marriage 1107
 peace 1107
 sitting 1107
-charlie 1106 Charlie
+charlie 1106
 enjoy 1106
 force 1106
 normal 1106
 present 1106
 short 1106
-american 1105 American
+american 1105
 area 1105
 charge 1105
 count 1105
@@ -853,7 +853,7 @@ crime 1105
 ground 1105
 honor 1105 @us
 horse 1105
-mike 1105 Mike
+mike 1105
 ball 1104
 boat 1104
 idiot 1104
@@ -872,7 +872,7 @@ fish 1103
 gold 1103
 government 1103
 mark 1103
-tom 1103 Tom
+tom 1103
 wearing 1103
 certain 1102
 cover 1102
@@ -893,7 +893,7 @@ record 1101
 smart 1101
 stick 1101
 stopped 1101
-america 1100 America
+america 1100
 bank 1100
 hide 1100
 public 1100
@@ -916,12 +916,12 @@ blow 1098
 dress 1098
 fighting 1098
 park 1098
-paul 1098 Paul
-peter 1098 Peter
+paul 1098
+peter 1098
 rich 1098
 soul 1098
 killing 1097
-mary 1097 Mary
+mary 1097
 missed 1097
 scene 1097
 standing 1097
@@ -942,7 +942,7 @@ favour 1095 @gb
 sad 1095
 share 1095
 within 1095
-ben 1094 Ben
+ben 1094
 broken 1094
 card 1094
 fly 1094
@@ -951,7 +951,7 @@ honest 1094
 laugh 1094
 smell 1094
 calls 1093
-english 1093 English
+english 1093
 often 1093
 spent 1093
 starting 1093
@@ -973,7 +973,7 @@ art 1090
 bloody 1090
 college 1090
 especially 1090
-french 1090 French
+french 1090
 lieutenant 1090
 lt 1090
 machine 1090
@@ -1029,7 +1029,7 @@ village 1084
 wrote 1084
 decision 1083
 field 1083
-james 1083 James
+james 1083
 quit 1083
 sleeping 1083
 slow 1083
@@ -1051,7 +1051,7 @@ push 1081
 eating 1080
 gift 1080
 madam 1080
-mrs 1080 Mrs
+mrs 1080
 north 1080
 putting 1080
 singing 1080
@@ -1078,10 +1078,10 @@ seconds 1078
 thousand 1078
 wind 1078
 bus 1077
-christ 1077 Christ
+christ 1077
 computer 1077
 dirty 1077
-henry 1077 Henry
+henry 1077
 planet 1077
 promised 1077
 search 1077
@@ -1097,7 +1097,7 @@ suddenly 1075
 usually 1075
 er 1074
 grow 1074
-harry 1074 Harry
+harry 1074
 jump 1074
 knock 1074
 owe 1074
@@ -1156,7 +1156,7 @@ danny 1069
 further 1069
 learned 1069
 orders 1069
-paris 1069 Paris
+paris 1069
 picked 1069
 race 1069
 risk 1069
@@ -1178,11 +1178,11 @@ begin 1067
 feelings 1067
 herself 1067
 innocent 1067
-london 1067 London
+london 1067
 narrator 1067
 spot 1067
 surprised 1067
-alex 1066 Alex
+alex 1066
 allow 1066
 apart 1066
 battle 1066
@@ -1203,7 +1203,7 @@ chicken 1065
 destroy 1065
 duty 1065
 hero 1065
-jim 1065 Jim
+jim 1065
 legs 1065
 stage 1065
 suit 1065
@@ -1216,7 +1216,7 @@ cross 1064
 grunting 1064
 helping 1064
 indeed 1064
-jimmy 1064 Jimmy
+jimmy 1064
 kick 1064
 low 1064
 names 1064
@@ -1234,7 +1234,7 @@ helped 1063
 keeping 1063
 pregnant 1063
 waste 1063
-adam 1062 Adam
+adam 1062
 brothers 1062
 form 1062
 locked 1062
@@ -1245,7 +1245,7 @@ silly 1062
 sold 1062
 starts 1062
 taste 1062
-tony 1062 Tony
+tony 1062
 writing 1062
 above 1061
 build 1061
@@ -1256,7 +1256,7 @@ leg 1061
 lock 1061
 ringing 1061
 seemed 1061
-steve 1061 Steve
+steve 1061
 throat 1061
 track 1061
 applause 1060
@@ -1265,7 +1265,6 @@ complete 1060
 engine 1060
 fresh 1060
 however 1060
-lol 1060
 pressure 1060
 sky 1060
 video 1060
@@ -1297,7 +1296,7 @@ following 1057
 groans 1057
 plans 1057
 ray 1057
-sarah 1057 Sarah
+sarah 1057
 animals 1056
 apparently 1056
 bomb 1056
@@ -1311,7 +1310,7 @@ pop 1056
 raise 1056
 recognise 900 @us
 recognise 1056 @gb
-richard 1056 Richard
+richard 1056
 animal 1055
 bottle 1055
 dogs 1055
@@ -1351,7 +1350,7 @@ local 1053
 rain 1053
 consider 1052
 grace 1052
-jane 1052 Jane
+jane 1052
 lay 1052
 pants 1052
 plenty 1052
@@ -1370,7 +1369,7 @@ cook 1051
 excellent 1051
 faith 1051
 fuckin 1051
-german 1051 German
+german 1051
 military 1051
 opportunity 1051
 papers 1051
@@ -1410,7 +1409,7 @@ johnny 1048
 language 1048
 note 1048
 stars 1048
-tommy 1048 Tommy
+tommy 1048
 bullshit 1047
 east 1047
 fellow 1047
@@ -1455,7 +1454,7 @@ spoke 1044
 states 1044
 angel 1043
 file 1043
-jake 1043 Jake
+jake 1043
 manager 1043
 milk 1043
 national 1043
@@ -1474,18 +1473,18 @@ minister 1042
 natural 1042
 plays 1042
 plus 1042
-robert 1042 Robert
+robert 1042
 super 1042
 taught 1042
 among 1041
 breath 1041
 cake 1041
 challenge 1041
-chris 1041 Chris
+chris 1041
 crew 1041
 freedom 1041
 market 1041
-martin 1041 Martin
+martin 1041
 meat 1041
 operation 1041
 towards 1041
@@ -1538,8 +1537,8 @@ united 1037
 bobby 1036
 bro 1036
 character 1036
-charles 1036 Charles
-chinese 1036 Chinese
+charles 1036
+chinese 1036
 criminal 1036
 honestly 1036
 paying 1036
@@ -1547,7 +1546,7 @@ survive 1036
 target 1036
 teeth 1036
 truly 1036
-amy 1035 Amy
+amy 1035
 belong 1035
 breathing 1035
 fake 1035
@@ -1579,16 +1578,16 @@ strike 1034
 ugh 1034
 view 1034
 condition 1033
-dr 1033 Dr
+dr 1033
 fill 1033
 mountain 1033
-roger 1033 Roger
+roger 1033
 audience 1032
 brown 1032
 finding 1032
 heads 1032
 jealous 1032
-kim 1032 Kim
+kim 1032
 nowhere 1032
 pretend 1032
 recognize 1032 @us
@@ -1603,10 +1602,9 @@ dry 1031
 female 1031
 guest 1031
 ho 1031
-jeff 1031 Jeff
+jeff 1031
 letting 1031
 meaning 1031
-omg 1031
 pieces 1031
 release 1031
 aware 1030
@@ -1643,40 +1641,40 @@ selling 1029
 surely 1029
 birds 1028
 birth 1028
-british 1028 British
+british 1028
 created 1028
 dumb 1028
-france 1028 France
+france 1028
 noise 1028
 nuts 1028
 realized 1028 @us
 students 1028
-sunday 1028 Sunday
+sunday 1028
 threw 1028
 total 1028
 bodies 1027
 brilliant 1027
 bucks 1027
-kevin 1027 Kevin
+kevin 1027
 mister 1027
 opened 1027
 ours 1027
 social 1027
 tie 1027
 ugly 1027
-dan 1026 Dan
+dan 1026
 draw 1026
-england 1026 England
+england 1026
 exist 1026
 focus 1026
 followed 1026
 letters 1026
 opens 1026
 purpose 1026
-ryan 1026 Ryan
-anna 1025 Anna
+ryan 1026
+anna 1025
 bullet 1025
-daniel 1025 Daniel
+daniel 1025
 distance 1025
 ends 1025
 falling 1025
@@ -1699,10 +1697,10 @@ weak 1024
 bite 1023
 desk 1023
 disappeared 1023
-eric 1023 Eric
+eric 1023
 expecting 1023
 forced 1023
-friday 1023 Friday
+friday 1023
 gang 1023
 happiness 1023
 indistinct 1023
@@ -1723,9 +1721,9 @@ handsome 1022
 horses 1022
 lines 1022
 mayor 1022
-saturday 1022 Saturday
+saturday 1022
 staff 1022
-thomas 1022 Thomas
+thomas 1022
 unit 1022
 add 1021
 alarm 1021
@@ -1740,7 +1738,7 @@ recently 1021
 signed 1021
 slept 1021
 slowly 1021
-spanish 1021 Spanish
+spanish 1021
 split 1021
 access 1020
 based 1020
@@ -1762,7 +1760,7 @@ fingers 1019
 harm 1019
 path 1019
 san 1019
-scott 1019 Scott
+scott 1019
 sees 1019
 soft 1019
 style 1019
@@ -1776,7 +1774,7 @@ covered 1018
 lake 1018
 loose 1018
 nope 1018
-russian 1018 Russian
+russian 1018
 shake 1018
 signal 1018
 snow 1018
@@ -1805,16 +1803,16 @@ block 1016
 chef 1016
 contract 1016
 fancy 1016
-fbi 1016 FBI
+fbi 1016
 harder 1016
-kate 1016 Kate
+kate 1016
 manage 1016
 members 1016
 nah 1016
 returned 1016
 safety 1016
 showing 1016
-brian 1015 Brian
+brian 1015
 buried 1015
 chest 1015
 dave 1015
@@ -1832,8 +1830,8 @@ football 1014
 funeral 1014
 gate 1014
 gosh 1014
-japanese 1014 Japanese
-maria 1014 Maria
+japanese 1014
+maria 1014
 outta 1014
 reality 1014
 ruined 1014
@@ -1842,7 +1840,7 @@ spread 1014
 sudden 1014
 theory 1014
 thoughts 1014
-william 1014 William
+william 1014
 artist 1013
 castle 1013
 cos 1013
@@ -1852,15 +1850,15 @@ expensive 1013
 hidden 1013
 hill 1013
 jerry 1013
-larry 1013 Larry
+larry 1013
 page 1013
 permission 1013
 personally 1013
-simon 1013 Simon
+simon 1013
 spring 1013
 storm 1013
 tickets 1013
-andy 1012 Andy
+andy 1012
 barely 1012
 bread 1012
 eggs 1012
@@ -1868,7 +1866,7 @@ forest 1012
 goin 1012
 growing 1012
 ill 1012
-jason 1012 Jason
+jason 1012
 legal 1012
 lesson 1012
 lover 1012
@@ -1885,7 +1883,7 @@ neighbourhood 826 @us
 neighbourhood 1011 @gb
 points 1011
 revenge 1011
-santa 1011 Santa
+santa 1011
 secretary 1011
 assistant 1010
 bike 1010
@@ -1908,10 +1906,10 @@ runs 1010
 rush 1010
 trees 1010
 yelling 1010
-alan 1009 Alan
+alan 1009
 ate 1009
 cases 1009
-europe 1009 Europe
+europe 1009
 genius 1009
 goodness 1009
 grandfather 1009
@@ -1921,7 +1919,7 @@ parts 1009
 professional 1009
 ruin 1009
 square 1009
-tim 1009 Tim
+tim 1009
 tongue 1009
 university 1009
 winter 1009
@@ -1931,11 +1929,11 @@ cancer 1008
 clock 1008
 competition 1008
 da 1008
-dna 1008 DNA
-emily 1008 Emily
+dna 1008
+emily 1008
 including 1008
 liar 1008
-lisa 1008 Lisa
+lisa 1008
 ocean 1008
 planned 1008
 rights 1008
@@ -1955,7 +1953,7 @@ silver 1007
 victims 1007
 warning 1007
 airport 1006
-alice 1006 Alice
+alice 1006
 avoid 1006
 burning 1006
 cheap 1006
@@ -1969,7 +1967,7 @@ fortune 1006
 groaning 1006
 higher 1006
 invite 1006
-kelly 1006 Kelly
+kelly 1006
 madame 1006
 priest 1006
 reached 1006
@@ -1984,21 +1982,21 @@ giant 1005
 grown 1005
 insurance 1005
 jobs 1005
-laura 1005 Laura
+laura 1005
 period 1005
 player 1005
 pleased 1005
 political 1005
-rachel 1005 Rachel
+rachel 1005
 scare 1005
 secrets 1005
 stops 1005
-walter 1005 Walter
+walter 1005
 woods 1005
 attacked 1004
 bath 1004
 belongs 1004
-china 1004 China
+china 1004
 delicious 1004
 finds 1004
 hired 1004
@@ -2008,7 +2006,7 @@ particular 1004
 photos 1004
 proper 1004
 repeat 1004
-rome 1004 Rome
+rome 1004
 site 1004
 statement 1004
 suck 1004
@@ -2079,7 +2077,7 @@ shock 999
 switch 999
 tall 999
 television 999
-arthur 998 Arthur
+arthur 998
 behaviour 880 @us
 behaviour 998 @gb
 clears 998
@@ -2101,9 +2099,9 @@ clever 997
 dealing 997
 drove 997
 hm 997
-lucy 997 Lucy
+lucy 997
 mercy 997
-phil 997 Phil
+phil 997
 plate 997
 poison 997
 shots 997
@@ -2121,19 +2119,19 @@ traffic 996
 wound 996
 yellow 996
 appointment 995
-carl 995 Carl
+carl 995
 checking 995
 chose 995
 council 995
 crack 995
 disease 995
-emma 995 Emma
+emma 995
 healthy 995
-indian 995 Indian
-italian 995 Italian
-jenny 995 Jenny
+indian 995
+italian 995
+jenny 995
 managed 995
-monday 995 Monday
+monday 995
 nation 995
 physical 995
 rat 995
@@ -2142,11 +2140,11 @@ terms 995
 threat 995
 winner 995
 advantage 994
-annie 994 Annie
+annie 994
 aside 994
 below 994
 disgusting 994
-india 994 India
+india 994
 kicked 994
 lips 994
 march 994
@@ -2166,12 +2164,12 @@ effect 993
 enemies 993
 firm 993
 freak 993
-gary 993 Gary
+gary 993
 grandmother 993
 heh 993
 jerk 993
-leo 993 Leo
-luke 993 Luke
+leo 993
+luke 993
 mail 993
 modern 993
 prime 993
@@ -2202,10 +2200,10 @@ taxi 992
 union 992
 value 992
 burned 991
-christian 991 Christian
-claire 991 Claire
+christian 991
+claire 991
 desire 991
-fred 991 Fred
+fred 991
 joking 991
 miracle 991
 monkey 991
@@ -2215,11 +2213,9 @@ rob 991
 smells 991
 songs 991
 swim 991
-washington 991 Washington
+washington 991
 beating 990
 bleeding 990
-bloke 900 @us
-bloke 990 @gb
 capable 990
 carter 990
 chatter 990
@@ -2227,11 +2223,8 @@ disappear 990
 ear 990
 extremely 990
 grateful 990
-haha 990
 hook 990
 metal 990
-mobile 954 @us
-mobile 990 @gb
 passing 990
 protection 990
 rescue 990
@@ -2262,13 +2255,13 @@ candy 988
 curious 988
 dean 988
 edge 988
-josh 988 Josh
+josh 988
 load 988
 mountains 988
 pulling 988
-sean 988 Sean
-susan 988 Susan
-ted 988 Ted
+sean 988
+susan 988
+ted 988
 throwing 988
 tied 988
 unbelievable 988
@@ -2311,13 +2304,13 @@ refuse 986
 solve 986
 surface 986
 theme 986
-africa 985 Africa
+africa 985
 borrow 985
 convinced 985
 egg 985
 escaped 985
 falls 985
-germany 985 Germany
+germany 985
 hunting 985
 intelligence 985
 popular 985
@@ -2332,7 +2325,7 @@ champagne 984
 dust 984
 fallen 984
 internet 984
-kyle 984 Kyle
+kyle 984
 monsieur 984
 presence 984
 someday 984
@@ -2343,7 +2336,7 @@ therefore 984
 tires 984
 warn 984
 americans 983
-april 983 April
+april 983
 blake 983
 clark 983
 coast 983
@@ -2379,21 +2372,21 @@ eve 982
 files 982
 houses 982
 hung 982
-japan 982 Japan
+japan 982
 mistakes 982
 ordinary 982
 signs 982
 successful 982
-california 981 California
-chicago 981 Chicago
+california 981
+chicago 981
 cleaning 981
 creature 981
-elizabeth 981 Elizabeth
+elizabeth 981
 exact 981
 expert 981
 fourth 981
 goal 981
-karen 981 Karen
+karen 981
 lf 981
 separate 981
 served 981
@@ -2420,14 +2413,14 @@ cigarette 979
 explosion 979
 fruit 979
 grade 979
-helen 979 Helen
+helen 979
 juice 979
-julie 979 Julie
+julie 979
 rare 979
 schedule 979
 solution 979
 tower 979
-victor 979 Victor
+victor 979
 wheel 979
 wide 979
 ambulance 978
@@ -2438,7 +2431,7 @@ county 978
 eaten 978
 effort 978
 garage 978
-gordon 978 Gordon
+gordon 978
 knees 978
 neighbours 853 @us
 neighbours 978 @gb
@@ -2491,15 +2484,15 @@ emperor 976
 engaged 976
 freeze 976
 friendly 976
-greg 976 Greg
+greg 976
 incident 976
 jones 976
-julia 976 Julia
+julia 976
 leading 976
 learning 976
 lily 976
 merry 976
-mexico 976 Mexico
+mexico 976
 newspaper 976
 pushed 976
 senior 976
@@ -2509,12 +2502,12 @@ snake 976
 spending 976
 spy 976
 zone 976
-amanda 975 Amanda
+amanda 975
 attitude 975
 elevator 975
 fishing 975
 highness 975
-jamie 975 Jamie
+jamie 975
 kinds 975
 kingdom 975
 negative 975
@@ -2634,7 +2627,7 @@ salt 969
 skills 969
 studying 969
 yard 969
-anne 968 Anne
+anne 968
 commit 968
 emotional 968
 fed 968
@@ -2661,17 +2654,17 @@ events 967
 extraordinary 967
 opposite 967
 parties 967
-patrick 967 Patrick
+patrick 967
 settled 967
 ships 967
 slip 967
 stands 967
-terry 967 Terry
+terry 967
 ability 966
 accepted 966
 agreement 966
 alert 966
-andrew 966 Andrew
+andrew 966
 background 966
 belt 966
 blowing 966
@@ -2679,8 +2672,8 @@ culture 966
 detail 966
 fellas 966
 garbage 966
-hollywood 966 Hollywood
-jackie 966 Jackie
+hollywood 966
+jackie 966
 jesse 966
 minds 966
 panic 966
@@ -2721,7 +2714,7 @@ heavily 964
 online 964
 perform 964
 revolution 964
-sara 964 Sara
+sara 964
 terrific 964
 thin 964
 wasting 964
@@ -2747,18 +2740,15 @@ hits 962
 hunter 962
 hurting 962
 latest 962
-marie 962 Marie
+marie 962
 offence 832 @us
 offence 962 @gb
-quid 859 @us
-quid 962 @gb
 quietly 962
 stan 962
 swing 962
 teaching 962
 urgent 962
 whistle 962
-wtf 962
 agents 961
 assure 961
 behave 961
@@ -2772,9 +2762,9 @@ explanation 961
 lets 961
 mask 961
 mixed 961
-molly 961 Molly
+molly 961
 production 961
-sally 961 Sally
+sally 961
 slave 961
 stays 961
 subtitles 961
@@ -2808,7 +2798,7 @@ greater 959
 guide 959
 guts 959
 jean 959
-linda 959 Linda
+linda 959
 navy 959
 quality 959
 quarter 959
@@ -2817,7 +2807,7 @@ stopping 959
 swimming 959
 transfer 959
 bowl 958
-bruce 958 Bruce
+bruce 958
 cheer 958
 clicks 958
 closet 958
@@ -2836,7 +2826,7 @@ shy 958
 sides 958
 siren 958
 title 958
-vegas 958 Vegas
+vegas 958
 adult 957
 cheating 957
 confess 957
@@ -2844,10 +2834,10 @@ demand 957
 dollar 957
 drama 957
 hopefully 957
-katie 957 Katie
+katie 957
 museum 957
 rolling 957
-roy 957 Roy
+roy 957
 sensitive 957
 supply 957
 suspicious 957
@@ -2855,7 +2845,7 @@ todd 957
 tone 957
 unknown 957
 voices 957
-albert 956 Albert
+albert 956
 boots 956
 bullets 956
 civil 956
@@ -2863,7 +2853,7 @@ crossed 956
 frightened 956
 germans 956
 joint 956
-june 956 June
+june 956
 kills 956
 laws 956
 lou 956
@@ -2872,7 +2862,7 @@ particularly 956
 possibility 956
 sandwich 956
 steady 956
-thursday 956 Thursday
+thursday 956
 trained 956
 warned 956
 accent 955
@@ -2886,11 +2876,11 @@ decisions 955
 express 955
 hong 955
 jokes 955
-joseph 955 Joseph
+joseph 955
 lion 955
 mighty 955
 miserable 955
-oliver 955 Oliver
+oliver 955
 option 955
 organisation 780 @us
 organisation 955 @gb
@@ -2899,43 +2889,44 @@ recall 955
 refused 955
 shine 955
 trail 955
-tuesday 955 Tuesday
+tuesday 955
 wilson 955
-angela 954 Angela
+angela 954
 balance 954
 charity 954
 considering 954
 creatures 954
 customer 954
 degrees 954
-donna 954 Donna
+donna 954
 embarrassed 954
 entered 954
 flag 954
 impression 954
-italy 954 Italy
+italy 954
 jay 954
 kidnapped 954
+mobile 954
 nuclear 954
 protecting 954
 pussy 954
 sec 954
 shout 954
 terribly 954
-vincent 954 Vincent
+vincent 954
 wallet 954
 ages 953
 anytime 953
 bars 953
 blast 953
 ceremony 953
-charlotte 953 Charlotte
+charlotte 953
 concert 953
 conditions 953
 defeat 953
 diamond 953
 gear 953
-jessica 953 Jessica
+jessica 953
 lane 953
 league 953
 network 953
@@ -2944,7 +2935,7 @@ partners 953
 reaction 953
 singer 953
 specific 953
-steven 953 Steven
+steven 953
 version 953
 wounded 953
 aboard 952
@@ -2958,7 +2949,7 @@ designed 952
 entrance 952
 fifth 952
 ghosts 952
-justin 952 Justin
+justin 952
 messed 952
 mysterious 952
 neighbor 952 @us
@@ -2985,7 +2976,7 @@ dreaming 951
 el 951
 enjoying 951
 gym 951
-jordan 951 Jordan
+jordan 951
 kitty 951
 kong 951
 mason 951
@@ -3000,10 +2991,10 @@ tricks 951
 wing 951
 yup 951
 bat 950
-betty 950 Betty
+betty 950
 butter 950
 classic 950
-edward 950 Edward
+edward 950
 fox 950
 frankie 950
 golf 950
@@ -3013,20 +3004,20 @@ insist 950
 kissing 950
 launch 950
 legend 950
-marcus 950 Marcus
+marcus 950
 mix 950
 selfish 950
 shown 950
 skull 950
 tax 950
-texas 950 Texas
+texas 950
 attend 949
 betrayed 949
-bible 949 Bible
+bible 949
 bills 949
 burns 949
 cap 949
-catherine 949 Catherine
+catherine 949
 champion 949
 cheat 949
 describe 949
@@ -3034,13 +3025,13 @@ experiment 949
 generation 949
 grass 949
 homework 949
-lewis 949 Lewis
+lewis 949
 lifetime 949
-margaret 949 Margaret
-nathan 949 Nathan
+margaret 949
+nathan 949
 practically 949
 print 949
-ross 949 Ross
+ross 949
 sauce 949
 servant 949
 steel 949
@@ -3048,7 +3039,7 @@ survived 949
 therapy 949
 throughout 949
 toward 949
-tyler 949 Tyler
+tyler 949
 wipe 949
 beaten 948
 bond 948
@@ -3070,16 +3061,16 @@ religion 948
 scientists 948
 script 948
 sheep 948
-stephen 948 Stephen
+stephen 948
 attractive 947
-barbara 947 Barbara
+barbara 947
 blessed 947
 exercise 947
 footsteps 947
 plain 947
 pretending 947
 rabbit 947
-rebecca 947 Rebecca
+rebecca 947
 recent 947
 removed 947
 sacred 947
@@ -3096,17 +3087,17 @@ dumped 946
 electricity 946
 ending 946
 goodnight 946
-jeremy 946 Jeremy
-jewish 946 Jewish
+jeremy 946
+jewish 946
 lad 946
 mile 946
 motion 946
 murders 946
 reminds 946
 robot 946
-russia 946 Russia
+russia 946
 scratch 946
-tina 946 Tina
+tina 946
 valuable 946
 walks 946
 ali 945
@@ -3152,7 +3143,7 @@ enjoyed 944
 everyday 944
 gain 944
 generous 944
-hannah 944 Hannah
+hannah 944
 holly 944
 identify 944
 idiots 944
@@ -3175,14 +3166,14 @@ deputy 943
 equal 943
 headquarters 943
 incredibly 943
-ken 943 Ken
-michelle 943 Michelle
-oscar 943 Oscar
+ken 943
+michelle 943
+oscar 943
 phones 943
 reckon 943
 related 943
 routine 943
-sophie 943 Sophie
+sophie 943
 spit 943
 systems 943
 temperature 943
@@ -3194,7 +3185,7 @@ vampire 943
 waves 943
 bail 942
 bug 942
-chloe 942 Chloe
+chloe 942
 divorced 942
 doorbell 942
 fields 942
@@ -3228,27 +3219,27 @@ davis 941
 digging 941
 filthy 941
 foolish 941
-ian 941 Ian
+ian 941
 injured 941
-jews 941 Jews
+jews 941
 loaded 941
-nancy 941 Nancy
+nancy 941
 pattern 941
 pet 941
 seats 941
 someplace 941
 somethin 941
-spain 941 Spain
-tokyo 941 Tokyo
+spain 941
+tokyo 941
 visiting 941
-wayne 941 Wayne
+wayne 941
 affairs 940
 anniversary 940
 average 940
 banks 940
 basic 940
 beep 940
-beth 940 Beth
+beth 940
 cliff 940
 documents 940
 ease 940
@@ -3258,11 +3249,11 @@ environment 940
 fetch 940
 forth 940
 interrupt 940
-judy 940 Judy
+judy 940
 nail 940
 pleasant 940
 raped 940
-russell 940 Russell
+russell 940
 satisfied 940
 sport 940
 starving 940
@@ -3287,7 +3278,7 @@ woo 939
 backup 938
 behalf 938
 beings 938
-berlin 938 Berlin
+berlin 938
 beside 938
 bishop 938
 blown 938
@@ -3303,7 +3294,7 @@ harvey 938
 homes 938
 le 938
 machines 938
-martha 938 Martha
+martha 938
 motive 938
 packed 938
 pour 938
@@ -3321,12 +3312,12 @@ benefit 937
 boxes 937
 busted 937
 clay 937
-dennis 937 Dennis
+dennis 937
 developed 937
 drank 937
-dylan 937 Dylan
+dylan 937
 effects 937
-jonathan 937 Jonathan
+jonathan 937
 nearby 937
 ouch 937
 owns 937
@@ -3340,7 +3331,7 @@ comment 936
 downtown 936
 dropping 936
 earl 936
-eva 936 Eva
+eva 936
 exam 936
 fairy 936
 francisco 936
@@ -3362,9 +3353,9 @@ salad 936
 strangers 936
 activity 935
 annoying 935
-anthony 935 Anthony
+anthony 935
 belly 935
-boston 935 Boston
+boston 935
 buzzing 935
 cooper 935
 existence 935
@@ -3373,7 +3364,7 @@ flow 935
 frame 935
 habit 935
 holes 935
-jennifer 935 Jennifer
+jennifer 935
 judgment 935
 knight 935
 landed 935
@@ -3383,7 +3374,7 @@ lousy 935
 monk 935
 prevent 935
 produce 935
-ron 935 Ron
+ron 935
 sample 935
 shelter 935
 slightly 935
@@ -3399,7 +3390,7 @@ criminals 934
 fence 934
 foster 934
 gifts 934
-greek 934 Greek
+greek 934
 hopes 934
 individual 934
 lawyers 934
@@ -3419,14 +3410,14 @@ tries 934
 uncomfortable 934
 underwear 934
 ward 934
-wednesday 934 Wednesday
+wednesday 934
 yay 934
 appeared 933
 batman 933
 bells 933
 comin 933
 cried 933
-derek 933 Derek
+derek 933
 earned 933
 heavens 933
 hoped 933
@@ -3437,7 +3428,7 @@ pope 933
 reveal 933
 traveling 933 @us
 vince 933
-virginia 933 Virginia
+virginia 933
 wives 933
 worker 933
 worrying 933
@@ -3460,7 +3451,7 @@ host 932
 impact 932
 invented 932
 lessons 932
-matthew 932 Matthew
+matthew 932
 monitor 932
 mud 932
 occasion 932
@@ -3474,7 +3465,7 @@ relief 932
 robbed 932
 sets 932
 signature 932
-britain 931 Britain
+britain 931
 casey 931
 claims 931
 companies 931
@@ -3513,7 +3504,7 @@ farewell 930
 fifty 930
 fools 930
 helicopter 930
-jacob 930 Jacob
+jacob 930
 kit 930
 mickey 930
 moaning 930
@@ -3529,7 +3520,7 @@ slipped 930
 spin 930
 accounts 929
 cheated 929
-cia 929 CIA
+cia 929
 clown 929
 ex 929
 extreme 929
@@ -3596,7 +3587,7 @@ gates 927
 grabbed 927
 highest 927
 increase 927
-mars 927 Mars
+mars 927
 meanwhile 927
 nate 927
 pigs 927
@@ -3608,7 +3599,7 @@ academy 926
 acts 926
 beats 926
 bombs 926
-caroline 926 Caroline
+caroline 926
 commercial 926
 consequences 926
 corpse 926
@@ -3619,9 +3610,9 @@ exists 926
 furniture 926
 hop 926
 judges 926
-louise 926 Louise
-olivia 926 Olivia
-ralph 926 Ralph
+louise 926
+olivia 926
+ralph 926
 reverend 926
 scale 926
 schools 926
@@ -3635,7 +3626,7 @@ worthy 926
 chamber 925
 creepy 925
 destruction 925
-ethan 925 Ethan
+ethan 925
 exhausted 925
 fascinating 925
 groups 925
@@ -3643,7 +3634,7 @@ imagined 925
 instance 925
 joining 925
 jumping 925
-keith 925 Keith
+keith 925
 lightning 925
 malcolm 925
 monsters 925
@@ -3674,7 +3665,7 @@ experienced 924
 granted 924
 investigating 924
 jazz 924
-july 924 July
+july 924
 junk 924
 kicking 924
 liver 924
@@ -3701,7 +3692,7 @@ fort 923
 helpful 923
 jin 923
 joan 923
-latin 923 Latin
+latin 923
 moron 923
 parent 923
 passes 923
@@ -3730,7 +3721,7 @@ liberty 922
 liquor 922
 moral 922
 penis 922
-philip 922 Philip
+philip 922
 pole 922
 sammy 922
 scientist 922
@@ -3739,7 +3730,7 @@ thirsty 922
 widow 922
 active 921
 aid 921
-alexander 921 Alexander
+alexander 921
 conversations 921
 driven 921
 drives 921
@@ -3764,7 +3755,7 @@ tools 921
 trauma 921
 washed 921
 waters 921
-aaron 920 Aaron
+aaron 920
 attached 920
 brief 920
 core 920
@@ -3772,7 +3763,7 @@ divine 920
 dressing 920
 eternal 920
 fabulous 920
-florida 920 Florida
+florida 920
 goat 920
 guessing 920
 jam 920
@@ -3787,7 +3778,7 @@ serial 920
 thieves 920
 troubles 920
 twins 920
-victoria 920 Victoria
+victoria 920
 whiskey 920
 abuse 919
 arguing 919
@@ -3797,9 +3788,9 @@ characters 919
 constantly 919
 cooked 919
 corn 919
-craig 919 Craig
+craig 919
 development 919
-diane 919 Diane
+diane 919
 dreamed 919
 fits 919
 forms 919
@@ -3817,7 +3808,7 @@ nicely 919
 prick 919
 propose 919
 relatives 919
-ruth 919 Ruth
+ruth 919
 sharing 919
 soap 919
 stabbed 919
@@ -3851,9 +3842,9 @@ hostage 918
 insult 918
 lemon 918
 maintain 918
-miami 918 Miami
+miami 918
 net 918
-owen 918 Owen
+owen 918
 plates 918
 porn 918
 possession 918
@@ -3873,7 +3864,7 @@ upper 918
 visitors 918
 warehouse 918
 wealth 918
-zoe 918 Zoe
+zoe 918
 appeal 917
 banging 917
 bout 917
@@ -3891,10 +3882,10 @@ happily 917
 honeymoon 917
 indians 917
 marshall 917
-nicole 917 Nicole
+nicole 917
 occurred 917
 praise 917
-scotland 917 Scotland
+scotland 917
 sins 917
 testimony 917
 ambassador 916
@@ -3904,7 +3895,7 @@ beans 916
 bears 916
 blonde 916
 buildings 916
-canada 916 Canada
+canada 916
 catching 916
 checks 916
 clicking 916
@@ -3990,7 +3981,7 @@ pork 914
 promises 914
 russians 914
 sends 914
-september 914 September
+september 914
 shawn 914
 shortly 914
 slide 914
@@ -4020,7 +4011,7 @@ madness 913
 manner 913
 motel 913
 mount 913
-natalie 913 Natalie
+natalie 913
 nelson 913
 norman 913
 pound 913
@@ -4049,8 +4040,8 @@ harris 912
 hip 912
 homeless 912
 indistinctly 912
-janet 912 Janet
-korea 912 Korea
+janet 912
+korea 912
 labor 912 @us
 log 912
 mall 912
@@ -4084,7 +4075,7 @@ plot 911
 polish 911
 privacy 911
 pub 911
-raymond 911 Raymond
+raymond 911
 riley 911
 satellite 911
 sonny 911
@@ -4092,15 +4083,14 @@ temporary 911
 tons 911
 treating 911
 weed 911
-wendy 911 Wendy
+wendy 911
 wisdom 911
 affect 910
 basis 910
 blessing 910
 booked 910
 bothered 910
-btw 910
-catholic 910 Catholic
+catholic 910
 cents 910
 drops 910
 fires 910
@@ -4111,11 +4101,10 @@ inner 910
 item 910
 kings 910
 leak 910
-lmao 910
 manners 910
 meters 910
 necessarily 910
-neil 910 Neil
+neil 910
 patch 910
 proposal 910
 provided 910
@@ -4126,8 +4115,7 @@ returns 910
 searched 910
 sighing 910
 sticks 910
-sydney 910 Sydney
-tbh 910
+sydney 910
 twist 910
 added 909
 amber 909
@@ -4173,7 +4161,7 @@ bid 908
 boo 908
 booze 908
 causes 908
-christine 908 Christine
+christine 908
 constant 908
 cuts 908
 damaged 908
@@ -4187,9 +4175,9 @@ largest 908
 logan 908
 medication 908
 mo 908
-moscow 908 Moscow
+moscow 908
 nest 908
-noah 908 Noah
+noah 908
 palm 908
 pops 908
 require 908
@@ -4212,10 +4200,10 @@ editor 907
 engines 907
 fleet 907
 fund 907
-irish 907 Irish
+irish 907
 lame 907
 mel 907
-october 907 October
+october 907
 phase 907
 preparing 907
 prom 907
@@ -4236,14 +4224,14 @@ entertainment 906
 focused 906
 fu 906
 gathered 906
-graham 906 Graham
+graham 906
 horror 906
 intended 906
 ivan 906
-korean 906 Korean
-liam 906 Liam
+korean 906
+liam 906
 limited 906
-lincoln 906 Lincoln
+lincoln 906
 mi 906
 nut 906
 operate 906
@@ -4269,18 +4257,18 @@ brandon 905
 chicks 905
 civilisation 774 @us
 civilisation 905 @gb
-colin 905 Colin
+colin 905
 computers 905
 daisy 905
 delicate 905
 demands 905
-european 905 European
+european 905
 executive 905
 grandson 905
 gunshots 905
 holmes 905
 independent 905
-lauren 905 Lauren
+lauren 905
 leslie 905
 method 905
 needle 905
@@ -4301,7 +4289,7 @@ traditional 905
 weakness 905
 zoo 905
 audition 904
-australia 904 Australia
+australia 904
 backwards 904
 bacon 904
 baron 904
@@ -4313,7 +4301,7 @@ click 904
 con 904
 diary 904
 diego 904
-dutch 904 Dutch
+dutch 904
 forgiveness 904
 fucker 904
 gently 904
@@ -4324,7 +4312,7 @@ kidnapping 904
 marshal 904
 massage 904
 menu 904
-mexican 904 Mexican
+mexican 904
 mitch 904
 operations 904
 passengers 904
@@ -4381,7 +4369,7 @@ heather 902
 hooked 902
 inspired 902
 investment 902
-jill 902 Jill
+jill 902
 lands 902
 leather 902
 leonard 902
@@ -4394,22 +4382,22 @@ requires 902
 ruby 902
 safer 902
 tag 902
-thanksgiving 902 Thanksgiving
+thanksgiving 902
 understands 902
 worn 902
-adrian 901 Adrian
+adrian 901
 adults 901
 ashes 901
 boats 901
 closely 901
-donald 901 Donald
+donald 901
 guardian 901
 halt 901
 happier 901
 immunity 901
 kang 901
 khan 901
-megan 901 Megan
+megan 901
 misunderstanding 901
 parade 901
 pearl 901
@@ -4423,6 +4411,7 @@ struggling 901
 terror 901
 tire 901
 yen 901
+bloke 900
 boot 900
 breasts 900
 candidate 900
@@ -4445,7 +4434,7 @@ lance 900
 larger 900
 laughed 900
 lungs 900
-november 900 November
+november 900
 radiation 900
 raining 900
 register 900
@@ -4460,12 +4449,8 @@ types 900
 unconscious 900
 wade 900
 ace 899
-asap 899
-aww 899
 belonged 899
 benny 899
-biscuit 794 @us
-biscuit 899 @gb
 bureau 899
 carson 899
 cart 899
@@ -4479,47 +4464,28 @@ develop 899
 di 899
 dismissed 899
 drawer 899
-ellie 899 Ellie
+ellie 899
 en 899
-fortnight 730 @us
-fortnight 899 @gb
 franklin 899
 gabriel 899
 gut 899
-gutted 687 @us
-gutted 899 @gb
-hahaha 899
-halloween 899 Halloween
+halloween 899
 harper 899
 hunger 899
 identified 899
-idk 899
 immediate 899
-innit 820 @us
-innit 899 @gb
-loo 781 @us
-loo 899 @gb
-moms 899 @us
 nanny 899
 nap 899
 organized 899 @us
 pillow 899
 pm 899
-queue 784 @us
-queue 899 @gb
 retreat 899
 seth 899
 severe 899
 splendid 899
-ta 862 @us
-ta 899 @gb
-telly 794 @us
-telly 899 @gb
 troy 899
 vital 899
 vulnerable 899
-wifi 899
-yall 899 @us
 yang 899
 alicia 898
 alike 898
@@ -4554,7 +4520,7 @@ physically 898
 produced 898
 relative 898
 roaring 898
-samantha 898 Samantha
+samantha 898
 sebastian 898
 servants 898
 sire 898
@@ -4567,12 +4533,12 @@ arrival 897
 bait 897
 barney 897
 basket 897
-christopher 897 Christopher
+christopher 897
 counsel 897
 dignity 897
 directed 897
 disturbing 897
-dorothy 897 Dorothy
+dorothy 897
 economy 897
 electronic 897
 explains 897
@@ -4598,7 +4564,7 @@ sirens 897
 stink 897
 tara 897
 toes 897
-tracy 897 Tracy
+tracy 897
 unexpected 897
 whimpering 897
 worlds 897
@@ -4632,14 +4598,14 @@ mario 896
 mitchell 896
 mob 896
 oath 896
-paula 896 Paula
+paula 896
 puppy 896
 stare 896
 supreme 896
 threaten 896
 tissue 896
 vessel 896
-vietnam 896 Vietnam
+vietnam 896
 adorable 895
 advise 895
 apologies 895
@@ -4707,9 +4673,9 @@ armour 756 @us
 armour 893 @gb
 breast 893
 commitment 893
-december 893 December
+december 893
 described 893
-egypt 893 Egypt
+egypt 893
 error 893
 geez 893
 giggling 893
@@ -4730,7 +4696,7 @@ sings 893
 sixth 893
 visitor 893
 allison 892
-andrea 892 Andrea
+andrea 892
 banana 892
 bin 892
 cemetery 892
@@ -4799,7 +4765,7 @@ symptoms 891
 ton 891
 vanessa 891
 visual 891
-african 890 African
+african 890
 arrangements 890
 assigned 890
 attacking 890
@@ -4852,9 +4818,9 @@ folk 889
 heels 889
 jon 889
 ladder 889
-melissa 889 Melissa
+melissa 889
 mere 889
-ms 889 Ms
+ms 889
 primary 889
 psycho 889
 raid 889
@@ -4884,7 +4850,7 @@ dull 888
 frog 888
 grip 888
 items 888
-kent 888 Kent
+kent 888
 kindness 888
 lawrence 888
 lloyd 888
@@ -4896,7 +4862,7 @@ relations 888
 risks 888
 rosie 888
 rumor 888 @us
-sandra 888 Sandra
+sandra 888
 shove 888
 skirt 888
 surprises 888
@@ -4931,9 +4897,9 @@ ginger 887
 improve 887
 infection 887
 instrumental 887
-iraq 887 Iraq
-israel 887 Israel
-january 887 January
+iraq 887
+israel 887
+january 887
 kindly 887
 loses 887
 lung 887
@@ -4951,7 +4917,7 @@ whale 887
 whistles 887
 wiped 887
 accidentally 886
-becky 886 Becky
+becky 886
 bleed 886
 candles 886
 cindy 886
@@ -4982,7 +4948,7 @@ psychic 886
 recovery 886
 signing 886
 sits 886
-stuart 886 Stuart
+stuart 886
 tech 886
 upside 886
 villa 886
@@ -5003,7 +4969,7 @@ hatred 885
 kilometres 787 @us
 kilometres 885 @gb
 kurt 885
-pacific 885 Pacific
+pacific 885
 persons 885
 pos 885
 risky 885
@@ -5057,7 +5023,7 @@ fulfil 883 @gb
 gwen 883
 helpless 883
 institute 883
-joel 883 Joel
+joel 883
 kennedy 883
 meets 883
 miranda 883
@@ -5075,13 +5041,13 @@ tanks 883
 technical 883
 therapist 883
 worship 883
-alison 882 Alison
+alison 882
 assholes 882
 bass 882
-benjamin 882 Benjamin
+benjamin 882
 blocked 882
-brazil 882 Brazil
-brooklyn 882 Brooklyn
+brazil 882
+brooklyn 882
 brutal 882
 cafe 882
 chi 882
@@ -5147,7 +5113,7 @@ stream 881
 sweater 881
 trains 881
 val 881
-allah 880 Allah
+allah 880
 balloon 880
 broadcast 880
 concrete 880
@@ -5180,7 +5146,7 @@ vegetables 880
 absence 879
 affection 879
 backs 879
-brenda 879 Brenda
+brenda 879
 creep 879
 discipline 879
 dudes 879
@@ -5224,7 +5190,7 @@ farmers 878
 intentions 878
 jolly 878
 naive 878
-nicholas 878 Nicholas
+nicholas 878
 philosophy 878
 plague 878
 privilege 878
@@ -5281,7 +5247,7 @@ recipe 877
 roots 877
 sector 877
 shares 877
-sharon 877 Sharon
+sharon 877
 snakes 877
 sniffs 877
 suspicion 877
@@ -5335,9 +5301,9 @@ expenses 875
 fatal 875
 hears 875
 illusion 875
-katherine 875 Katherine
+katherine 875
 kay 875
-manhattan 875 Manhattan
+manhattan 875
 mature 875
 meals 875
 mill 875
@@ -5393,7 +5359,7 @@ smashed 874
 tournament 874
 traces 874
 website 874
-zach 874 Zach
+zach 874
 alfred 873
 almighty 873
 ana 873
@@ -5414,9 +5380,9 @@ ding 873
 disgrace 873
 fellows 873
 fur 873
-georgia 873 Georgia
+georgia 873
 hardest 873
-hawaii 873 Hawaii
+hawaii 873
 hee 873
 included 873
 kirk 873
@@ -5475,7 +5441,7 @@ jewels 872
 legally 872
 loads 872
 monkeys 872
-muslim 872 Muslim
+muslim 872
 nurses 872
 orbit 872
 passenger 872
@@ -5520,49 +5486,36 @@ theirs 871
 thud 871
 applied 870
 assured 870
-biscuits 816 @us
-biscuits 870 @gb
 brass 870
 butterfly 870
 cal 870
-cheeky 784 @us
-cheeky 870 @gb
 chemistry 870
 companion 870
 contacted 870
 covers 870
-cuppa 615 @us
-cuppa 870 @gb
 dee 870
 dialogue 870
-diaper 870 @us
-diaper 790 @gb
-douglas 870 Douglas
+douglas 870
 ego 870
 elected 870
-elvis 870 Elvis
+elvis 870
 email 870
-february 870 February
+february 870
 forgiven 870
 forty 870
 irene 870
-jumper 783 @us
-jumper 870 @gb
 label 870
 lottery 870
 lust 870
-phoenix 870 Phoenix
-pls 870
+phoenix 870
 programme 870
 proven 870
 publicity 870
 rarely 870
 sandwiches 870
-shakespeare 870 Shakespeare
-sheila 870 Sheila
+shakespeare 870
+sheila 870
 shrink 870
-sidewalk 870 @us
-sidewalk 790 @gb
 sleeps 870
 subjects 870
 sung 870
@@ -5577,14 +5530,14 @@ wyatt 870
 zack 870
 accomplished 869
 administration 869
-afghanistan 869 Afghanistan
+afghanistan 869
 allergic 869
 announced 869
 apples 869
-atlantic 869 Atlantic
+atlantic 869
 bent 869
 bets 869
-buddha 869 Buddha
+buddha 869
 caitlyn 869
 campbell 869
 capacity 869
@@ -5639,6 +5592,7 @@ via 869
 wells 869
 angie 868
 archer 868
+aww 868
 bicycle 868
 boyd 868
 clarence 868
@@ -5661,7 +5615,7 @@ organise 739 @us
 organise 868 @gb
 pregnancy 868
 ruled 868
-seattle 868 Seattle
+seattle 868
 sonia 868
 survivor 868
 versus 868
@@ -5673,7 +5627,7 @@ assist 867
 avoiding 867
 ballet 867
 bees 867
-chad 867 Chad
+chad 867
 championship 867
 civilian 867
 cloth 867
@@ -5681,7 +5635,7 @@ cracking 867
 creaking 867
 customs 867
 dawson 867
-facebook 867 Facebook
+facebook 867
 fighters 867
 float 867
 florence 867
@@ -5816,7 +5770,7 @@ rode 864
 savings 864
 scores 864
 seeds 864
-stephanie 864 Stephanie
+stephanie 864
 stewart 864
 triple 864
 trousers 864
@@ -5849,8 +5803,8 @@ umbrella 863
 villain 863
 whew 863
 willy 863
-asia 862 Asia
-asian 862 Asian
+asia 862
+asian 862
 auto 862
 bearing 862
 beverly 862
@@ -5867,7 +5821,7 @@ echo 862
 eliminate 862
 fanny 862
 fletcher 862
-houston 862 Houston
+houston 862
 independence 862
 indicate 862
 involve 862
@@ -5887,6 +5841,7 @@ stepping 862
 stevie 862
 stressed 862
 swamp 862
+ta 862
 tess 862
 traveled 862 @us
 tucker 862
@@ -5900,21 +5855,21 @@ assassin 861
 blaming 861
 bon 861
 camping 861
-cleveland 861 Cleveland
+cleveland 861
 compound 861
 convincing 861
 crucial 861
-dallas 861 Dallas
+dallas 861
 depth 861
 dreamt 861
 elaine 861
 elegant 861
 fart 861
-fiona 861 Fiona
+fiona 861
 fulfill 861 @us
 graduated 861
 howling 861
-kathy 861 Kathy
+kathy 861
 lex 861
 manual 861
 occur 861
@@ -5971,7 +5926,7 @@ otto 860
 panel 860
 principles 860
 riot 860
-samuel 860 Samuel
+samuel 860
 scenario 860
 sequence 860
 settlement 860
@@ -6026,6 +5981,7 @@ persuade 859
 phoned 859
 popped 859
 pose 859
+quid 859
 regard 859
 ruins 859
 rupees 859
@@ -6045,7 +6001,7 @@ crab 858
 cricket 858
 differences 858
 divided 858
-einstein 858 Einstein
+einstein 858
 fluid 858
 inaudible 858
 initial 858
@@ -6079,7 +6035,7 @@ chopper 857
 classified 857
 conquer 857
 cottage 857
-cuba 857 Cuba
+cuba 857
 cultural 857
 despair 857
 dip 857
@@ -6166,7 +6122,7 @@ specialist 856
 starve 856
 swords 856
 trips 856
-venus 856 Venus
+venus 856
 accuse 855
 agenda 855
 behold 855
@@ -6198,7 +6154,7 @@ soo 855
 spying 855
 straw 855
 swiss 855
-switzerland 855 Switzerland
+switzerland 855
 tourists 855
 weigh 855
 witches 855
@@ -6209,7 +6165,7 @@ blamed 854
 blond 854
 bombing 854
 cd 854
-chelsea 854 Chelsea
+chelsea 854
 choosing 854
 confidential 854
 dash 854
@@ -6223,7 +6179,7 @@ heights 854
 herd 854
 integrity 854
 invention 854
-isabel 854 Isabel
+isabel 854
 jae 854
 kicks 854
 loop 854
@@ -6272,7 +6228,7 @@ corridor 853
 crow 853
 database 853
 dozens 853
-ella 853 Ella
+ella 853
 embarrass 853
 encourage 853
 ernie 853
@@ -6280,7 +6236,7 @@ expense 853
 failing 853
 fountain 853
 gained 853
-gps 853 GPS
+gps 853
 grades 853
 heartbeat 853
 hudson 853
@@ -6308,7 +6264,7 @@ resign 853
 restore 853
 seize 853
 sucking 853
-venice 853 Venice
+venice 853
 visits 853
 attic 852
 aunty 852
@@ -6316,7 +6272,6 @@ bands 852
 bernie 852
 bert 852
 brake 852
-brb 852
 ciao 852
 cooler 852
 coroner 852
@@ -6340,34 +6295,22 @@ inappropriate 852
 jade 852
 jonas 852
 jr 852
-knackered 656 @us
-knackered 852 @gb
 legitimate 852
-lorry 752 @us
-lorry 852 @gb
 maker 852
 marching 852
 metres 852
-milan 852 Milan
-pavement 747 @us
-pavement 852 @gb
+milan 852
 photography 852
 plea 852
 polly 852
 railroad 852
 randall 852
 reese 852
-selfie 852
 sentimental 852
 sting 852
 straighten 852
-streaming 852
 supporting 852
-takeaway 631 @us
-takeaway 852 @gb
 touches 852
-trainers 700 @us
-trainers 852 @gb
 vengeance 852
 whores 852
 youngest 852
@@ -6424,7 +6367,7 @@ deserted 850
 discount 850
 divide 850
 dj 850
-easter 850 Easter
+easter 850
 emotionally 850
 essentially 850
 esther 850
@@ -6449,7 +6392,7 @@ modest 850
 ofthe 850
 peg 850
 pledge 850
-poland 850 Poland
+poland 850
 pressing 850
 reduced 850
 rum 850
@@ -6510,7 +6453,7 @@ sullivan 849
 superintendent 849
 unto 849
 vet 849
-vienna 849 Vienna
+vienna 849
 accusing 848
 allowing 848
 bella 848
@@ -6531,17 +6474,17 @@ hence 848
 hissing 848
 humiliated 848
 inevitable 848
-ireland 848 Ireland
+ireland 848
 jose 848
 kai 848
-napoleon 848 Napoleon
+napoleon 848
 orchestra 848
 profits 848
 purchase 848
 refuses 848
 resident 848
 rival 848
-seoul 848 Seoul
+seoul 848
 serena 848
 shelf 848
 sniffing 848
@@ -6579,7 +6522,7 @@ hollow 847
 hoo 847
 instruments 847
 invest 847
-jerusalem 847 Jerusalem
+jerusalem 847
 knights 847
 lizzie 847
 marines 847
@@ -6606,7 +6549,7 @@ stew 847
 stunning 847
 suspenseful 847
 swallowed 847
-swedish 847 Swedish
+swedish 847
 tearing 847
 towels 847
 triumph 847
@@ -6632,7 +6575,7 @@ haul 846
 honks 846
 instantly 846
 insulted 846
-joshua 846 Joshua
+joshua 846
 ling 846
 magnetic 846
 marge 846
@@ -6653,7 +6596,7 @@ wardrobe 846
 yoon 846
 additional 845
 anchor 845
-arabic 845 Arabic
+arabic 845
 axe 845
 bennett 845
 blanche 845
@@ -6667,7 +6610,7 @@ curtains 845
 dang 845
 examination 845
 frightening 845
-greece 845 Greece
+greece 845
 gypsy 845
 heavenly 845
 intent 845
@@ -6788,7 +6731,7 @@ zip 843
 accomplish 842
 amelia 842
 approached 842
-arizona 842 Arizona
+arizona 842
 artificial 842
 backed 842
 bake 842
@@ -6797,7 +6740,7 @@ burial 842
 chorus 842
 delayed 842
 detention 842
-dvd 842 DVD
+dvd 842
 equals 842
 extend 842
 fare 842
@@ -6809,7 +6752,7 @@ lynn 842
 mechanic 842
 mechanical 842
 motherfuckers 842
-mumbai 842 Mumbai
+mumbai 842
 nana 842
 pipes 842
 pretended 842
@@ -6828,8 +6771,8 @@ contracts 841
 countryside 841
 courtney 841
 dealers 841
-delhi 841 Delhi
-devon 841 Devon
+delhi 841
+devon 841
 dispatch 841
 ducks 841
 gown 841
@@ -6902,7 +6845,7 @@ consult 839
 cynthia 839
 disposal 839
 entertain 839
-evelyn 839 Evelyn
+evelyn 839
 exploded 839
 faggot 839
 fran 839
@@ -6913,7 +6856,7 @@ handcuffs 839
 happiest 839
 healed 839
 hunch 839
-kansas 839 Kansas
+kansas 839
 lease 839
 lined 839
 lure 839
@@ -6987,13 +6930,13 @@ wheat 838
 xena 838
 abducted 837
 abused 837
-arab 837 Arab
+arab 837
 arresting 837
 artie 837
 bosses 837
 brett 837
 bumped 837
-chester 837 Chester
+chester 837
 chili 837 @us
 conrad 837
 contained 837
@@ -7007,7 +6950,7 @@ gerald 837
 harriet 837
 hath 837
 hay 837
-jupiter 837 Jupiter
+jupiter 837
 kilometers 837 @us
 kin 837
 klaus 837
@@ -7063,7 +7006,7 @@ ominous 836
 organize 836 @us
 oui 836
 overseas 836
-oxford 836 Oxford
+oxford 836
 parlour 708 @us
 parlour 836 @gb
 poems 836
@@ -7072,7 +7015,7 @@ reflection 836
 reject 836
 robe 836
 sensors 836
-shanghai 836 Shanghai
+shanghai 836
 shin 836
 sniper 836
 stinking 836
@@ -7102,24 +7045,24 @@ destined 835
 evacuate 835
 farther 835
 flattered 835
-gemma 835 Gemma
+gemma 835
 graves 835
 grocery 835
 heel 835
-holland 835 Holland
+holland 835
 hooray 835
 hurricane 835
 improved 835
 ingredients 835
 ironic 835
 jonah 835
-judith 835 Judith
+judith 835
 limo 835
 listed 835
 matty 835
 mills 835
 mini 835
-ohio 835 Ohio
+ohio 835
 pals 835
 pilots 835
 pinch 835
@@ -7132,8 +7075,8 @@ sip 835
 skipper 835
 snaps 835
 spa 835
-sweden 835 Sweden
-turkish 835 Turkish
+sweden 835
+turkish 835
 umm 835
 utterly 835
 advised 834
@@ -7143,12 +7086,12 @@ authorised 834 @gb
 awards 834
 betrayal 834
 burton 834
-canadian 834 Canadian
-christians 834 Christians
+canadian 834
+christians 834
 collector 834
 danielle 834
-denver 834 Denver
-detroit 834 Detroit
+denver 834
+detroit 834
 disappearance 834
 doris 834
 exhibition 834
@@ -7162,10 +7105,10 @@ hiring 834
 keeper 834
 krishna 834
 luther 834
-madrid 834 Madrid
+madrid 834
 meaningless 834
 parks 834
-philadelphia 834 Philadelphia
+philadelphia 834
 physician 834
 pier 834
 psychology 834
@@ -7229,10 +7172,10 @@ stevens 833
 submarine 833
 sushi 833
 tammy 833
-thai 833 Thai
+thai 833
 timmy 833
 towns 833
-usa 833 USA
+usa 833
 whoops 833
 wishing 833
 xiao 833
@@ -7252,7 +7195,7 @@ dared 832
 des 832
 detect 832
 disappears 832
-egyptian 832 Egyptian
+egyptian 832
 fortress 832
 franco 832
 garrett 832
@@ -7282,7 +7225,7 @@ warp 832
 workshop 832
 alongside 831
 anita 831
-barbie 831 Barbie
+barbie 831
 battlefield 831
 beckett 831
 behaving 831
@@ -7317,7 +7260,7 @@ manuel 831
 mint 831
 nerd 831
 oughta 831
-pakistan 831 Pakistan
+pakistan 831
 peach 831
 peculiar 831
 pissing 831
@@ -7350,7 +7293,7 @@ bites 830
 boundaries 830
 caution 830
 claiming 830
-darren 830 Darren
+darren 830
 defensive 830
 delight 830
 ellis 830
@@ -7368,7 +7311,7 @@ kenneth 830
 misunderstood 830
 nude 830
 obligation 830
-patricia 830 Patricia
+patricia 830
 portal 830
 qualities 830
 recognition 830
@@ -7390,7 +7333,6 @@ antoine 829
 ari 829
 associated 829
 bananas 829
-bluetooth 829 Bluetooth
 bradley 829
 cheerful 829
 classy 829
@@ -7403,12 +7345,8 @@ deb 829
 engineers 829
 fag 829
 finals 829
-fiver 671 @us
-fiver 829 @gb
 gabe 829
 handing 829
-hehe 829
-inbox 829
 inherited 829
 intellectual 829
 jammed 829
@@ -7416,26 +7354,19 @@ longest 829
 magnum 829
 marion 829
 millionaire 829
-motorway 668 @us
-motorway 829 @gb
 mushrooms 829
-nasa 829 NASA
+nasa 829
 nolan 829
 offend 829
 overwhelming 829
-plz 829
 realistic 829
 reflect 829
 reserved 829
-roundabout 661 @us
-roundabout 829 @gb
 saints 829
 sherry 829
 sleeve 829
 spock 829
 sufficient 829
-tenner 658 @us
-tenner 829 @gb
 toni 829
 vomit 829
 waits 829
@@ -7458,6 +7389,7 @@ lasts 828
 laurel 828
 losses 828
 milo 828
+moms 828 @us
 musicians 828
 overtime 828
 percy 828
@@ -7493,7 +7425,7 @@ madman 827
 males 827
 managing 827
 matching 827
-newton 827 Newton
+newton 827
 poke 827
 programs 827
 properties 827
@@ -7516,7 +7448,7 @@ swap 827
 traced 827
 trials 827
 trump 827
-uk 827 UK
+uk 827
 virtually 827
 agrees 826
 antique 826
@@ -7625,7 +7557,7 @@ mining 824
 nan 824
 needles 824
 noted 824
-obama 824 Obama
+obama 824
 onions 824
 peterson 824
 preferred 824
@@ -7641,7 +7573,7 @@ slipping 824
 slower 824
 squirrel 824
 stray 824
-suzanne 824 Suzanne
+suzanne 824
 underestimate 824
 void 824
 werewolf 824
@@ -7669,7 +7601,7 @@ entertaining 823
 enthusiasm 823
 funding 823
 ga 823
-geoffrey 823 Geoffrey
+geoffrey 823
 greatly 823
 hardware 823
 hastings 823
@@ -7709,14 +7641,14 @@ tramp 823
 veil 823
 waving 823
 whipped 823
-abigail 822 Abigail
+abigail 822
 armies 822
-atlanta 822 Atlanta
+atlanta 822
 bash 822
 booty 822
 candidates 822
 careless 822
-carolina 822 Carolina
+carolina 822
 carrier 822
 carrington 822
 comb 822
@@ -7759,12 +7691,12 @@ tha 822
 transformed 822
 vibe 822
 wesley 822
-alaska 821 Alaska
+alaska 821
 alter 821
 billie 821
 caller 821
 clowns 821
-colorado 821 Colorado
+colorado 821
 competitive 821
 cunning 821
 elbow 821
@@ -7795,7 +7727,7 @@ protein 821
 rational 821
 regularly 821
 rendezvous 821
-scottish 821 Scottish
+scottish 821
 seasons 821
 select 821
 senor 821
@@ -7836,6 +7768,7 @@ honours 691 @us
 honours 820 @gb
 immigration 820
 injustice 820
+innit 820
 insanity 820
 jackass 820
 janitor 820
@@ -7928,18 +7861,18 @@ heidi 818
 hospitality 818
 hunted 818
 ira 818
-joanna 818 Joanna
+joanna 818
 lining 818
 locations 818
 merlin 818
 microphone 818
 mirrors 818
-muslims 818 Muslims
+muslims 818
 ninth 818
 overboard 818
 overwhelmed 818
 poisonous 818
-preston 818 Preston
+preston 818
 providing 818
 recommendation 818
 reconsider 818
@@ -7958,14 +7891,14 @@ toll 818
 transform 818
 yuri 818
 affects 817
-australian 817 Australian
+australian 817
 baggage 817
-baltimore 817 Baltimore
+baltimore 817
 bangs 817
 biting 817
 borders 817
 boxer 817
-churchill 817 Churchill
+churchill 817
 claw 817
 clinton 817
 colby 817
@@ -7989,7 +7922,7 @@ olympic 817
 paralysed 652 @us
 paralysed 817 @gb
 petition 817
-ronald 817 Ronald
+ronald 817
 sage 817
 scumbag 817
 sherman 817
@@ -8002,13 +7935,14 @@ traitors 817
 tribute 817
 undo 817
 vanish 817
-vietnamese 817 Vietnamese
+vietnamese 817
 weddings 817
 whilst 817
 wilderness 817
 acquired 816
 adventures 816
 barracks 816
+biscuits 816
 blend 816
 brent 816
 bushes 816
@@ -8074,10 +8008,10 @@ fruits 815
 gangs 815
 gasoline 815
 gaze 815
-google 815 Google
+google 815
 grandchildren 815
 ifyou 815
-iran 815 Iran
+iran 815
 je 815
 jerome 815
 julien 815
@@ -8166,7 +8100,7 @@ shaped 814
 showers 814
 slavery 814
 specially 814
-thailand 814 Thailand
+thailand 814
 trumpet 814
 typing 814
 wo 814
@@ -8287,14 +8221,14 @@ compartment 811
 compensation 811
 confuse 811
 contempt 811
-darwin 811 Darwin
+darwin 811
 duchess 811
 erased 811
 fiance 811
 flock 811
 foam 811
 glimpse 811
-goa 811 Goa
+goa 811
 gulf 811
 hotter 811
 hustle 811
@@ -8338,9 +8272,9 @@ viewers 811
 wage 811
 yankee 811
 achievement 810
-amsterdam 810 Amsterdam
+amsterdam 810
 ban 810
-bbc 810 BBC
+bbc 810
 brace 810
 cafeteria 810
 callie 810
@@ -8363,7 +8297,7 @@ mercury 810
 monastery 810
 moose 810
 newly 810
-pamela 810 Pamela
+pamela 810
 peek 810
 powell 810
 radius 810
@@ -8419,7 +8353,7 @@ labs 809
 medieval 809
 melted 809
 microwave 809
-mississippi 809 Mississippi
+mississippi 809
 mwah 809
 narcotics 809
 pact 809
@@ -8434,7 +8368,7 @@ troop 809
 turk 809
 unbearable 809
 upsetting 809
-vip 809 VIP
+vip 809
 voiceover 809
 warner 809
 advisor 808
@@ -8528,14 +8462,14 @@ machinery 807
 mat 807
 missions 807
 motherfucking 807
-naples 807 Naples
+naples 807
 nder 807
 negotiations 807
 nightclub 807
 observed 807
 overheard 807
 panda 807
-portuguese 807 Portuguese
+portuguese 807
 preliminary 807
 processing 807
 promote 807
@@ -8564,9 +8498,9 @@ beacon 806
 brotherhood 806
 butts 806
 congrats 806
-cuban 806 Cuban
+cuban 806
 darryl 806
-dominic 806 Dominic
+dominic 806
 embarrassment 806
 ernest 806
 expertise 806
@@ -8628,8 +8562,8 @@ haunt 805
 improvement 805
 investigated 805
 investigations 805
-isabella 805 Isabella
-islam 805 Islam
+isabella 805
+islam 805
 jeong 805
 kirby 805
 murdoch 805
@@ -8662,12 +8596,12 @@ admired 804
 admission 804
 altered 804
 altitude 804
-bombay 804 Bombay
+bombay 804
 breakthrough 804
 ching 804
 crowds 804
 dalton 804
-danish 804 Danish
+danish 804
 dd 804
 depths 804
 dickhead 804
@@ -8686,14 +8620,14 @@ grind 804
 guarding 804
 imprisoned 804
 jerks 804
-leah 804 Leah
+leah 804
 limb 804
 lowest 804
 makin 804
 mamma 804
 martini 804
 moe 804
-montana 804 Montana
+montana 804
 mute 804
 numb 804
 pharmacy 804
@@ -8712,7 +8646,7 @@ stud 804
 tactical 804
 tarzan 804
 tropical 804
-twitter 804 Twitter
+twitter 804
 unarmed 804
 vent 804
 vessels 804
@@ -8753,7 +8687,7 @@ packs 803
 paladin 803
 parlor 803 @us
 partly 803
-pennsylvania 803 Pennsylvania
+pennsylvania 803
 peyton 803
 pigeons 803
 positively 803
@@ -8777,7 +8711,7 @@ tenth 803
 traded 803
 vague 803
 yield 803
-arctic 802 Arctic
+arctic 802
 asteroid 802
 belongings 802
 betsy 802
@@ -8830,20 +8764,13 @@ weaver 802
 weirdo 802
 yan 802
 yum 802
-awww 801
 baking 801
 beatrice 801
-bff 801
-binge 801
-blimey 769 @us
-blimey 801 @gb
 bong 801
 bourbon 801
 bryce 801
 butterflies 801
 cathedral 801
-chuffed 543 @us
-chuffed 801 @gb
 commands 801
 condo 801
 connecting 801
@@ -8854,42 +8781,27 @@ cuff 801
 curfew 801
 demanded 801
 dewey 801
-diapers 801 @us
-diapers 797 @gb
-dm 801
 doorstep 801
 dumping 801
 easiest 801
-emoji 801
 equivalent 801
 errand 801
 fascinated 801
-faucet 801 @us
-faucet 698 @gb
 fearless 801
 fin 801
 flashlight 801
-fyi 801
 greeting 801
 gretchen 801
 halls 801
 harley 801
-hashtag 801
 herbert 801
 hilda 801
-ily 801
 imitates 801
-imo 801
 instructed 801
-jk 801
 jude 801
 karan 801
-kebab 686 @us
-kebab 801 @gb
 kris 801
 lists 801
-lush 709 @us
-lush 801 @gb
 malone 801
 midst 801
 miriam 801
@@ -8897,37 +8809,24 @@ monthly 801
 nico 801
 noses 801
 notorious 801
-np 801
-nvm 801
 pitiful 801
-podcast 801
-prague 801 Prague
+prague 801
 propaganda 801
 purchased 801
-queues 551 @us
-queues 801 @gb
 ravi 801
-rn 801
 sailed 801
-screenshot 801
 shouted 801
-skint 588 @us
-skint 801 @gb
 splitting 801
-spotify 801 Spotify
 stacey 801
 strangle 801
 streak 801
-thx 801
 tickle 801
-tiktok 801 TikTok
-timothy 801 Timothy
+timothy 801
 tis 801
 tripped 801
 tying 801
-ufo 801 UFO
-xx 801
-amazon 800 Amazon
+ufo 801
+amazon 800
 bates 800
 briefly 800
 cherish 800
@@ -8942,11 +8841,11 @@ judgement 800
 keyboard 800
 liars 800
 lil 800
-lisbon 800 Lisbon
+lisbon 800
 loans 800
 logs 800
 mainland 800
-manchester 800 Manchester
+manchester 800
 mermaid 800
 nköö 800
 olga 800
@@ -9022,7 +8921,7 @@ alberto 798
 anders 798
 bea 798
 boiled 798
-brazilian 798 Brazilian
+brazilian 798
 burglar 798
 byron 798
 calculations 798
@@ -9050,7 +8949,7 @@ metaphor 798
 mindy 798
 modelling 651 @us
 modelling 798 @gb
-norway 798 Norway
+norway 798
 novels 798
 ops 798
 orgasm 798
@@ -9075,7 +8974,8 @@ courthouse 797
 cubs 797
 dares 797
 decency 797
-denmark 797 Denmark
+denmark 797
+diapers 797
 docks 797
 earning 797
 fallon 797
@@ -9083,7 +8983,7 @@ frontier 797
 greatness 797
 hayley 797
 holiness 797
-indiana 797 Indiana
+indiana 797
 isolation 797
 italians 797
 killings 797
@@ -9093,7 +8993,7 @@ marriages 797
 mayday 797
 meow 797
 merciful 797
-michigan 797 Michigan
+michigan 797
 monte 797
 patterson 797
 payback 797
@@ -9105,7 +9005,7 @@ renee 797
 resigned 797
 ribbon 797
 runaway 797
-santiago 797 Santiago
+santiago 797
 shoo 797
 simmons 797
 smartest 797
@@ -9119,7 +9019,7 @@ surfing 797
 tong 797
 vanity 797
 vintage 797
-wales 797 Wales
+wales 797
 abort 796
 adds 796
 aiming 796
@@ -9127,6 +9027,7 @@ alleged 796
 apocalypse 796
 armoured 652 @us
 armoured 796 @gb
+asap 796
 beaver 796
 blasted 796
 blouse 796
@@ -9174,7 +9075,7 @@ otis 796
 packet 796
 paralyzed 796 @us
 phew 796
-portland 796 Portland
+portland 796
 preparations 796
 protects 796
 publishing 796
@@ -9250,6 +9151,7 @@ verge 795
 yoo 795
 ale 794
 arise 794
+biscuit 794
 brute 794
 capsule 794
 cass 794
@@ -9289,8 +9191,9 @@ richards 794
 richest 794
 scram 794
 siblings 794
-singapore 794 Singapore
+singapore 794
 solving 794
+telly 794
 thug 794
 wright 794
 abbey 793
@@ -9300,7 +9203,7 @@ applying 793
 ar 793
 atom 793
 banged 793
-beethoven 793 Beethoven
+beethoven 793
 bind 793
 bundle 793
 calmly 793
@@ -9431,7 +9334,7 @@ zeke 792
 adrenaline 791
 allied 791
 arch 791
-argentina 791 Argentina
+argentina 791
 bathe 791
 belts 791
 bikini 791
@@ -9450,7 +9353,7 @@ cutter 791
 dads 791
 dangers 791
 disc 791
-disney 791 Disney
+disney 791
 disturbance 791
 elf 791
 elliott 791
@@ -9495,7 +9398,7 @@ stem 791
 sterling 791
 stressful 791
 sway 791
-taiwan 791 Taiwan
+taiwan 791
 velvet 791
 virgil 791
 warfare 791
@@ -9504,7 +9407,7 @@ abu 790
 aggression 790
 amendment 790
 assessment 790
-athens 790 Athens
+athens 790
 bases 790
 blackout 790
 bravery 790
@@ -9521,12 +9424,13 @@ courses 790
 cradle 790
 crate 790
 defended 790
+diaper 790
 edges 790
 expanding 790
 exploding 790
 focusing 790
 gardner 790
-geneva 790 Geneva
+geneva 790
 getaway 790
 hitch 790
 ida 790
@@ -9558,6 +9462,7 @@ sergei 790
 severed 790
 shady 790
 shredder 790
+sidewalk 790
 smoothly 790
 stumbled 790
 sutton 790
@@ -9572,14 +9477,14 @@ agencies 789
 babylon 789
 basil 789
 beatles 789
-beijing 789 Beijing
+beijing 789
 blares 789
 boone 789
 bouncing 789
 bouquet 789
 buffet 789
 bulb 789
-caribbean 789 Caribbean
+caribbean 789
 cocoa 789
 confined 789
 contagious 789
@@ -9599,7 +9504,7 @@ madeline 789
 mara 789
 motives 789
 nervously 789
-nevada 789 Nevada
+nevada 789
 nipples 789
 nod 789
 nova 789
@@ -9627,7 +9532,7 @@ veteran 789
 wandered 789
 allan 788
 assemble 788
-austria 788 Austria
+austria 788
 chalk 788
 chocolates 788
 christy 788
@@ -9648,7 +9553,7 @@ hazel 788
 heavier 788
 indication 788
 invade 788
-israeli 788 Israeli
+israeli 788
 judas 788
 lace 788
 liable 788
@@ -9692,8 +9597,8 @@ caine 787
 caitlin 787
 centres 665 @us
 centres 787 @gb
-christianity 787 Christianity
-clare 787 Clare
+christianity 787
+clare 787
 classmates 787
 closure 787
 combine 787
@@ -9702,7 +9607,7 @@ crushing 787
 dea 787
 descent 787
 dots 787
-dubai 787 Dubai
+dubai 787
 earliest 787
 edie 787
 evacuation 787
@@ -9860,11 +9765,11 @@ faculty 785
 ferguson 785
 fingernails 785
 gambler 785
-hebrew 785 Hebrew
+hebrew 785
 heroine 785
 hungarian 785
 insecure 785
-istanbul 785 Istanbul
+istanbul 785
 lila 785
 liza 785
 meaningful 785
@@ -9899,6 +9804,7 @@ blinded 784
 bummer 784
 caravan 784
 che 784
+cheeky 784
 clearer 784
 console 784
 countdown 784
@@ -9925,12 +9831,13 @@ lapd 784
 luna 784
 maddy 784
 maxine 784
-mediterranean 784 Mediterranean
+mediterranean 784
 ounce 784
 paramedics 784
 powerless 784
 quarantine 784
 quarterback 784
+queue 784
 recess 784
 sands 784
 shush 784
@@ -9971,6 +9878,7 @@ fading 783
 findings 783
 jets 783
 josie 783
+jumper 783
 kimberly 783
 legion 783
 lonesome 783
@@ -10003,7 +9911,7 @@ suing 783
 tame 783
 tavern 783
 titanic 783
-toronto 783 Toronto
+toronto 783
 tread 783
 tsk 783
 tuition 783
@@ -10024,8 +9932,6 @@ bailed 782
 batter 782
 brighter 782
 cameraman 782
-cardigan 650 @us
-cardigan 782 @gb
 cheung 782
 chung 782
 cinderella 782
@@ -10046,11 +9952,9 @@ effectively 782
 elise 782
 eyewitness 782
 flattering 782
-gtg 782
 hawkins 782
-irl 782
 kathleen 782
-kentucky 782 Kentucky
+kentucky 782
 manslaughter 782
 morrison 782
 notified 782
@@ -10063,12 +9967,10 @@ ratings 782
 receipts 782
 remedy 782
 riches 782
-selfies 782
 serum 782
 shades 782
 sinclair 782
 smelly 782
-smh 782
 sod 782
 spaces 782
 squeaks 782
@@ -10090,7 +9992,7 @@ athletes 781
 atoms 781
 automobile 781
 ax 781
-barcelona 781 Barcelona
+barcelona 781
 boogie 781
 brittany 781
 bullied 781
@@ -10122,6 +10024,7 @@ kidnapper 781
 kidnappers 781
 kumar 781
 lara 781
+loo 781
 macho 781
 margarita 781
 michele 781
@@ -10142,7 +10045,7 @@ suckers 781
 superiors 781
 tyson 781
 uptight 781
-warsaw 781 Warsaw
+warsaw 781
 amnesia 780
 annoy 780
 arson 780
@@ -10204,10 +10107,10 @@ troll 780
 tunes 780
 vomiting 780
 winters 780
-youtube 780 YouTube
+youtube 780
 assassins 779
 babes 779
-bangkok 779 Bangkok
+bangkok 779
 beaches 779
 bhai 779
 brock 779
@@ -10263,7 +10166,7 @@ slate 779
 sonya 779
 sorrows 779
 squat 779
-stockholm 779 Stockholm
+stockholm 779
 swings 779
 throats 779
 transaction 779
@@ -10277,9 +10180,9 @@ aeroplanes 616 @us
 aeroplanes 778 @gb
 assembled 778
 bah 778
-belgium 778 Belgium
+belgium 778
 charms 778
-connecticut 778 Connecticut
+connecticut 778
 copied 778
 crystals 778
 destructive 778
@@ -10300,7 +10203,7 @@ maids 778
 martyr 778
 northwest 778
 omega 778
-oregon 778 Oregon
+oregon 778
 ounces 778
 panther 778
 paycheck 778
@@ -10353,13 +10256,13 @@ ltd 777
 mabel 777
 macleod 777
 milady 777
-munich 777 Munich
+munich 777
 natives 777
 newman 777
 paco 777
 peaches 777
 perkins 777
-pittsburgh 777 Pittsburgh
+pittsburgh 777
 pleases 777
 predictable 777
 probable 777
@@ -10407,7 +10310,7 @@ extraterrestrial 776
 fireman 776
 fraser 776
 gallagher 776
-geoff 776 Geoff
+geoff 776
 georges 776
 guided 776
 haste 776
@@ -10425,7 +10328,7 @@ mare 776
 mcdonald 776
 morals 776
 oranges 776
-orlando 776 Orlando
+orlando 776
 palms 776
 penn 776
 pineapple 776
@@ -10439,7 +10342,7 @@ sleeves 776
 spence 776
 stirring 776
 structures 776
-tennessee 776 Tennessee
+tennessee 776
 thorn 776
 tightly 776
 vacant 776
@@ -10452,7 +10355,7 @@ aidan 775
 aimed 775
 artefacts 608 @us
 artefacts 775 @gb
-atm 775 ATM
+atm 775
 boulevard 775
 bronx 775
 calculated 775
@@ -10476,7 +10379,7 @@ hasty 775
 infirmary 775
 interviewing 775
 intriguing 775
-islamic 775 Islamic
+islamic 775
 ki 775
 lakes 775
 mackenzie 775
@@ -10511,7 +10414,7 @@ ahmed 774
 anatomy 774
 bumps 774
 buyers 774
-cambridge 774 Cambridge
+cambridge 774
 chronic 774
 cinnamon 774
 clutch 774
@@ -10642,13 +10545,13 @@ withdrawal 773
 wits 773
 yin 773
 affecting 772
-alabama 772 Alabama
+alabama 772
 arc 772
 archives 772
 arnie 772
 benton 772
 bruise 772
-brussels 772 Brussels
+brussels 772
 calculate 772
 charmed 772
 chubby 772
@@ -10669,13 +10572,13 @@ hu 772
 impose 772
 ka 772
 kirsten 772
-louisiana 772 Louisiana
+louisiana 772
 manifest 772
 mckay 772
 mischief 772
 modeling 772 @us
 mornin 772
-mozart 772 Mozart
+mozart 772
 nadine 772
 negotiation 772
 persistent 772
@@ -10739,14 +10642,14 @@ grape 771
 hacking 771
 helicopters 771
 icy 771
-illinois 771 Illinois
+illinois 771
 imbecile 771
 janey 771
 knuckles 771
 lair 771
 licking 771
 metallic 771
-montreal 771 Montreal
+montreal 771
 outrage 771
 pep 771
 poetic 771
@@ -10819,7 +10722,7 @@ refugee 770
 replacing 770
 ro 770
 satellites 770
-saturn 770 Saturn
+saturn 770
 solemn 770
 startled 770
 steph 770
@@ -10836,6 +10739,7 @@ amends 769
 armored 769 @us
 birdie 769
 birthdays 769
+blimey 769
 brink 769
 bulk 769
 cannons 769
@@ -10874,8 +10778,8 @@ masked 769
 meditation 769
 mumbles 769
 mutt 769
-norwegian 769 Norwegian
-oklahoma 769 Oklahoma
+norwegian 769
+oklahoma 769
 paw 769
 perez 769
 planting 769
@@ -10943,7 +10847,7 @@ skinner 768
 staged 768
 stephens 768
 styles 768
-syria 768 Syria
+syria 768
 tasks 768
 transcript 768
 trivial 768
@@ -10965,7 +10869,7 @@ bombers 767
 bowls 767
 bruising 767
 bubba 767
-cairo 767 Cairo
+cairo 767
 cartwright 767
 chained 767
 colder 767
@@ -10989,13 +10893,13 @@ isolate 767
 jonny 767
 lettuce 767
 lunar 767
-maine 767 Maine
-marvel 767 Marvel
+maine 767
+marvel 767
 monstrous 767
 niggers 767
 offender 767
 offspring 767
-osaka 767 Osaka
+osaka 767
 patriot 767
 penetrate 767
 petra 767
@@ -11173,11 +11077,11 @@ aires 764
 aka 764
 ambitions 764
 andré 764
-baghdad 764 Baghdad
+baghdad 764
 bonding 764
 bourgeois 764
 brew 764
-buddhist 764 Buddhist
+buddhist 764
 bulletin 764
 challenger 764
 christie 764
@@ -11214,7 +11118,7 @@ mu 764
 northeast 764
 pedal 764
 performer 764
-peru 764 Peru
+peru 764
 premature 764
 preview 764
 procession 764
@@ -11248,7 +11152,7 @@ bursting 763
 capitol 763
 compensate 763
 conclude 763
-copenhagen 763 Copenhagen
+copenhagen 763
 dandy 763
 derby 763
 desperation 763
@@ -11333,7 +11237,7 @@ finances 762
 firstly 762
 gagging 762
 grenades 762
-hindu 762 Hindu
+hindu 762
 influential 762
 intimidated 762
 investments 762
@@ -11362,7 +11266,7 @@ parsons 762
 penguins 762
 pepe 762
 periods 762
-portugal 762 Portugal
+portugal 762
 premier 762
 pursued 762
 racial 762
@@ -11396,7 +11300,7 @@ bounced 761
 cadillac 761
 captioning 761
 cecilia 761
-chile 761 Chile
+chile 761
 circuits 761
 cm 761
 columns 761
@@ -11405,7 +11309,7 @@ competent 761
 conquest 761
 consulate 761
 contestant 761
-czech 761 Czech
+czech 761
 dane 761
 decree 761
 describing 761
@@ -11477,8 +11381,6 @@ blur 760
 boyle 760
 brutally 760
 burner 760
-cheerio 702 @us
-cheerio 760 @gb
 clam 760
 clanking 760
 cluster 760
@@ -11488,7 +11390,6 @@ dinozzo 760
 disciples 760
 ducky 760
 earring 760
-emojis 760
 enchanted 760
 extortion 760
 faults 760
@@ -11497,7 +11398,6 @@ fluffy 760
 fuhrer 760
 gallons 760
 germs 760
-gg 760
 grandad 760
 grieve 760
 guardians 760
@@ -11507,9 +11407,8 @@ hayden 760
 hesitation 760
 honk 760
 horribly 760
-ikr 760
 inject 760
-jamaica 760 Jamaica
+jamaica 760
 jog 760
 jojo 760
 liberated 760
@@ -11576,7 +11475,7 @@ frickin 759
 gala 759
 gunpowder 759
 harlem 759
-hindi 759 Hindi
+hindi 759
 hisses 759
 holder 759
 hostel 759
@@ -11585,10 +11484,10 @@ immoral 759
 impulsive 759
 inc 759
 injected 759
-iowa 759 Iowa
+iowa 759
 labels 759
 layout 759
-liverpool 759 Liverpool
+liverpool 759
 lupin 759
 malibu 759
 manages 759
@@ -11616,7 +11515,7 @@ surroundings 759
 underway 759
 usher 759
 vargas 759
-wisconsin 759 Wisconsin
+wisconsin 759
 withstand 759
 abyss 758
 agriculture 758
@@ -11652,7 +11551,7 @@ gustav 758
 hai 758
 hanson 758
 heater 758
-iceland 758 Iceland
+iceland 758
 intensive 758
 interpret 758
 josephine 758
@@ -11663,7 +11562,7 @@ kimble 758
 lasting 758
 lotta 758
 marries 758
-massachusetts 758 Massachusetts
+massachusetts 758
 mein 758
 merge 758
 metropolis 758
@@ -11778,7 +11677,7 @@ videotape 757
 voluntarily 757
 wedded 757
 weeds 757
-wellington 757 Wellington
+wellington 757
 acknowledged 756
 airlines 756
 airplanes 756 @us
@@ -11887,13 +11786,13 @@ luigi 755
 mace 755
 mandarin 755
 maple 755
-minnesota 755 Minnesota
+minnesota 755
 minnie 755
 moan 755
 mp 755
 mri 755
 newborn 755
-nicola 755 Nicola
+nicola 755
 obligations 755
 oddly 755
 offenders 755
@@ -11984,7 +11883,7 @@ maintained 754
 marley 754
 mccarthy 754
 organizations 754 @us
-panama 754 Panama
+panama 754
 providence 754
 quadrant 754
 ramsey 754
@@ -12042,7 +11941,7 @@ flyers 753
 francois 753
 frat 753
 freshen 753
-havana 753 Havana
+havana 753
 headphones 753
 hetty 753
 hiccup 753
@@ -12078,7 +11977,7 @@ receives 753
 researchers 753
 rotation 753
 rust 753
-siberia 753 Siberia
+siberia 753
 slayer 753
 solely 753
 sonar 753
@@ -12092,7 +11991,7 @@ trustworthy 753
 valued 753
 viewing 753
 waterfall 753
-welsh 753 Welsh
+welsh 753
 winding 753
 windshield 753
 yikes 753
@@ -12118,9 +12017,10 @@ gallant 752
 gavel 752
 hawaiian 752
 howie 752
-hungary 752 Hungary
+hungary 752
 jp 752
 kayla 752
+lorry 752
 lotion 752
 lovin 752
 mellow 752
@@ -12213,7 +12113,7 @@ leela 751
 luisa 751
 margin 751
 measurements 751
-morocco 751 Morocco
+morocco 751
 mt 751
 navigation 751
 nerds 751
@@ -12246,7 +12146,7 @@ barnaby 750
 batting 750
 belgian 750
 blossoms 750
-bradford 750 Bradford
+bradford 750
 catastrophic 750
 centimetres 639 @us
 centimetres 750 @gb
@@ -12275,7 +12175,7 @@ marched 750
 maura 750
 merger 750
 messes 750
-missouri 750 Missouri
+missouri 750
 muck 750
 oyster 750
 platinum 750
@@ -12307,7 +12207,7 @@ vulcan 750
 walkin 750
 whispered 750
 wiggle 750
-winchester 750 Winchester
+winchester 750
 wiping 750
 woah 750
 addicts 749
@@ -12324,7 +12224,7 @@ brutality 749
 buds 749
 clifford 749
 climax 749
-colombia 749 Colombia
+colombia 749
 colonial 749
 craving 749
 cum 749
@@ -12349,11 +12249,11 @@ lizzy 749
 managers 749
 mariana 749
 nada 749
-nashville 749 Nashville
+nashville 749
 obscure 749
 orson 749
 perpetrator 749
-philippines 749 Philippines
+philippines 749
 pillar 749
 prevail 749
 progressive 749
@@ -12379,7 +12279,7 @@ wheezing 749
 whim 749
 abbot 748
 adored 748
-alfie 748 Alfie
+alfie 748
 ambushed 748
 antony 748
 aura 748
@@ -12420,7 +12320,7 @@ kari 748
 kensi 748
 kg 748
 lennox 748
-lyon 748 Lyon
+lyon 748
 meatballs 748
 misty 748
 molecular 748
@@ -12472,14 +12372,14 @@ baldwin 747
 battling 747
 bolts 747
 bribes 747
-brighton 747 Brighton
+brighton 747
 canary 747
 convertible 747
 credible 747
 crowley 747
 declined 747
 detonator 747
-disneyland 747 Disneyland
+disneyland 747
 distinctive 747
 distributed 747
 earthly 747
@@ -12509,6 +12409,7 @@ mystic 747
 obscene 747
 oracle 747
 outdoors 747
+pavement 747
 peeing 747
 presently 747
 projector 747
@@ -12564,7 +12465,7 @@ duplicate 746
 enzo 746
 felicia 746
 fences 746
-finland 746 Finland
+finland 746
 firewood 746
 forecast 746
 frying 746
@@ -12655,11 +12556,11 @@ jiang 745
 joyful 745
 mammals 745
 maternity 745
-mohammed 745 Mohammed
+mohammed 745
 morty 745
 naming 745
 nellie 745
-neptune 745 Neptune
+neptune 745
 obedient 745
 observer 745
 output 745
@@ -12741,7 +12642,7 @@ inconvenient 744
 intrude 744
 lemonis 744
 mari 744
-maryland 744 Maryland
+maryland 744
 mascot 744
 misha 744
 mortals 744
@@ -12773,7 +12674,7 @@ straightened 744
 sums 744
 swam 744
 tacos 744
-ukraine 744 Ukraine
+ukraine 744
 uphold 744
 vlad 744
 abs 743
@@ -12851,10 +12752,10 @@ terminate 743
 territories 743
 titans 743
 tolling 743
-utah 743 Utah
+utah 743
 vaguely 743
 verbal 743
-vermont 743 Vermont
+vermont 743
 adequate 742
 alvarez 742
 angelina 742
@@ -12911,7 +12812,7 @@ peers 742
 peppers 742
 pitt 742
 playful 742
-pluto 742 Pluto
+pluto 742
 ponies 742
 qin 742
 reasoning 742
@@ -13018,7 +12919,7 @@ accountable 740
 aching 740
 analysing 576 @us
 analysing 740 @gb
-android 740 Android
+android 740
 bracelets 740
 carroll 740
 cc 740
@@ -13210,7 +13111,7 @@ inhuman 738
 intimidate 738
 ip 738
 kelso 738
-kenya 738 Kenya
+kenya 738
 labelled 596 @us
 labelled 738 @gb
 leland 738
@@ -13297,6 +13198,7 @@ greens 737
 groovy 737
 gruesome 737
 guides 737
+haha 737
 hera 737
 hopper 737
 incense 737
@@ -13401,7 +13303,7 @@ natalia 736
 nationals 736
 pagan 736
 paints 736
-palestine 736 Palestine
+palestine 736
 pantry 736
 para 736
 patti 736
@@ -13409,7 +13311,7 @@ peer 736
 petersburg 736
 posture 736
 prehistoric 736
-protestant 736 Protestant
+protestant 736
 quieter 736
 raccoon 736
 randomly 736
@@ -13536,7 +13438,7 @@ badges 734
 blinking 734
 booby 734
 boulder 734
-budapest 734 Budapest
+budapest 734
 cabaret 734
 chiu 734
 considers 734
@@ -13561,7 +13463,7 @@ gymnastics 734
 harmful 734
 helene 734
 horseback 734
-iraqi 734 Iraqi
+iraqi 734
 jag 734
 kaiser 734
 knack 734
@@ -13582,7 +13484,7 @@ mush 734
 mutants 734
 myra 734
 napkins 734
-nato 734 NATO
+nato 734
 navigate 734
 nbc 734
 nelly 734
@@ -13689,7 +13591,7 @@ softer 733
 stoop 733
 tally 733
 tamil 733
-tibet 733 Tibet
+tibet 733
 torso 733
 trans 733
 turmoil 733
@@ -13705,14 +13607,14 @@ assassinated 732
 bailiff 732
 bawk 732
 binoculars 732
-birmingham 732 Birmingham
+birmingham 732
 blackie 732
 bodily 732
 bonnet 732
 brook 732
 bullock 732
 bursts 732
-calcutta 732 Calcutta
+calcutta 732
 cello 732
 cheetah 732
 civic 732
@@ -13796,13 +13698,10 @@ ab 731
 alejandro 731
 andromeda 731
 axis 731
-barista 611 @us
-barista 731 @gb
 beginnings 731
 belinda 731
 bonded 731
 broccoli 731
-brolly 731 @gb
 brownies 731
 bubbling 731
 cactus 731
@@ -13826,17 +13725,14 @@ diversity 731
 eww 731
 executives 731
 fairness 731
-fomo 731
 garfield 731
 giuseppe 731
-gn 731
 griffith 731
 harmon 731
 herring 731
 horrid 731
 hostility 731
 housekeeping 731
-imho 731
 interact 731
 interrogated 731
 jacked 731
@@ -13850,10 +13746,7 @@ mastered 731
 monarch 731
 motherland 731
 mussolini 731
-naff 731 @gb
 narrative 731
-ngl 731
-ofc 731
 orchard 731
 orchid 731
 organisms 731
@@ -13865,7 +13758,6 @@ panthers 731
 peaks 731
 planner 731
 pleasing 731
-podcasts 731
 pottery 731
 premium 731
 pretentious 731
@@ -13893,14 +13785,10 @@ unforgivable 731
 whine 731
 wilt 731
 wonderland 731
-wonky 588 @us
-wonky 731 @gb
-xoxo 731
-yolo 731
 achievements 730
 afghan 730
 aj 730
-antarctica 730 Antarctica
+antarctica 730
 artwork 730
 backside 730
 blacked 730
@@ -13909,12 +13797,12 @@ braun 730
 bummed 730
 burgundy 730
 caramel 730
-catholics 730 Catholics
+catholics 730
 caucasian 730
 chilling 730
 collaboration 730
 compatible 730
-congo 730 Congo
+congo 730
 coppers 730
 cor 730
 departments 730
@@ -13931,6 +13819,7 @@ expanded 730
 finer 730
 floats 730
 flushing 730
+fortnight 730
 heinrich 730
 hussein 730
 identifying 730
@@ -13940,7 +13829,7 @@ investigative 730
 keg 730
 lao 730
 latch 730
-leeds 730 Leeds
+leeds 730
 lending 730
 lynette 730
 mak 730
@@ -14058,9 +13947,9 @@ toots 729
 upload 729
 webber 729
 wreckage 729
-yorkshire 729 Yorkshire
+yorkshire 729
 zachary 729
-zurich 729 Zurich
+zurich 729
 advancing 728
 alain 728
 alps 728
@@ -14087,7 +13976,7 @@ cyborg 728
 delirious 728
 dibs 728
 disciplinary 728
-edinburgh 728 Edinburgh
+edinburgh 728
 enable 728
 encrypted 728
 export 728
@@ -14196,7 +14085,7 @@ fret 727
 frigging 727
 gags 727
 geezer 727
-glasgow 727 Glasgow
+glasgow 727
 harass 727
 hauling 727
 holed 727
@@ -14413,7 +14302,7 @@ addressing 724
 biker 724
 blackjack 724
 boils 724
-bristol 724 Bristol
+bristol 724
 bulldog 724
 catalog 724 @us
 checkpoint 724
@@ -14459,7 +14348,7 @@ neon 724
 niko 724
 nonstop 724
 overload 724
-pakistani 724 Pakistani
+pakistani 724
 paranormal 724
 passive 724
 piercing 724
@@ -14527,7 +14416,7 @@ desirable 723
 diabetic 723
 displayed 723
 dorian 723
-dublin 723 Dublin
+dublin 723
 dustin 723
 emerging 723
 enlightened 723
@@ -14550,7 +14439,7 @@ hoops 723
 hovering 723
 imitation 723
 incision 723
-indonesia 723 Indonesia
+indonesia 723
 infrastructure 723
 innovation 723
 inquire 723
@@ -14586,7 +14475,7 @@ rapping 723
 rehabilitation 723
 revolting 723
 ruckus 723
-sheffield 723 Sheffield
+sheffield 723
 smurf 723
 spins 723
 staging 723
@@ -14692,7 +14581,7 @@ yao 722
 adjusted 721
 apparatus 721
 bartlett 721
-bermuda 721 Bermuda
+bermuda 721
 bev 721
 beverage 721
 cate 721
@@ -14728,7 +14617,7 @@ lacked 721
 lanes 721
 larsen 721
 luckiest 721
-melbourne 721 Melbourne
+melbourne 721
 mercenaries 721
 musashi 721
 myrtle 721
@@ -14764,12 +14653,12 @@ tyra 721
 unauthorized 721 @us
 unfit 721
 vacate 721
-vancouver 721 Vancouver
+vancouver 721
 vending 721
 wasrt 721
 wept 721
 worshipped 721
-wyoming 721 Wyoming
+wyoming 721
 annabelle 720
 astronomers 720
 believers 720
@@ -14796,14 +14685,14 @@ drumming 720
 earnings 720
 eater 720
 eruption 720
-essex 720 Essex
+essex 720
 esteban 720
 eternally 720
 fencing 720
 flapping 720
 fours 720
 garth 720
-hampshire 720 Hampshire
+hampshire 720
 hendrix 720
 hodges 720
 horoscope 720
@@ -14827,7 +14716,7 @@ moisture 720
 mojo 720
 morbid 720
 museums 720
-nebraska 720 Nebraska
+nebraska 720
 nectar 720
 ness 720
 obligated 720
@@ -14848,7 +14737,7 @@ repulsive 720
 researcher 720
 righteousness 720
 rink 720
-romania 720 Romania
+romania 720
 rowan 720
 rowdy 720
 shithole 720
@@ -14871,10 +14760,10 @@ windsor 720
 winslow 720
 wondrous 720
 airfield 719
-algeria 719 Algeria
+algeria 719
 analyzing 719 @us
 assisted 719
-bahamas 719 Bahamas
+bahamas 719
 bargaining 719
 billboard 719
 bleating 719
@@ -14915,7 +14804,7 @@ headlights 719
 helium 719
 hinges 719
 horizontal 719
-idaho 719 Idaho
+idaho 719
 imitate 719
 impeccable 719
 implement 719
@@ -14925,7 +14814,7 @@ indebted 719
 jars 719
 kommandant 719
 lakh 719
-lancaster 719 Lancaster
+lancaster 719
 liters 719 @us
 lucious 719
 matrimony 719
@@ -15124,7 +15013,7 @@ rips 717
 roach 717
 sabbath 717
 sabotaged 717
-sahara 717 Sahara
+sahara 717
 scarcely 717
 scrubbing 717
 showdown 717
@@ -15269,7 +15158,7 @@ hui 715
 hysteria 715
 ideology 715
 individually 715
-iranian 715 Iranian
+iranian 715
 journals 715
 junkies 715
 juvie 715
@@ -15461,7 +15350,7 @@ lobo 713
 lovebirds 713
 lowell 713
 maturity 713
-mecca 713 Mecca
+mecca 713
 mummies 668 @us
 mummies 713 @gb
 mysteriously 713
@@ -15512,7 +15401,7 @@ transactions 713
 trumpets 713
 tumble 713
 unnoticed 713
-venezuela 713 Venezuela
+venezuela 713
 violations 713
 viruses 713
 waffle 713
@@ -15598,7 +15487,7 @@ thames 712
 timed 712
 toxins 712
 tracing 712
-ukrainian 712 Ukrainian
+ukrainian 712
 undead 712
 valour 598 @us
 valour 712 @gb
@@ -15652,7 +15541,7 @@ hemisphere 711
 hippies 711
 hopping 711
 indigenous 711
-instagram 711 Instagram
+instagram 711
 jd 711
 kenji 711
 kyoko 711
@@ -15664,7 +15553,7 @@ lux 711
 maddox 711
 magically 711
 manolo 711
-marseille 711 Marseille
+marseille 711
 navigator 711
 odor 711 @us
 paged 711
@@ -15676,6 +15565,7 @@ ripley 711
 sats 711
 scandalous 711
 scoob 711
+selfie 711
 snails 711
 spam 711
 spanking 711
@@ -15683,6 +15573,7 @@ sprayed 711
 stamina 711
 steaming 711
 strategies 711
+streaming 711
 swiftly 711
 teeny 711
 testosterone 711
@@ -15705,7 +15596,7 @@ amaze 710
 ample 710
 ancients 710
 antonia 710
-bali 710 Bali
+bali 710
 barbed 710
 blinding 710
 brando 710
@@ -15732,7 +15623,7 @@ fictional 710
 flares 710
 fleischman 710
 fore 710
-frankfurt 710 Frankfurt
+frankfurt 710
 galactica 710
 genitals 710
 gorge 710
@@ -15830,12 +15721,11 @@ earnest 709
 fallout 709
 fancies 709
 fatherland 709
-finnish 709 Finnish
+finnish 709
 firefighter 709
 firsthand 709
 forsaken 709
 frightens 709
-ghosted 709
 girly 709
 goodbyes 709
 graft 709
@@ -15843,11 +15733,11 @@ grandkids 709
 guillotine 709
 gulps 709
 hints 709
-hyderabad 709 Hyderabad
+hyderabad 709
 indicating 709
 infect 709
 infiltrated 709
-ipod 709 iPod
+ipod 709
 katz 709
 khun 709
 lazarus 709
@@ -15856,6 +15746,7 @@ lem 709
 lifeguard 709
 lima 709
 limbo 709
+lush 709
 margie 709
 marketplace 709
 mcbride 709
@@ -15877,7 +15768,6 @@ realisation 709 @gb
 rec 709
 rehearsed 709
 rj 709
-rofl 709
 romano 709
 samir 709
 scientifically 709
@@ -15942,7 +15832,7 @@ fearsome 708
 featuring 708
 gemini 708
 heller 708
-honolulu 708 Honolulu
+honolulu 708
 informal 708
 joanie 708
 kingsley 708
@@ -15950,7 +15840,7 @@ leech 708
 lim 708
 lucius 708
 machete 708
-manila 708 Manila
+manila 708
 merits 708
 micky 708
 molested 708
@@ -16031,7 +15921,7 @@ gah 707
 gorillas 707
 grazie 707
 grotesque 707
-haiti 707 Haiti
+haiti 707
 hawking 707
 haystack 707
 hye 707
@@ -16046,7 +15936,7 @@ lew 707
 linden 707
 lowlife 707
 luka 707
-malaysia 707 Malaysia
+malaysia 707
 mambo 707
 megatron 707
 minors 707
@@ -16080,9 +15970,9 @@ scheming 707
 shoplifting 707
 similarities 707
 skateboard 707
-soho 707 Soho
+soho 707
 spartan 707
-starbucks 707 Starbucks
+starbucks 707
 stewardess 707
 suffocated 707
 sweeney 707
@@ -16158,7 +16048,7 @@ moderate 706
 namely 706
 nevermind 706
 nighttime 706
-palestinian 706 Palestinian
+palestinian 706
 poole 706
 privy 706
 punjab 706
@@ -16172,7 +16062,7 @@ retro 706
 ridicule 706
 ritz 706
 ruptured 706
-sacramento 706 Sacramento
+sacramento 706
 salaam 706
 shortest 706
 shushing 706
@@ -16194,13 +16084,13 @@ aeryn 705
 alba 705
 alexandria 705
 ancestral 705
-bangalore 705 Bangalore
+bangalore 705
 behaves 705
 behavioural 540 @us
 behavioural 705 @gb
 berg 705
 bland 705
-bosnia 705 Bosnia
+bosnia 705
 bras 705
 brilliance 705
 britt 705
@@ -16249,7 +16139,7 @@ monuments 705
 mules 705
 muster 705
 nai 705
-newport 705 Newport
+newport 705
 orthodox 705
 osama 705
 overweight 705
@@ -16291,7 +16181,7 @@ amish 704
 anarchist 704
 animated 704
 ap 704
-arkansas 704 Arkansas
+arkansas 704
 bouncer 704
 carriers 704
 channing 704
@@ -16318,6 +16208,7 @@ faraway 704
 flakes 704
 flashy 704
 fugitives 704
+fyi 704
 gen 704
 handyman 704
 herbie 704
@@ -16340,7 +16231,7 @@ mater 704
 merciless 704
 merrick 704
 meyers 704
-norfolk 704 Norfolk
+norfolk 704
 nostalgia 704
 omaha 704
 ophelia 704
@@ -16379,7 +16270,7 @@ traumatized 704 @us
 ultimatum 704
 unsafe 704
 vines 704
-westminster 704 Westminster
+westminster 704
 wick 704
 yamamoto 704
 yawning 704
@@ -16469,7 +16360,7 @@ spaniards 703
 specials 703
 spokesman 703
 steiner 703
-sudan 703 Sudan
+sudan 703
 swallowing 703
 talia 703
 termination 703
@@ -16493,10 +16384,11 @@ atrocities 702
 audi 702
 bilko 702
 brah 702
-camden 702 Camden
+camden 702
 cannibal 702
 chapters 702
 charisma 702
+cheerio 702
 chilled 702
 clangs 702
 clubhouse 702
@@ -16548,7 +16440,7 @@ mag 702
 mags 702
 mast 702
 meade 702
-milwaukee 702 Milwaukee
+milwaukee 702
 misjudged 702
 nucleus 702
 ostrich 702
@@ -16704,7 +16596,7 @@ complains 700
 complimentary 700
 constellation 700
 copyright 700
-cornwall 700 Cornwall
+cornwall 700
 criticising 700 @gb
 crusher 700
 deformed 700
@@ -16771,6 +16663,7 @@ spur 700
 strains 700
 suppressed 700
 swamped 700
+trainers 700
 unpaid 700
 volvo 700
 witnessing 700
@@ -16781,7 +16674,7 @@ atone 699
 attire 699
 bloodstream 699
 brightly 699
-chennai 699 Chennai
+chennai 699
 chittering 699
 claps 699
 clientele 699
@@ -16880,7 +16773,7 @@ auditorium 698
 bloated 698
 boutique 698
 breathed 698
-carlisle 698 Carlisle
+carlisle 698
 cavanaugh 698
 chopsticks 698
 choreography 698
@@ -16902,6 +16795,7 @@ emery 698
 endorsement 698
 everytime 698
 exploiting 698
+faucet 698
 fest 698
 fiat 698
 floated 698
@@ -16953,7 +16847,7 @@ sash 698
 saxophone 698
 scraped 698
 scumbags 698
-serbia 698 Serbia
+serbia 698
 shaping 698
 sibling 698
 silverware 698
@@ -17094,8 +16988,8 @@ blondes 696
 borden 696
 bozo 696
 breather 696
-cambodia 696 Cambodia
-cantonese 696 Cantonese
+cambodia 696
+cantonese 696
 captions 696
 clarkson 696
 clicked 696
@@ -17220,12 +17114,12 @@ fates 695
 funnel 695
 garret 695
 ge 695
-greenwich 695 Greenwich
+greenwich 695
 grooming 695
 guerrilla 695
 guitars 695
 hathaway 695
-himalayas 695 Himalayas
+himalayas 695
 hiss 695
 historically 695
 hoof 695
@@ -17250,7 +17144,7 @@ mckinley 695
 meowing 695
 musketeers 695
 negatives 695
-netherlands 695 Netherlands
+netherlands 695
 neurological 695
 nightgown 695
 nostalgic 695
@@ -17299,7 +17193,7 @@ asteroids 694
 attitudes 694
 bellies 694
 bobbie 694
-bolivia 694 Bolivia
+bolivia 694
 burnett 694
 calculation 694
 chemotherapy 694
@@ -17422,7 +17316,7 @@ housework 693
 hype 693
 hypnotized 693 @us
 ingenuity 693
-iphone 693 iPhone
+iphone 693
 isles 693
 jailed 693
 juggling 693
@@ -17447,7 +17341,7 @@ nephews 693
 newbie 693
 nostrils 693
 nutcase 693
-oslo 693 Oslo
+oslo 693
 pokémon 693
 porky 693
 portions 693
@@ -17456,7 +17350,7 @@ pretence 693 @gb
 prolonged 693
 prosecuting 693
 protesters 693
-quebec 693 Quebec
+quebec 693
 railways 693
 ravine 693
 revoked 693
@@ -17495,10 +17389,10 @@ anwar 692
 architects 692
 baldy 692
 banter 692
-belfast 692 Belfast
+belfast 692
 birthmark 692
 bitchy 692
-bolton 692 Bolton
+bolton 692
 boop 692
 brides 692
 bubbly 692
@@ -17581,7 +17475,6 @@ wizards 692
 yanks 692
 achieving 691
 adopting 691
-afaik 691
 aki 691
 aligned 691
 anesthetic 691 @us
@@ -17603,8 +17496,6 @@ charities 691
 charmer 691
 chavez 691
 chaz 691
-chippy 587 @us
-chippy 691 @gb
 cobbler 691
 comedians 691
 complication 691
@@ -17621,10 +17512,8 @@ erect 691
 fir 691
 forthcoming 691
 freezes 691
-ghosting 691
 gigolo 691
 gnome 691
-gobsmacked 691 @gb
 governess 691
 hawke 691
 hemorrhage 691 @us
@@ -17647,8 +17536,6 @@ mondays 691
 mutually 691
 nests 691
 notions 691
-nowt 668 @us
-nowt 691 @gb
 nugget 691
 operators 691
 owing 691
@@ -17684,7 +17571,6 @@ swells 691
 swiped 691
 tended 691
 topped 691
-ttyl 691
 unorthodox 691
 vamos 691
 vibes 691
@@ -17692,13 +17578,12 @@ vocation 691
 wharf 691
 wholesale 691
 wingman 691
-yw 691
 advising 690
 aesthetic 690
 aspen 690
 awoke 690
 bae 690
-beirut 690 Beirut
+beirut 690
 beka 690
 bernstein 690
 billings 690
@@ -17716,7 +17601,7 @@ crabtree 690
 cryin 690
 custer 690
 davina 690
-delaware 690 Delaware
+delaware 690
 detachment 690
 devastation 690
 directory 690
@@ -17747,7 +17632,7 @@ hopelessly 690
 hurley 690
 hurried 690
 intensifies 690
-ipad 690 iPad
+ipad 690
 ive 690
 jimi 690
 jong 690
@@ -17859,7 +17744,7 @@ kitchens 689
 kryptonite 689
 lavon 689
 lawsuits 689
-lebanon 689 Lebanon
+lebanon 689
 makoto 689
 mano 689
 markus 689
@@ -18020,7 +17905,7 @@ wilkins 688
 yearn 688
 yorker 688
 acquisition 687
-adelaide 687 Adelaide
+adelaide 687
 alderman 687
 amigos 687
 announcements 687
@@ -18056,6 +17941,7 @@ fuji 687
 gauze 687
 georgina 687
 greenland 687
+gutted 687
 handgun 687
 harrington 687
 hewes 687
@@ -18103,7 +17989,7 @@ slender 687
 stairway 687
 stasis 687
 sulfur 687 @us
-tampa 687 Tampa
+tampa 687
 thaw 687
 tribune 687
 trivia 687
@@ -18155,7 +18041,7 @@ garner 686
 glare 686
 goalie 686
 gots 686
-guatemala 686 Guatemala
+guatemala 686
 gunmen 686
 hamish 686
 hanuman 686
@@ -18164,12 +18050,14 @@ imagery 686
 inserted 686
 invoice 686
 javi 686
+kebab 686
 killin 686
 knicks 686
 knuckle 686
 larceny 686
 lear 686
 limping 686
+lol 686
 lucid 686
 madhu 686
 mahoney 686
@@ -18225,7 +18113,7 @@ tilly 686
 treasurer 686
 trilling 686
 tumbling 686
-uber 686 Uber
+uber 686
 unmarked 686
 unprotected 686
 unwind 686
@@ -18254,13 +18142,13 @@ claudius 685
 cocoon 685
 corpus 685
 cultivate 685
-damascus 685 Damascus
+damascus 685
 deficit 685
 digestive 685
 dingo 685
 doggone 685
 dunes 685
-ethiopia 685 Ethiopia
+ethiopia 685
 evade 685
 exploits 685
 extending 685
@@ -18296,7 +18184,7 @@ nein 685
 nightly 685
 odo 685
 okey 685
-pepsi 685 Pepsi
+pepsi 685
 petting 685
 positioned 685
 quoted 685
@@ -18362,7 +18250,7 @@ conqueror 684
 counselors 684 @us
 creak 684
 crowe 684
-cyprus 684 Cyprus
+cyprus 684
 danke 684
 darrell 684
 deduction 684
@@ -18402,7 +18290,7 @@ intricate 684
 introductions 684
 isobel 684
 jackal 684
-jamaican 684 Jamaican
+jamaican 684
 keaton 684
 kingston 684
 koo 684
@@ -18431,7 +18319,7 @@ pestering 684
 pledges 684
 premonition 684
 psychiatry 684
-putin 684 Putin
+putin 684
 quail 684
 qui 684
 rachael 684
@@ -18555,7 +18443,7 @@ springtime 683
 starsky 683
 stylist 683
 surfaces 683
-syrian 683 Syrian
+syrian 683
 teammate 683
 telephones 683
 terrance 683
@@ -18637,13 +18525,13 @@ langston 682
 lavatory 682
 lennie 682
 lenore 682
-madagascar 682 Madagascar
+madagascar 682
 magnets 682
 mckenna 682
 missionaries 682
 moonshine 682
 nominate 682
-nottingham 682 Nottingham
+nottingham 682
 nuggets 682
 occurring 682
 orgasms 682
@@ -18672,7 +18560,7 @@ shanti 682
 sheba 682
 sicilian 682
 sidelines 682
-skype 682 Skype
+skype 682
 soothe 682
 summertime 682
 suns 682
@@ -18739,7 +18627,7 @@ impending 681
 indications 681
 intimidation 681
 jumong 681
-kabul 681 Kabul
+kabul 681
 laird 681
 limestone 681
 limitless 681
@@ -18753,7 +18641,7 @@ mishap 681
 mizuki 681
 moby 681
 molecule 681
-monaco 681 Monaco
+monaco 681
 mordecai 681
 mossad 681
 nudge 681
@@ -18807,7 +18695,7 @@ cabins 680
 caged 680
 candlelight 680
 canister 680
-casablanca 680 Casablanca
+casablanca 680
 citadel 680
 clancy 680
 cloning 680
@@ -18846,7 +18734,7 @@ kraut 680
 lamar 680
 lard 680
 lateral 680
-libya 680 Libya
+libya 680
 lotto 680
 malignant 680
 mani 680
@@ -18860,7 +18748,7 @@ nickels 680
 oblivious 680
 pang 680
 petit 680
-plymouth 680 Plymouth
+plymouth 680
 populations 680
 presumptuous 680
 pristine 680
@@ -18921,7 +18809,7 @@ bloodline 679
 bora 679
 brianna 679
 briscoe 679
-buddhism 679 Buddhism
+buddhism 679
 campsite 679
 castor 679
 categories 679
@@ -19031,7 +18919,7 @@ bj 678
 blazes 678
 braid 678
 brits 678
-bulgaria 678 Bulgaria
+bulgaria 678
 bulgarian 678
 butchers 678
 calculator 678
@@ -19209,7 +19097,7 @@ settlements 677
 shuddering 677
 silhouette 677
 slurps 677
-sony 677 Sony
+sony 677
 springer 677
 sugars 677
 superpowers 677
@@ -19319,7 +19207,7 @@ striped 676
 strut 676
 swagger 676
 tabloids 676
-taipei 676 Taipei
+taipei 676
 tantrum 676
 thoughtless 676
 thrice 676
@@ -19406,7 +19294,7 @@ prevention 675
 proceeded 675
 prodigal 675
 prometheus 675
-punjabi 675 Punjabi
+punjabi 675
 quickie 675
 reiko 675
 renewal 675
@@ -19464,7 +19352,7 @@ divulge 674
 dusted 674
 epiphany 674
 facade 674
-filipino 674 Filipino
+filipino 674
 filmmakers 674
 firewall 674
 flux 674
@@ -19604,7 +19492,7 @@ misdemeanor 673
 moped 673
 mori 673
 mugging 673
-newcastle 673 Newcastle
+newcastle 673
 nutter 673
 optimist 673
 peking 673
@@ -19651,7 +19539,7 @@ abba 672
 alot 672
 altercation 672
 ambassadors 672
-americas 672 Americas
+americas 672
 assumes 672
 baa 672
 banners 672
@@ -19778,6 +19666,7 @@ fairytale 671
 feces 671 @us
 financed 671
 financials 671
+fiver 671
 fruity 671
 grips 671
 guinness 671
@@ -19785,7 +19674,7 @@ handbook 671
 hanger 671
 harald 671
 hazy 671
-helsinki 671 Helsinki
+helsinki 671
 horde 671
 hyper 671
 inning 671
@@ -20013,6 +19902,7 @@ gonzales 669
 gopi 669
 halibut 669
 hammock 669
+hashtag 669
 hellhole 669
 hogs 669
 hombre 669
@@ -20043,9 +19933,9 @@ monetary 669
 mural 669
 napping 669
 nassau 669
-nepal 669 Nepal
+nepal 669
 nicknamed 669
-nigeria 669 Nigeria
+nigeria 669
 nook 669
 notjust 669
 obeying 669
@@ -20086,7 +19976,7 @@ tac 669
 takahashi 669
 tasteless 669
 technicality 669
-tehran 669 Tehran
+tehran 669
 tig 669
 tormenting 669
 twit 669
@@ -20155,10 +20045,9 @@ gills 668
 gonzo 668
 granting 668
 hauser 668
-hbu 668
 healthcare 668
 hindsight 668
-hindus 668 Hindus
+hindus 668
 hitter 668
 hoe 668
 hubbard 668
@@ -20168,11 +20057,10 @@ insights 668
 intervals 668
 intervened 668
 jolt 668
-kuwait 668 Kuwait
+kuwait 668
 lamont 668
 lastly 668
 liberating 668
-livestream 668
 locomotive 668
 lolly 668
 lore 668
@@ -20181,17 +20069,14 @@ mapped 668
 mattresses 668
 meditating 668
 micro 668
-minging 668 @gb
 mistresses 668
 mod 668
-mucky 557 @us
-mucky 668 @gb
+motorway 668
 mun 668
 nightclubs 668
+nowt 668
 olé 668
 opal 668
-owt 630 @us
-owt 668 @gb
 pinching 668
 plankton 668
 plastics 668
@@ -20203,7 +20088,6 @@ reba 668
 refinery 668
 reggae 668
 resented 668
-retweet 668
 revere 668
 rupa 668
 rustic 668
@@ -20214,8 +20098,6 @@ scented 668
 shitless 668
 sideshow 668
 smothered 668
-snog 559 @us
-snog 668 @gb
 songwriter 668
 sos 668
 spout 668
@@ -20230,10 +20112,8 @@ techs 668
 ticked 668
 toxicology 668
 undergoing 668
-unfollow 668
 variable 668
 vigorous 668
-wbu 668
 yap 668
 ade 667
 afflicted 667
@@ -20254,11 +20134,11 @@ blackadder 667
 bona 667
 boulders 667
 bowing 667
-bucharest 667 Bucharest
+bucharest 667
 busiest 667
 calder 667
 canals 667
-cardiff 667 Cardiff
+cardiff 667
 carriages 667
 chimpanzee 667
 chitchat 667
@@ -20405,7 +20285,7 @@ installing 666
 intestine 666
 judgments 666
 keepin 666
-kerala 666 Kerala
+kerala 666
 kolya 666
 kraft 666
 loveliest 666
@@ -20475,6 +20355,7 @@ andersen 665
 applauds 665
 asbestos 665
 autobots 665
+binge 665
 bistro 665
 bottomless 665
 bowen 665
@@ -20602,7 +20483,7 @@ frodo 664
 garry 664
 genghis 664
 geographic 664
-gibraltar 664 Gibraltar
+gibraltar 664
 gist 664
 gizmo 664
 gonzalez 664
@@ -20845,7 +20726,7 @@ measly 662
 mended 662
 merged 662
 misunderstandings 662
-mongolia 662 Mongolia
+mongolia 662
 monika 662
 movers 662
 nodding 662
@@ -20963,7 +20844,7 @@ kan 661
 kickin 661
 klan 661
 kun 661
-leicester 661 Leicester
+leicester 661
 mata 661
 matured 661
 mla 661
@@ -20992,6 +20873,7 @@ respective 661
 rhetoric 661
 roasting 661
 rollers 661
+roundabout 661
 sac 661
 saffron 661
 scorpio 661
@@ -21030,7 +20912,7 @@ ascertain 660
 atop 660
 aztec 660
 barman 660
-bengali 660 Bengali
+bengali 660
 blackboard 660
 bleedin 660
 bongo 660
@@ -21056,7 +20938,7 @@ feller 660
 fittest 660
 fliers 660
 forwarding 660
-gloucester 660 Gloucester
+gloucester 660
 glum 660
 grampa 660
 halley 660
@@ -21159,14 +21041,14 @@ disagreed 659
 discord 659
 downstream 659
 dub 659
-durham 659 Durham
+durham 659
 enquire 659
 extinguished 659
 fabrics 659
 fantasise 659 @gb
 fantasize 659 @us
 fiddler 659
-fiji 659 Fiji
+fiji 659
 firefly 659
 fountains 659
 genoa 659
@@ -21190,7 +21072,7 @@ lik 659
 magdalena 659
 massimo 659
 matteo 659
-nicaragua 659 Nicaragua
+nicaragua 659
 nik 659
 nitro 659
 obesity 659
@@ -21284,6 +21166,7 @@ gabriella 658
 ghouls 658
 glover 658
 gulls 658
+hahaha 658
 hamper 658
 harvested 658
 hbo 658
@@ -21354,6 +21237,7 @@ tact 658
 tampon 658
 tangle 658
 taxpayer 658
+tenner 658
 theology 658
 tigger 658
 timo 658
@@ -21369,7 +21253,7 @@ waiver 658
 warbling 658
 widen 658
 woodwork 658
-yemen 658 Yemen
+yemen 658
 yuk 658
 abolished 657
 activation 657
@@ -21385,7 +21269,7 @@ boasting 657
 bohemian 657
 brie 657
 bulge 657
-canterbury 657 Canterbury
+canterbury 657
 carlyle 657
 chakra 657
 charades 657
@@ -21433,13 +21317,13 @@ insurgents 657
 irreplaceable 657
 janeiro 657
 jester 657
-kensington 657 Kensington
+kensington 657
 kilograms 657
 lookie 657
 lookit 657
 lor 657
 lum 657
-mali 657 Mali
+mali 657
 mariano 657
 mayfield 657
 mba 657
@@ -21552,6 +21436,7 @@ jobless 656
 johnston 656
 karel 656
 keegan 656
+knackered 656
 kraang 656
 kwang 656
 laces 656
@@ -21610,9 +21495,9 @@ workings 656
 worships 656
 wrongful 656
 zeppelin 656
-acapulco 655 Acapulco
+acapulco 655
 alaikum 655
-albania 655 Albania
+albania 655
 albright 655
 alto 655
 anubis 655
@@ -21814,7 +21699,7 @@ jailer 654
 juliana 654
 karla 654
 killian 654
-kosovo 654 Kosovo
+kosovo 654
 lengthy 654
 lithium 654
 longevity 654
@@ -22086,7 +21971,7 @@ svetlana 652
 swayed 652
 tok 652
 treasured 652
-uganda 652 Uganda
+uganda 652
 une 652
 upfront 652
 weeps 652
@@ -22219,13 +22104,13 @@ twerp 651
 unconditionally 651
 unfriendly 651
 unsuspecting 651
-uranus 651 Uranus
+uranus 651
 vex 651
 violins 651
 voter 651
 weirdly 651
 welding 651
-xbox 651 Xbox
+xbox 651
 acids 650
 akiko 650
 albatross 650
@@ -22240,6 +22125,7 @@ beret 650
 birthright 650
 bleachers 650
 busboy 650
+cardigan 650
 catacombs 650
 chatted 650
 christophe 650
@@ -22282,11 +22168,11 @@ helpers 650
 holdin 650
 icarus 650
 installment 650 @us
-itunes 650 iTunes
+itunes 650
 jeering 650
 jugs 650
 juniors 650
-kazakhstan 650 Kazakhstan
+kazakhstan 650
 kwai 650
 lament 650
 latent 650
@@ -22301,7 +22187,7 @@ lynne 650
 maury 650
 mccord 650
 mechanisms 650
-microsoft 650 Microsoft
+microsoft 650
 midterm 650
 minx 650
 moulded 650 @gb
@@ -22373,7 +22259,7 @@ chem 649
 chugging 649
 clutching 649
 coupled 649
-croatia 649 Croatia
+croatia 649
 cues 649
 defuse 649
 dehydration 649
@@ -22690,7 +22576,7 @@ teamed 647
 tinny 647
 torque 647
 traci 647
-tunisia 647 Tunisia
+tunisia 647
 uplifting 647
 vida 647
 vive 647
@@ -22752,7 +22638,7 @@ disobeying 646
 displaying 646
 downer 646
 dutchy 646
-ecuador 646 Ecuador
+ecuador 646
 embarked 646
 escalate 646
 faxed 646
@@ -22907,7 +22793,7 @@ gopher 645
 grubby 645
 gymnasium 645
 haynes 645
-heathrow 645 Heathrow
+heathrow 645
 hells 645
 heo 645
 hing 645
@@ -23078,7 +22964,7 @@ sixes 644
 sparta 644
 stacking 644
 stifling 644
-stirling 644 Stirling
+stirling 644
 sutra 644
 syracuse 644
 tatsuya 644
@@ -23279,7 +23165,7 @@ gnarly 642
 gnomes 642
 guinevere 642
 gutters 642
-hanukkah 642 Hanukkah
+hanukkah 642
 hartford 642
 holodeck 642
 hou 642
@@ -23321,6 +23207,7 @@ partition 642
 pestilence 642
 plait 642
 playmate 642
+podcast 642
 prickly 642
 professionalism 642
 proposes 642
@@ -23349,7 +23236,7 @@ snatching 642
 soaps 642
 socialists 642
 sorely 642
-southampton 642 Southampton
+southampton 642
 strays 642
 stuntman 642
 tanned 642
@@ -23364,7 +23251,7 @@ yagyuu 642
 aaaaah 641
 admires 641
 ahab 641
-alberta 641 Alberta
+alberta 641
 ama 641
 angered 641
 appreciative 641
@@ -23439,10 +23326,10 @@ metaphorically 641
 mg 641
 milos 641
 mite 641
-montenegro 641 Montenegro
+montenegro 641
 mopping 641
 newfound 641
-nhs 641 NHS
+nhs 641
 nomad 641
 ovaries 641
 oversized 641
@@ -23450,7 +23337,7 @@ partied 641
 payal 641
 pearly 641
 pero 641
-playstation 641 PlayStation
+playstation 641
 pout 641
 primed 641
 protons 641
@@ -23500,7 +23387,6 @@ airmen 640
 anakin 640
 analysts 640
 ankara 640
-anorak 640 @gb
 ans 640
 apex 640
 avert 640
@@ -23568,7 +23454,6 @@ luau 640
 luxuries 640
 mahir 640
 malia 640
-manky 640 @gb
 mansions 640
 michal 640
 midgets 640
@@ -23605,7 +23490,6 @@ robo 640
 rummy 640
 sacha 640
 sae 640
-sarnie 640 @gb
 scaffolding 640
 schubert 640
 shindig 640
@@ -23633,7 +23517,6 @@ transforms 640
 truckers 640
 unforgiving 640
 viewpoint 640
-vlog 640
 wharton 640
 whittaker 640
 xia 640
@@ -23651,7 +23534,7 @@ attractions 639
 averted 639
 azul 639
 baggy 639
-bangladesh 639 Bangladesh
+bangladesh 639
 bettina 639
 blending 639
 boardroom 639
@@ -23712,7 +23595,7 @@ kimball 639
 kook 639
 lib 639
 ligature 639
-luxembourg 639 Luxembourg
+luxembourg 639
 mallard 639
 maxed 639
 methadone 639
@@ -23858,7 +23741,7 @@ jumpers 638
 keeler 638
 khaled 638
 kinks 638
-kolkata 638 Kolkata
+kolkata 638
 kush 638
 landlords 638
 laszlo 638
@@ -24004,7 +23887,7 @@ lilac 637
 lombard 637
 longs 637
 loosened 637
-malta 637 Malta
+malta 637
 marika 637
 marwan 637
 meteors 637
@@ -24189,7 +24072,7 @@ wedlock 636
 westen 636
 wgbh 636
 whitechapel 636
-wikipedia 636 Wikipedia
+wikipedia 636
 wrestled 636
 yielded 636
 yume 636
@@ -24212,6 +24095,7 @@ bajor 635
 ballots 635
 bayonets 635
 befall 635
+bff 635
 blister 635
 bloc 635
 bracket 635
@@ -24301,7 +24185,7 @@ saracen 635
 scandinavian 635
 scrappy 635
 shat 635
-somalia 635 Somalia
+somalia 635
 spar 635
 specifications 635
 spidey 635
@@ -24438,7 +24322,7 @@ pediatric 634 @us
 platt 634
 pleas 634
 plentiful 634
-pokemon 634 Pokemon
+pokemon 634
 polaroid 634
 poncho 634
 priced 634
@@ -24508,7 +24392,7 @@ assigning 633
 attained 633
 avoids 633
 bagging 633
-balkans 633 Balkans
+balkans 633
 begone 633
 bharat 633
 blowtorch 633
@@ -24540,7 +24424,7 @@ gar 633
 gettysburg 633
 hoses 633
 husky 633
-ikea 633 Ikea
+ikea 633
 imperialism 633
 incapacitated 633
 infatuated 633
@@ -24594,7 +24478,7 @@ unused 633
 validate 633
 veggies 633
 waged 633
-aberdeen 632 Aberdeen
+aberdeen 632
 absorbs 632
 acknowledging 632
 acquittal 632
@@ -24685,6 +24569,7 @@ nosey 632
 occupants 632
 ofhere 632
 oft 632
+omg 632
 parachutes 632
 paulson 632
 pax 632
@@ -24726,7 +24611,7 @@ stimulus 632
 stooge 632
 strategically 632
 stratton 632
-suffolk 632 Suffolk
+suffolk 632
 sultry 632
 syllable 632
 symbolism 632
@@ -24757,7 +24642,7 @@ bingley 631
 buttered 631
 candidacy 631
 cantor 631
-caracas 631 Caracas
+caracas 631
 cardassians 631
 carelessness 631
 caribou 631
@@ -24847,6 +24732,7 @@ squirm 631
 sweeper 631
 syllables 631
 tabatha 631
+takeaway 631
 tegan 631
 todo 631
 topple 631
@@ -24969,6 +24855,7 @@ noo 630
 notable 630
 nozzle 630
 overcoming 630
+owt 630
 parading 630
 patronage 630
 pecan 630
@@ -24983,7 +24870,7 @@ remo 630
 reprieve 630
 resentful 630
 ronda 630
-salisbury 630 Salisbury
+salisbury 630
 schoolwork 630
 scoops 630
 seared 630
@@ -25162,9 +25049,9 @@ yoshioka 629
 zhaan 629
 amputation 628
 apparel 628
-barbados 628 Barbados
+barbados 628
 batgirl 628
-blackpool 628 Blackpool
+blackpool 628
 blakely 628
 blinked 628
 bloomed 628
@@ -25378,7 +25265,7 @@ mortis 627
 nascar 627
 nautilus 627
 navajo 627
-nintendo 627 Nintendo
+nintendo 627
 null 627
 oedema 627 @gb
 omer 627
@@ -25805,7 +25692,7 @@ jangle 624
 jas 624
 kaput 624
 konrad 624
-lahore 624 Lahore
+lahore 624
 lends 624
 lingers 624
 livingston 624
@@ -25881,7 +25768,7 @@ arty 623
 austrians 623
 awkwardly 623
 balances 623
-belize 623 Belize
+belize 623
 bestseller 623
 blindsided 623
 bod 623
@@ -25952,7 +25839,7 @@ miko 623
 mis 623
 mohawk 623
 mugger 623
-nigerian 623 Nigerian
+nigerian 623
 nudist 623
 nutcracker 623
 olds 623
@@ -25979,7 +25866,7 @@ sil 623
 sleepin 623
 soufflé 623
 surfboard 623
-swahili 623 Swahili
+swahili 623
 tackling 623
 thermostat 623
 tournaments 623
@@ -26062,7 +25949,7 @@ immaterial 622
 jarrod 622
 kinetic 622
 krystal 622
-lithuania 622 Lithuania
+lithuania 622
 loom 622
 lovey 622
 madder 622
@@ -26108,7 +25995,7 @@ signify 622
 skateboarding 622
 slumming 622
 sniffed 622
-somerset 622 Somerset
+somerset 622
 sponsorship 622
 stainless 622
 storybrooke 622
@@ -26134,97 +26021,50 @@ whitley 622
 wop 622
 yui 622
 zit 622
-abuja 621 Abuja
-accra 621 Accra
 agility 621
 ails 621
-aldi 621 Aldi
-argos 621 Argos
-armenia 621 Armenia
-asda 621 Asda
-auckland 621 Auckland
-azerbaijan 621 Azerbaijan
-bahrain 621 Bahrain
-bangladeshi 621 Bangladeshi
-barclays 621 Barclays
 battalions 621
 beaks 621
-belarus 621 Belarus
-berkshire 621 Berkshire
-biden 621 Biden
 bigot 621
 bitte 621
 bleeps 621
 blogs 621
-bobbins 621 @gb
-bogota 621 Bogota
-botswana 621 Botswana
-bournemouth 621 Bournemouth
-brasilia 621 Brasilia
-brisbane 621 Brisbane
-brixton 621 Brixton
-brunei 621 Brunei
 bucking 621
-burnley 621 Burnley
-calgary 621 Calgary
-cameroon 621 Cameroon
-canberra 621 Canberra
-cancun 621 Cancun
 carpenters 621
 cascade 621
 catchphrase 621
 cheaply 621
-cheshire 621 Cheshire
 choosy 621
-christchurch 621 Christchurch
 classification 621
 cocked 621
-colchester 621 Colchester
-colombo 621 Colombo
 confounded 621
 consenting 621
 corrupting 621
-cotswolds 621 Cotswolds
-coventry 621 Coventry
 cramer 621
 crapper 621
 crowding 621
-croydon 621 Croydon
-cumbria 621 Cumbria
 cupboards 621
 dahl 621
 defiled 621
 dented 621
-derbyshire 621 Derbyshire
 devotee 621
-dhaka 621 Dhaka
-diwali 621 Diwali
-diy 621 DIY
 dolce 621
 domesticated 621
-doncaster 621 Doncaster
-dorset 621 Dorset
 drax 621
-dundee 621 Dundee
 dunkirk 621
-durban 621 Durban
 dwellers 621
 easton 621
 ec 621
 economically 621
-edmonton 621 Edmonton
-eid 621 Eid
 eloping 621
 enslave 621
 entrails 621
 esperanza 621
 esquire 621
 ester 621
-estonia 621 Estonia
 evaporate 621
 everglades 621
 eveyone 621
-exeter 621 Exeter
 faruk 621
 fib 621
 fido 621
@@ -26234,140 +26074,58 @@ flabby 621
 flamenco 621
 flocks 621
 formaldehyde 621
-fortnite 621 Fortnite
 foundry 621
 frees 621
 fusco 621
-galway 621 Galway
-gambia 621 Gambia
-gatwick 621 Gatwick
 gesundheit 621
-ghana 621 Ghana
 gilroy 621
-gmail 621 Gmail
-greggs 621 Greggs
-grenada 621 Grenada
-gujarat 621 Gujarat
 gunnery 621
-guyana 621 Guyana
-hackney 621 Hackney
 haircuts 621
-hanoi 621 Hanoi
 hardball 621
-harrogate 621 Harrogate
 hayashi 621
 heathcliff 621
-hebrides 621 Hebrides
 heroics 621
-hertfordshire 621 Hertfordshire
-hinduism 621 Hinduism
 hoarse 621
-honduras 621 Honduras
-hotmail 621 Hotmail
-hsbc 621 HSBC
-huawei 621 Huawei
-icloud 621 iCloud
 inflate 621
 injun 621
-inverness 621 Inverness
-ipswich 621 Ipswich
 ir 621
-islamabad 621 Islamabad
-islington 621 Islington
-itv 621 ITV
-jakarta 621 Jakarta
-johannesburg 621 Johannesburg
 judea 621
 judi 621
-karachi 621 Karachi
-kathmandu 621 Kathmandu
 keepsake 621
 kelley 621
-kenyan 621 Kenyan
-kfc 621 KFC
 kilt 621
 kinch 621
 kinney 621
 koch 621
-kyiv 621 Kyiv
-lagos 621 Lagos
-lancashire 621 Lancashire
 langford 621
-laos 621 Laos
-latvia 621 Latvia
-lego 621 Lego
-liberia 621 Liberia
-lidl 621 Lidl
-limerick 621 Limerick
 liquidate 621
-lloyds 621 Lloyds
-luton 621 Luton
-malawi 621 Malawi
-maldives 621 Maldives
 manifests 621
-manitoba 621 Manitoba
-mardy 621 @gb
-marrakech 621 Marrakech
-mauritius 621 Mauritius
-mcdonalds 621 McDonalds
 megazord 621
 mew 621
-middlesbrough 621 Middlesbrough
-minecraft 621 Minecraft
 molded 621 @us
-moldova 621 Moldova
-mombasa 621 Mombasa
-montevideo 621 Montevideo
 mookie 621
-morrisons 621 Morrisons
 motorcade 621
-mozambique 621 Mozambique
 mph 621
-myanmar 621 Myanmar
 mycroft 621
 myriad 621
-nairobi 621 Nairobi
-namibia 621 Namibia
-nandos 621 Nandos
 narcotic 621
-natwest 621 NatWest
-netflix 621 Netflix
-niger 621 Niger
 niklas 621
 nitrous 621
-nokia 621 Nokia
-northampton 621 Northampton
-northumberland 621 Northumberland
-norwich 621 Norwich
 oates 621
 ofthat 621
 oldie 621
-oman 621 Oman
 omelettes 621 @gb
-ontario 621 Ontario
 orhan 621
-orkney 621 Orkney
-ottawa 621 Ottawa
 outcomes 621
 overdid 621
 pane 621
 panzer 621
-paraguay 621 Paraguay
+paraguay 621
 pardons 621
-paypal 621 PayPal
 pelham 621
 perched 621
-peterborough 621 Peterborough
-pixar 621 Pixar
-portsmouth 621 Portsmouth
 prepaid 621
-pretoria 621 Pretoria
-primark 621 Primark
-qatar 621 Qatar
-queensland 621 Queensland
-quran 621 Quran
 rakesh 621
-ramadan 621 Ramadan
 reassurance 621
 recognizable 621 @us
 reena 621
@@ -26376,77 +26134,34 @@ remodeling 621
 repellent 621
 repugnant 621
 reston 621
-reykjavik 621 Reykjavik
 rie 621
 rodolfo 621
 romi 621
 roomie 621
-rwanda 621 Rwanda
-sainsburys 621 Sainsburys
-samoa 621 Samoa
-samsung 621 Samsung
-santander 621 Santander
-saskatchewan 621 Saskatchewan
-scandinavia 621 Scandinavia
 seawater 621
-senegal 621 Senegal
 shabbat 621
-shetland 621 Shetland
-shropshire 621 Shropshire
 sleek 621
-slovakia 621 Slovakia
-slovenia 621 Slovenia
-snapchat 621 Snapchat
-southend 621 Southend
-soweto 621 Soweto
 spartans 621
-staffordshire 621 Staffordshire
 stepan 621
 subconsciously 621
-sunderland 621 Sunderland
 supple 621
-suriname 621 Suriname
-surrey 621 Surrey
-sussex 621 Sussex
-swansea 621 Swansea
-swindon 621 Swindon
-tanzania 621 Tanzania
-tasmania 621 Tasmania
-tesco 621 Tesco
 tomás 621
-tonga 621 Tonga
 trachea 621
 trillions 621
 unsuitable 621
-urdu 621 Urdu
-uruguay 621 Uruguay
-usb 621 USB
-uzbekistan 621 Uzbekistan
 versed 621
 vics 621
 villager 621
 vividly 621
 vouchers 621
 wagging 621
-waitrose 621 Waitrose
 walled 621
-warwickshire 621 Warwickshire
-watford 621 Watford
-wembley 621 Wembley
 wetting 621
-whatsapp 621 WhatsApp
-wiltshire 621 Wiltshire
-wimbledon 621 Wimbledon
 winery 621
 winger 621
-winnipeg 621 Winnipeg
 winona 621
 withdrawals 621
-wolverhampton 621 Wolverhampton
-worcester 621 Worcester
 wordy 621
-zambia 621 Zambia
-zimbabwe 621 Zimbabwe
 accommodating 620
 allahu 620
 alphabetical 620
@@ -26563,6 +26278,7 @@ nappies 620
 nawab 620
 nymph 620
 offset 620
+ontario 620
 osbourne 620
 outnumber 620
 overdosed 620
@@ -26610,6 +26326,7 @@ ultron 620
 unanimously 620
 unbroken 620
 uri 620
+uruguay 620
 veiled 620
 viscount 620
 volker 620
@@ -26713,6 +26430,7 @@ morten 619
 munchies 619
 nanites 619
 nazir 619
+netflix 619
 niro 619
 nita 619
 noa 619
@@ -26807,6 +26525,7 @@ dishonesty 618
 disorganised 618 @gb
 disorganized 618 @us
 dispenser 618
+diwali 618
 eonni 618
 felice 618
 feminism 618
@@ -26939,6 +26658,7 @@ belittle 617
 beowulf 617
 biceps 617
 biryani 617
+bluetooth 617
 bois 617
 bolder 617
 candlestick 617
@@ -27018,6 +26738,7 @@ kal 617
 kareem 617
 kerrigan 617
 kunta 617
+laos 617
 largo 617
 leda 617
 loaves 617
@@ -27066,6 +26787,7 @@ squadrons 617
 stepmom 617
 stools 617
 superfluous 617
+surrey 617
 tamsin 617
 thang 617
 thrives 617
@@ -27120,6 +26842,7 @@ doubtless 616
 durable 616
 eaton 616
 eoe 616
+estonia 616
 etta 616
 evaporated 616
 floozy 616
@@ -27242,6 +26965,7 @@ composure 615
 continuance 615
 coordinators 615
 cristal 615
+cuppa 615
 cyrano 615
 danton 615
 deteriorated 615
@@ -27264,6 +26988,7 @@ germain 615
 ginza 615
 glories 615
 guam 615
+hanoi 615
 harrow 615
 hobart 615
 holger 615
@@ -27399,6 +27124,7 @@ dissent 614
 dived 614
 donaghy 614
 dorks 614
+dorset 614
 draco 614
 dressmaker 614
 droplets 614
@@ -27432,6 +27158,7 @@ incendiary 614
 influenza 614
 infusion 614
 israelites 614
+johannesburg 614
 kano 614
 kenobi 614
 kidd 614
@@ -27500,6 +27227,7 @@ stabilising 614 @gb
 stabilizing 614 @us
 stardom 614
 supervisors 614
+sussex 614
 tonio 614
 toughen 614
 translations 614
@@ -27512,9 +27240,11 @@ vigor 614 @us
 webcam 614
 welded 614
 wilton 614
+wimbledon 614
 womanhood 614
 zev 614
 zeynep 614
+zimbabwe 614
 alby 613
 aline 613
 aloft 613
@@ -27607,6 +27337,7 @@ prologue 613
 reactive 613
 rectal 613
 redmond 613
+rwanda 613
 scoff 613
 searing 613
 sipowicz 613
@@ -27802,6 +27533,7 @@ argus 611
 assessed 611
 asunder 611
 bannon 611
+barista 611
 beckman 611
 bei 611
 bering 611
@@ -27875,6 +27607,7 @@ modeled 611 @us
 moloch 611
 moulin 611
 mullen 611
+nairobi 611
 nee 611
 nosing 611
 nuptial 611
@@ -27930,6 +27663,7 @@ tweaked 611
 uniformed 611
 unregistered 611
 upstart 611
+usb 611
 victimised 611 @gb
 victimized 611 @us
 wassup 611
@@ -27980,6 +27714,7 @@ degrade 610
 delphi 610
 dictators 610
 diverting 610
+dundee 610
 durst 610
 ember 610
 emitting 610
@@ -28029,6 +27764,7 @@ lapping 610
 larynx 610
 lattes 610
 laxman 610
+lego 610
 lettin 610
 lowdown 610
 lucknow 610
@@ -28225,6 +27961,7 @@ tybalt 609
 ulf 609
 undecided 609
 unturned 609
+urdu 609
 usefulness 609
 whelan 609
 yamazaki 609
@@ -28283,6 +28020,7 @@ emulate 608
 endorsed 608
 enhancement 608
 erectus 608
+exeter 608
 fantastically 608
 fess 608
 flamboyant 608
@@ -28342,6 +28080,7 @@ pedophiles 608
 perfumed 608
 poach 608
 porto 608
+portsmouth 608
 postponing 608
 punishes 608
 punt 608
@@ -28561,6 +28300,7 @@ concubines 606
 contusion 606
 cordoba 606
 corinth 606
+coventry 606
 cragen 606
 depositions 606
 derailed 606
@@ -28589,6 +28329,7 @@ handouts 606
 hickory 606
 hines 606
 holi 606
+honduras 606
 hounded 606
 ilona 606
 impersonation 606
@@ -28636,6 +28377,7 @@ reptilian 606
 sakai 606
 scabs 606
 schumann 606
+selfies 606
 shirtless 606
 shrug 606
 smithereens 606
@@ -28787,6 +28529,7 @@ oceanic 605
 odious 605
 onedin 605
 orsini 605
+ottawa 605
 outsmarted 605
 overstepped 605
 panorama 605
@@ -28971,6 +28714,7 @@ retraction 604
 ricochet 604
 rummage 604
 runes 604
+scandinavia 604
 scoured 604
 seaver 604
 shima 604
@@ -28991,6 +28735,7 @@ symbolize 604 @us
 tabby 604
 tchaikovsky 604
 terminally 604
+tesco 604
 theorem 604
 tories 604
 tryout 604
@@ -29121,6 +28866,7 @@ pretenses 603 @us
 preying 603
 prouder 603
 pythagoras 603
+ramadan 603
 randi 603
 recalling 603
 redford 603
@@ -29176,6 +28922,7 @@ availability 602
 barba 602
 bassett 602
 braying 602
+calgary 602
 canaan 602
 carjacking 602
 categorically 602
@@ -29294,6 +29041,7 @@ vaseline 602
 wheeling 602
 windpipe 602
 winfield 602
+winnipeg 602
 wonderin 602
 wormholes 602
 xun 602
@@ -29375,8 +29123,10 @@ hygienic 601
 illegals 601
 inbred 601
 irrefutable 601
+jakarta 601
 jubei 601
 kandahar 601
+karachi 601
 katrin 601
 kau 601
 kebabs 601
@@ -29529,6 +29279,7 @@ musty 600
 neapolitan 600
 niner 600
 noblest 600
+northumberland 600
 nostril 600
 nyssa 600
 obituaries 600
@@ -29664,6 +29415,7 @@ irritates 599
 janos 599
 jiao 599
 kenichi 599
+kfc 599
 kringle 599
 laguna 599
 levers 599
@@ -29709,7 +29461,6 @@ playfully 599
 ply 599
 polymer 599
 ponzi 599
-poppadom 599 @gb
 primer 599
 purr 599
 pyongyang 599
@@ -30565,6 +30316,7 @@ bestest 593
 boos 593
 brahmin 593
 brash 593
+cheshire 593
 cl 593
 clamped 593
 clings 593
@@ -30729,6 +30481,7 @@ brimming 592
 busybody 592
 buyin 592
 canaries 592
+cancun 592
 capers 592
 chatterbox 592
 choral 592
@@ -30876,6 +30629,7 @@ unquote 592
 unveiled 592
 vacancies 592
 waring 592
+wembley 592
 windowsill 592
 yadda 592
 zipped 592
@@ -31077,6 +30831,7 @@ deniz 590
 designation 590
 detrimental 590
 deuces 590
+diy 590
 dorn 590
 duels 590
 dustbin 590
@@ -31178,6 +30933,7 @@ spandex 590
 sphincter 590
 sty 590
 swingers 590
+tanzania 590
 telltale 590
 therapies 590
 tornadoes 590
@@ -31213,6 +30969,7 @@ boozer 589
 bosoms 589
 boyhood 589
 breton 589
+brixton 589
 bylaws 589
 caputo 589
 ceres 589
@@ -31471,8 +31228,10 @@ scouted 588
 seminal 588
 seryozha 588
 shaz 588
+shetland 588
 sifting 588
 sikander 588
+skint 588
 skittles 588
 slouch 588
 smartphone 588
@@ -31499,6 +31258,7 @@ wiles 588
 wim 588
 wir 588
 wladek 588
+wonky 588
 wouldst 588
 yielding 588
 yoichi 588
@@ -31527,6 +31287,7 @@ calorie 587
 cannoli 587
 cardassia 587
 celina 587
+chippy 587
 chitty 587
 cirrhosis 587
 commuter 587
@@ -31825,6 +31586,7 @@ pullin 586
 pungent 586
 pâté 586
 quayle 586
+quran 586
 rainstorm 586
 recep 586
 reigned 586
@@ -32290,6 +32052,7 @@ mv 583
 nagano 583
 neel 583
 norwegians 583
+norwich 583
 oppress 583
 orderlies 583
 ottomans 583
@@ -32678,6 +32441,7 @@ shaver 581
 sifu 581
 sion 581
 skids 581
+snapchat 581
 soba 581
 spastic 581
 spectral 581
@@ -32717,6 +32481,7 @@ alt 580
 ammonium 580
 anagram 580
 analog 580 @us
+argos 580
 arvin 580
 atreides 580
 backfires 580
@@ -32724,6 +32489,7 @@ bardot 580
 bearers 580
 beatle 580
 benidorm 580
+bogota 580
 bosun 580
 bracing 580
 bremen 580
@@ -32920,6 +32686,7 @@ dosa 579
 dreyer 579
 drummers 579
 eally 579
+eid 579
 ejection 579
 electrifying 579
 epps 579
@@ -32974,6 +32741,7 @@ mirjana 579
 monies 579
 mothballs 579
 motivates 579
+mozambique 579
 multi 579
 mutate 579
 nadja 579
@@ -32998,6 +32766,7 @@ rajveer 579
 rashly 579
 rath 579
 reveille 579
+reykjavik 579
 rinaldi 579
 rocha 579
 rooks 579
@@ -33045,6 +32814,7 @@ betsey 578
 bevan 578
 bim 578
 brentwood 578
+brisbane 578
 britons 578
 bullard 578
 bunches 578
@@ -33251,6 +33021,7 @@ cleverness 577
 clobbered 577
 clod 577
 cloister 577
+colombo 577
 commemorative 577
 communicates 577
 complimenting 577
@@ -33327,6 +33098,7 @@ masturbated 577
 mimosa 577
 mireille 577
 miscalculation 577
+montevideo 577
 morello 577
 motivations 577
 mubarak 577
@@ -33479,6 +33251,7 @@ haim 576
 handguns 576
 harada 576
 headgear 576
+hehe 576
 hetero 576
 hillbillies 576
 horsing 576
@@ -33494,6 +33267,7 @@ kelton 576
 kickboxing 576
 krish 576
 kristine 576
+lagos 576
 leonidas 576
 liao 576
 lightness 576
@@ -33575,6 +33349,7 @@ vehicular 576
 violetta 576
 visage 576
 volkoff 576
+wifi 576
 wolfram 576
 worsened 576
 xiomara 576
@@ -33657,6 +33432,7 @@ ici 575
 implicitly 575
 inebriated 575
 isotopes 575
+jk 575
 kidnaps 575
 kiln 575
 kingman 575
@@ -33669,9 +33445,11 @@ litt 575
 lz 575
 macduff 575
 mage 575
+maldives 575
 marchand 575
 marchioness 575
 marni 575
+mauritius 575
 mazda 575
 mckee 575
 mecha 575
@@ -33719,6 +33497,7 @@ sidecar 575
 skewer 575
 skier 575
 slattery 575
+slovakia 575
 speculated 575
 speedo 575
 spousal 575
@@ -33798,6 +33577,7 @@ ganging 574
 gantry 574
 garak 574
 gehrig 574
+ghana 574
 girth 574
 goop 574
 governance 574
@@ -34037,6 +33817,7 @@ sacking 573
 savant 573
 scooters 573
 seep 573
+senegal 573
 sepsis 573
 shriveled 573 @us
 shrivelled 573 @gb
@@ -34192,6 +33973,7 @@ playmates 572
 powwow 572
 prescribing 572
 promissory 572
+queensland 572
 rabbis 572
 rectangle 572
 renown 572
@@ -34734,6 +34516,7 @@ terraces 569
 thready 569
 tilting 569
 tomo 569
+tonga 569
 toph 569
 torsten 569
 tought 569
@@ -35531,6 +35314,7 @@ befallen 564
 bellhop 564
 biometric 564
 bittu 564
+botswana 564
 bullfight 564
 caltech 564
 carlene 564
@@ -35564,6 +35348,7 @@ fruition 564
 fueling 564 @us
 fuelling 564 @gb
 gervase 564
+gg 564
 gord 564
 greenhorn 564
 gullet 564
@@ -35838,6 +35623,7 @@ ansel 562
 appartment 562
 archeological 562 @us
 argentinian 562
+armenia 562
 arrears 562
 assertion 562
 attaches 562
@@ -35871,6 +35657,7 @@ bygone 562
 cag 562
 calico 562
 camorra 562
+canberra 562
 cashew 562
 caster 562
 catania 562
@@ -35928,9 +35715,11 @@ illuminati 562
 illustrator 562
 imitations 562
 immobile 562
+inbox 562
 inclusion 562
 inconsequential 562
 inky 562
+inverness 562
 jah 562
 jeffery 562
 joyfully 562
@@ -36153,6 +35942,7 @@ krauss 561
 kundan 561
 lally 561
 lanky 561
+latvia 561
 legalised 561 @gb
 legalized 561 @us
 lemond 561
@@ -36229,6 +36019,7 @@ siro 561
 sitar 561
 skunks 561
 sleepovers 561
+slovenia 561
 southside 561
 speculations 561
 spirals 561
@@ -36259,6 +36050,7 @@ wafers 561
 wedges 561
 weeding 561
 wii 561
+wiltshire 561
 windbag 561
 withdraws 561
 woodsman 561
@@ -36596,6 +36388,7 @@ shitfaced 559
 shuichi 559
 sleepwalker 559
 smartly 559
+snog 559
 sofas 559
 solovyov 559
 successors 559
@@ -36675,6 +36468,7 @@ cpa 558
 croatoan 558
 crossings 558
 crossroad 558
+croydon 558
 cumbersome 558
 curtsy 558
 curveball 558
@@ -36719,6 +36513,7 @@ gott 558
 gratuitous 558
 griselda 558
 gromit 558
+hackney 558
 handel 558
 heera 558
 highwayman 558
@@ -36734,6 +36529,7 @@ incorporating 558
 injustices 558
 insiders 558
 irrevocable 558
+itv 558
 iu 558
 jamila 558
 joie 558
@@ -36922,6 +36718,7 @@ maykel 557
 mcconnell 557
 miyazaki 557
 msg 557
+mucky 557
 nanotechnology 557
 naturalist 557
 nazim 557
@@ -37793,6 +37590,7 @@ bastian 552
 blinker 552
 bolly 552
 borrows 552
+bournemouth 552
 broadband 552
 bugler 552
 calmness 552
@@ -37814,7 +37612,9 @@ despondent 552
 deutsche 552
 dipstick 552
 distorting 552
+dm 552
 dobie 552
+emoji 552
 entitles 552
 erol 552
 exponential 552
@@ -37948,6 +37748,7 @@ bagpipe 551
 bandwidth 551
 batou 551
 beate 551
+belarus 551
 believeth 551
 benghazi 551
 betterthan 551
@@ -38046,6 +37847,7 @@ kohei 551
 kruse 551
 lakshman 551
 letterhead 551
+liberia 551
 lookouts 551
 mame 551
 mamiya 551
@@ -38092,6 +37894,7 @@ pried 551
 punctuation 551
 purer 551
 purposefully 551
+queues 551
 rangoon 551
 ratios 551
 rolodex 551
@@ -38251,6 +38054,7 @@ moored 550
 munroe 550
 natty 550
 neddy 550
+niger 550
 noth 550
 nuclei 550
 orc 550
@@ -38625,6 +38429,7 @@ mosby 548
 moussa 548
 mukherjee 548
 munoz 548
+myanmar 548
 nags 548
 nave 548
 nepotism 548
@@ -38667,6 +38472,7 @@ rebar 548
 rees 548
 regularity 548
 reliance 548
+rn 548
 robles 548
 salesgirl 548
 sandhu 548
@@ -38800,6 +38606,7 @@ khyber 547
 kirov 547
 kissin 547
 kubo 547
+lancashire 547
 langham 547
 lani 547
 latinum 547
@@ -39049,6 +38856,7 @@ obsessively 546
 odors 546 @us
 odours 546 @gb
 olfactory 546
+oman 546
 overtaking 546
 panache 546
 pariqual 546
@@ -39115,6 +38923,7 @@ tsung 546
 tunisian 546
 tuxedos 546
 unyielding 546
+uzbekistan 546
 valli 546
 vanni 546
 victorians 546
@@ -39155,6 +38964,7 @@ bonham 545
 bookmark 545
 boorish 545
 botwin 545
+cameroon 545
 cashews 545
 celestia 545
 chirac 545
@@ -39306,6 +39116,7 @@ wou 545
 yamamori 545
 yeesh 545
 ystad 545
+zambia 545
 advancements 544
 aiken 544
 aitu 544
@@ -39472,6 +39283,7 @@ whacko 544
 whet 544
 widened 544
 wiretaps 544
+worcester 544
 wwe 544
 yae 544
 ys 544
@@ -39510,6 +39322,7 @@ catchers 543
 chaperoning 543
 chapped 543
 choshu 543
+chuffed 543
 churros 543
 conferred 543
 consecrate 543
@@ -39524,6 +39337,7 @@ defame 543
 defection 543
 detestable 543
 dongs 543
+durban 543
 eras 543
 erna 543
 essen 543
@@ -39730,6 +39544,7 @@ iglesias 542
 illuminates 542
 incorruptible 542
 ishaan 542
+islamabad 542
 jaison 542
 jarek 542
 jelena 542
@@ -39757,6 +39572,7 @@ loy 542
 luiz 542
 mancha 542
 marinade 542
+marrakech 542
 mastercard 542
 maturing 542
 mayberry 542
@@ -39885,6 +39701,7 @@ allenby 541
 annoyingly 541
 approximation 541
 astride 541
+auckland 541
 backboard 541
 badmouth 541
 bamboos 541
@@ -39955,6 +39772,7 @@ induces 541
 inference 541
 introverted 541
 ioan 541
+ipswich 541
 ire 541
 itís 541
 iverson 541
@@ -39987,6 +39805,7 @@ mordor 541
 mung 541
 nandita 541
 neleh 541
+nokia 541
 numata 541
 nuri 541
 observational 541
@@ -40016,6 +39835,7 @@ rinaldo 541
 rockstar 541
 rubbery 541
 salih 541
+samoa 541
 samy 541
 savanna 541
 sayeth 541
@@ -40424,183 +40244,321 @@ solider 539
 sounder 539
 sows 539
 spake 539
-spanx 539 @gb
-spindle 539 @gb
+spanx 539
+spindle 539
 sune 539
 sus 539
 swarek 539
 talkie 539
-tangent 539 @gb
-teleprompter 539 @gb
-thar 539 @gb
-timur 539 @gb
-tsuna 539 @gb
+tangent 539
+teleprompter 539
+thar 539
+timur 539
+tsuna 539
 ula 539
 unbearably 539
 urination 539
-vasya 539 @gb
+vasya 539
 veracruz 539
 vigo 539
 vulnerabilities 539
-waa 539 @gb
+waa 539
 winchesters 539
-withal 539 @gb
-yggdrasil 539 @gb
+withal 539
+yggdrasil 539
 yokels 539
 youto 539
-zaheer 539 @gb
+zaheer 539
 zenon 539
-zhukov 539 @gb
-acrobatics 538 @gb
-aeronautics 538 @gb
-agnieszka 538 @gb
-alcide 538 @gb
-alfonse 538 @gb
-ands 538 @gb
-axed 538 @gb
-barbiturates 538 @gb
-bathes 538 @gb
-bestial 538 @gb
-blasphemer 538 @gb
-bloodsuckers 538 @gb
-bonito 538 @gb
-botticelli 538 @gb
-briareos 538 @gb
-brutish 538 @gb
-bulletins 538 @gb
-buoyancy 538 @gb
-bushido 538 @gb
-canny 538 @gb
-carajo 538 @gb
-centaurs 538 @gb
-cocteau 538 @gb
-consults 538 @gb
-corolla 538 @gb
-councillors 538 @gb
-couplet 538 @gb
-cymbal 538 @gb
-dachshund 538 @gb
-deflecting 538 @gb
-defunct 538 @gb
-defused 538 @gb
-descendent 538 @gb
-dien 538 @gb
-digitalis 538 @gb
-discriminated 538 @gb
-distended 538 @gb
-dizer 538 @gb
-dolittle 538 @gb
-dollies 538 @gb
-dreamboat 538 @gb
-driest 538 @gb
-dunning 538 @gb
-eighteenth 538 @gb
-ejector 538 @gb
-elke 538 @gb
-elmore 538 @gb
-embroider 538 @gb
-engels 538 @gb
-excepting 538 @gb
-excusing 538 @gb
-explores 538 @gb
-facetious 538 @gb
-falstaff 538 @gb
-feigned 538 @gb
-ferdinando 538 @gb
+zhukov 539
+acrobatics 538
+adidas 538 @gb
+aegis 538 @gb
+aeronautics 538
+afield 538 @gb
+agnieszka 538
+alcide 538
+alfonse 538
+ands 538
+aniki 538 @gb
+assemblies 538 @gb
+asymmetrical 538 @gb
+attuned 538 @gb
+axed 538
+barbiturates 538
+bathes 538
+berenson 538 @gb
+bestial 538
+bhutan 538 @gb
+bitters 538 @gb
+blasphemer 538
+bloodsuckers 538
+bonito 538
+botticelli 538
+briareos 538
+brutish 538
+bulletins 538
+bunion 538 @gb
+buoyancy 538
+bushido 538
+campuses 538 @gb
+canny 538
+carajo 538
+carli 538 @gb
+centaurs 538
+chutzpah 538 @gb
+cocteau 538
+complementary 538 @gb
+computed 538 @gb
+consciences 538 @gb
+consults 538
+corolla 538
+councillors 538
+couplet 538
+cricketer 538 @gb
+cymbal 538
+dachshund 538
+dafu 538 @gb
+damul 538 @gb
+deflecting 538
+defunct 538
+defused 538
+descendent 538
+dien 538
+digitalis 538
+disclosing 538 @gb
+discriminated 538
+distended 538
+dizer 538
+dolittle 538
+dollies 538
+drayton 538 @gb
+dreamboat 538
+driest 538
+dunning 538
+edmonds 538 @gb
+eighteenth 538
+ejector 538
+elke 538
+elmore 538
+embroider 538
+emphasised 538 @gb
+engels 538
+ernestine 538 @gb
+excepting 538
+excusing 538
+explores 538
+facetious 538
+falstaff 538
+feigned 538
+ferdinando 538
 fertilisation 538 @gb
-fief 538 @gb
-financiers 538 @gb
-freakishly 538 @gb
-gama 538 @gb
-gascoigne 538 @gb
-gophers 538 @gb
+fertilization 538 @us
+fief 538
+financiers 538
+flaring 538 @gb
+forewarned 538 @gb
+freakishly 538
+fuckup 538 @gb
+gabor 538 @gb
+gama 538
+gascoigne 538
+geneticist 538 @gb
+gophers 538
 gota 538 @gb
-gratuity 538 @gb
+gratuity 538
 grayer 538 @gb
 gutting 538 @gb
+gwang 538 @gb
 haber 538 @gb
 halen 538 @gb
 handshakes 538 @gb
 hargreaves 538 @gb
+henrickson 538 @gb
+herrings 538 @gb
+heya 538 @gb
 hisako 538 @gb
 hmo 538 @gb
-honing 538 @gb
+honing 538
 hsia 538 @gb
-hues 538 @gb
+hues 538
 impeding 538 @gb
 indentation 538 @gb
-infirm 538 @gb
-inflame 538 @gb
+infirm 538
+inflame 538
 insulate 538 @gb
 intrinsic 538 @gb
-iso 538 @gb
+iso 538
 jeongyeon 538 @gb
-jürgen 538 @gb
+jürgen 538
 kazuma 538 @gb
 khlyen 538 @gb
 kilroy 538 @gb
 kimmi 538 @gb
 kl 538 @gb
 kom 538 @gb
-krug 538 @gb
-kurdistan 538 @gb
+krug 538
+kurdistan 538
 kyohei 538 @gb
-lah 538 @gb
-lajos 538 @gb
+lah 538
+lajos 538
+lamarr 538 @gb
 lauryn 538 @gb
-linguini 538 @gb
+limerick 538 @gb
+linguini 538
 linguist 538 @gb
 liquorice 538 @gb
-locos 538 @gb
+locos 538
 longfellow 538 @gb
 lowlands 538 @gb
-maidana 538 @gb
-manolis 538 @gb
-marginally 538 @gb
+lustre 538 @gb
+macneil 538 @gb
+madoka 538 @gb
+maggy 538 @gb
+maidana 538
+manolis 538
+marginally 538
 markie 538 @gb
+mchugh 538 @gb
 meeker 538 @gb
 meister 538 @gb
 meld 538 @gb
-mercantile 538 @gb
-milieu 538 @gb
-minnow 538 @gb
+mercantile 538
+milieu 538
+minnow 538
+misfire 538 @gb
 miz 538 @gb
 moni 538 @gb
 monogrammed 538 @gb
 mujahideen 538 @gb
+mystics 538 @gb
 nougat 538 @gb
-numerals 538 @gb
+numerals 538
 nur 538 @gb
+orla 538 @gb
 osmond 538 @gb
 outfitted 538 @gb
-overlooks 538 @gb
-oversaw 538 @gb
-pantsuit 538 @gb
-peerless 538 @gb
-pervasive 538 @gb
-petrovna 538 @gb
-pineda 538 @gb
-pirelli 538 @gb
-pontiff 538 @gb
-premed 538 @gb
-preoccupation 538 @gb
-procuring 538 @gb
-rambler 538 @gb
-restricting 538 @gb
-roofies 538 @gb
-salander 538 @gb
-sexless 538 @gb
-skylark 538 @gb
-spratt 538 @gb
+overlooks 538
+overreaction 538 @gb
+oversaw 538
+paappi 538 @gb
+paced 538 @gb
+pantsuit 538
+parm 538 @gb
+patrolled 538 @gb
+patterned 538 @gb
+pavlovich 538 @gb
+peeper 538 @gb
+peerless 538
+pel 538 @gb
+pepi 538 @gb
+pervasive 538
+petrovna 538
+pineda 538
+pirelli 538
+pitfalls 538 @gb
+poco 538 @gb
+pontiff 538
+pooling 538 @gb
+poolside 538 @gb
+prattling 538 @gb
+premed 538
+preoccupation 538
+procuring 538
+radhe 538 @gb
+railroaded 538 @gb
+rambler 538
+rasmussen 538 @gb
+regs 538 @gb
+restricting 538
+revolutionised 538 @gb
+ridding 538 @gb
+rok 538 @gb
+roofies 538
+runneth 538 @gb
+salander 538
+salerno 538 @gb
+sanitiser 538 @gb
+schooler 538 @gb
+schweitzer 538 @gb
+seeped 538 @gb
+sexless 538
+sicilians 538 @gb
+sidewinder 538 @gb
+signpost 538 @gb
+skylark 538
+smilin 538 @gb
+snape 538 @gb
+sop 538 @gb
+spanning 538 @gb
+spratt 538
+sprawl 538 @gb
+sprinting 538 @gb
 sterilisation 538 @gb
-stowaways 538 @gb
-swearengen 538 @gb
-teja 538 @gb
-tita 538 @gb
-tushy 538 @gb
-uninhibited 538 @gb
-usnavi 538 @gb
-vilde 538 @gb
-whitest 538 @gb
-widest 538 @gb
-zidane 538 @gb
+sterilization 538 @us
+stowaways 538
+sumida 538 @gb
+summerhouse 538 @gb
+sunspots 538 @gb
+swaps 538 @gb
+swearengen 538
+swum 538 @gb
+takano 538 @gb
+talkto 538 @gb
+tangerines 538 @gb
+teja 538
+tieh 538 @gb
+tita 538
+toasters 538 @gb
+toh 538 @gb
+trouper 538 @gb
+tushy 538
+unflattering 538 @gb
+uninhibited 538
+unwrapped 538 @gb
+usnavi 538
+vac 538 @gb
+valdes 538 @gb
+vilde 538
+weaponised 538 @gb
+webbed 538 @gb
+whatsit 538 @gb
+whitby 538 @gb
+whitest 538
+whizz 538 @gb
+widest 538
+wildflowers 538 @gb
+woodshed 538 @gb
+worded 538 @gb
+worshiping 538 @gb
+yahoos 538 @gb
+yas 538 @gb
+yucatan 538 @gb
+zidane 538
+zoology 538 @gb
+adress 537 @gb
+aerosmith 537 @gb
+agustín 537 @gb
+ahhhhhh 537 @gb
+anglia 537 @gb
+authentication 537 @gb
+blackwater 537 @gb
+bonbons 537 @gb
+borrower 537 @gb
+bouvier 537 @gb
+busch 537 @gb
+busty 537 @gb
+certainties 537 @gb
+choker 537 @gb
+chyna 537 @gb
+clarion 537 @gb
+creepers 537 @gb
+cribs 537 @gb
+dealin 537 @gb
+deepen 537 @gb
+defraud 537 @gb
+detonates 537 @gb
+disappoints 537 @gb
+drexel 537 @gb
+dunbrook 537 @gb
+egress 537 @gb
