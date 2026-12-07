@@ -10,6 +10,9 @@ on:
     paths:
       - "dictionaries/raw/**"
       - "tools/build_dictionary.py"
+      - "tools/uk_spelling.py"
+      - "dictionaries/extras.txt"
+      - "dictionaries/capitals.txt"
 
 permissions:
   contents: write
@@ -24,22 +27,23 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Build dictionaries/en.txt
+      - name: Build dictionaries/en.txt (US and UK spelling, with capitals)
         env:
           MAX_WORDS: ${{ inputs.max_words || '40000' }}
         run: |
           python3 tools/build_dictionary.py dictionaries/raw/en_50k.txt \
-            -o dictionaries/en.txt --max-words "$MAX_WORDS"
+            -o dictionaries/en.txt --max-words "$MAX_WORDS" \
+            --extras dictionaries/extras.txt --capitals dictionaries/capitals.txt
 
       - name: Job summary (sample for eyeballing)
         run: |
           {
             echo "### Dictionary build"
-            echo "Words kept: $(grep -vc '^#' dictionaries/en.txt)"
+            echo "Lines: $(grep -vc '^#' dictionaries/en.txt)"
             echo
             echo "**Top 60**"
             echo '```'
-            sed -n '3,62p' dictionaries/en.txt
+            sed -n '5,64p' dictionaries/en.txt
             echo '```'
             echo "**Around line 5000**"
             echo '```'
@@ -53,8 +57,9 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: en-dictionary
-          path: dictionaries/en.txt
+          name: en-dictionaries
+          path: |
+            dictionaries/en.txt
 
       - name: Commit the result
         run: |
@@ -62,8 +67,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add dictionaries/en.txt
           if git diff --cached --quiet; then
-            echo "No change to dictionaries/en.txt"
+            echo "No change to the dictionaries"
           else
-            git commit -m "Rebuild dictionaries/en.txt"
+            git commit -m "Rebuild dictionaries"
             git push
           fi

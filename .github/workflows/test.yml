@@ -24,6 +24,9 @@ jobs:
       - name: Run unit tests
         run: gradle :test --no-daemon
 
+      - name: Check the UK spelling converter
+        run: python3 -m unittest discover -s tools
+
       - name: Build debug APK
         run: gradle :app:assembleDebug --no-daemon
 
