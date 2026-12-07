@@ -38,6 +38,7 @@ class PredictiveEngine(
     private val byWord = HashMap<String, Entry>()
     private val bigrams = HashMap<String, HashMap<String, Int>>()
     private val removed = HashSet<String>() // words the user removed from the suggestions
+    private val capitals = HashMap<String, String>() // "london" -> "London": words that are always written with capitals
     private var pairCount = 0
     private var built = false
 
@@ -80,6 +81,27 @@ class PredictiveEngine(
     fun loadFrom(stream: InputStream) {
         stream.bufferedReader(Charsets.UTF_8).useLines { load(it) }
     }
+
+    /**
+     * Loads the capitalised forms of names, places and so on, one per line ("London", "Monday", "iPhone", "BBC").
+     * Blank lines and #comments are skipped. Learning and suggestions still use the lower-case word; only what is
+     * shown and typed changes (see [properForm]).
+     */
+    fun loadCapitals(lines: Sequence<String>) {
+        for (line in lines) {
+            val t = line.substringBefore('#').trim()
+            if (t.isEmpty()) continue
+            val key = t.lowercase()
+            if (key != t) capitals[key] = t
+        }
+    }
+
+    fun loadCapitalsFrom(stream: InputStream) {
+        stream.bufferedReader(Charsets.UTF_8).useLines { loadCapitals(it) }
+    }
+
+    /** The form to show for a dictionary word: "London" for "london", and the word itself if it has no special form. */
+    fun properForm(word: String): String = capitals[word] ?: word
 
     fun build() {
         buildAll(root)

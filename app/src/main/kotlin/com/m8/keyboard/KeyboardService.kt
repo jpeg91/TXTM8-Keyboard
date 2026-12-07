@@ -190,6 +190,11 @@ class KeyboardService :
                     e.build() // no dictionary packaged: start empty, user words still work
                 }
                 for ((w, s) in Contractions.WORDS) e.add(w, s) // only adds the ones the dictionary lacks
+                try {
+                    assets.open("dictionaries/capitals.txt").use { e.loadCapitalsFrom(it) } // London, Monday, iPhone ...
+                } catch (ex: Exception) {
+                    // no capitals list packaged: words just show in lower case
+                }
                 store.load(e)
                 uiHandler.post { onEngineLoaded(generation) }
                 e
@@ -1213,7 +1218,10 @@ class KeyboardService :
     }
 
     private fun displayWord(w: String): String {
-        val base = if (settings.capitaliseI && (w == "i" || w.startsWith("i'"))) w.replaceFirstChar { it.uppercaseChar() } else w
+        val base = when {
+            settings.capitaliseI && (w == "i" || w.startsWith("i'")) -> w.replaceFirstChar { it.uppercaseChar() }
+            else -> engineOrNull?.properForm(w) ?: w // London, Monday, iPhone ...
+        }
         return caseAdjust(base)
     }
 

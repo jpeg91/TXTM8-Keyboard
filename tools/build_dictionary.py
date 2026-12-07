@@ -18,6 +18,9 @@ Usage:
     python3 tools/build_dictionary.py dictionaries/raw/en_50k.txt \
         -o dictionaries/en_GB.txt --max-words 40000 --spelling gb
 
+    # both lists also take the texting and regional words in dictionaries/extras.txt and the proper nouns in
+    # dictionaries/capitals.txt (--extras / --capitals); the workflow passes both
+
 --allow is optional but recommended: a plain list of valid words (one per line,
 e.g. a spell-checker word list). Subtitle corpora contain names, typos and
 tokenizer junk; this keeps only real words. Known contractions are always kept.
@@ -84,6 +87,32 @@ def to_british(counts):
     return out
 
 
+def read_extras(path, spelling):
+    """Words to add or raise, from lines of "word count [region]". Region is all (the default), us or gb; only lines for
+    this build's spelling are used. A word already in the list is only ever raised to the count given, never lowered."""
+    out = {}
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            t = line.split("#", 1)[0].split()
+            if len(t) < 2 or not t[1].isdigit():
+                continue
+            region = t[2] if len(t) > 2 else "all"
+            if region in ("all", spelling):
+                out[normalize(t[0])] = max(out.get(normalize(t[0]), 0), int(t[1]))
+    return out
+
+
+def read_capitals(path):
+    """The capitalised forms in dictionaries/capitals.txt, one per line (London, Monday, iPhone, BBC)."""
+    out = []
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            t = line.split("#", 1)[0].strip()
+            if t:
+                out.append(t)
+    return out
+
+
 def read_allow(path):
     allow = set()
     with open(path, encoding="utf-8", errors="replace") as f:
@@ -122,6 +151,9 @@ def main():
         default="us",
         help="gb: use British spellings (colour, centre, realise ...), adding the counts of the two spellings together",
     )
+    ap.add_argument("--extras", help="file of words to add or raise: lines of 'word count [all|us|gb]'")
+    ap.add_argument("--capitals", help="file of capitalised forms (London, Monday ...); any missing from the list are added")
+    ap.add_argument("--capital-count", type=int, default=500, help="count given to a capitalised word the list lacks")
     ap.add_argument(
         "--note",
         default="Derived from hermitdave/FrequencyWords (OpenSubtitles), CC BY-SA 4.0. See dictionaries/ATTRIBUTION.md",
@@ -134,9 +166,25 @@ def main():
         args.note += ". Spellings changed to British English by tools/uk_spelling.py"
     allow = read_allow(args.allow) if args.allow else None
 
-    kept = [(w, c) for w, c in counts.items() if keep(w, allow)]
+    # Words we add on purpose are always kept: they skip the valid-word check and the size limit below.
+    must = set()
+    if args.extras:
+        extras = read_extras(args.extras, args.spelling)
+        for w, c in extras.items():
+            counts[w] = max(counts.get(w, 0), c)
+        must |= set(extras)
+        args.note += ". Texting and regional words added from dictionaries/extras.txt"
+    if args.capitals:
+        for form in read_capitals(args.capitals):
+            w = form.lower()
+            counts[w] = max(counts.get(w, 0), args.capital_count)
+            must.add(w)
+
+    kept = [(w, c) for w, c in counts.items() if w in must or keep(w, allow)]
     kept.sort(key=lambda wc: (-wc[1], wc[0]))
-    kept = kept[: args.max_words]
+    top = kept[: args.max_words]
+    chosen = {w for w, _ in top}
+    kept = top + [(w, c) for w, c in kept[args.max_words:] if w in must and w not in chosen]
 
     with open(args.output, "w", encoding="utf-8", newline="\n") as out:
         out.write('# Dictionary: "word score" per line, score = round(100 * ln(count))\n')

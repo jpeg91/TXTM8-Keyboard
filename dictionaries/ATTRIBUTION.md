@@ -11,5 +11,6 @@ which is built from the OpenSubtitles corpus (https://opus.nlpl.eu/).
 Changes made: lowercased, filtered to valid words, frequencies converted to a
 log scale, truncated to the most frequent words. For `en_GB.txt`, American
 spellings were also changed to British ones (`tools/uk_spelling.py`) and the
-counts of the two spellings added together. The generated `en.txt` and
+counts of the two spellings added together. Some texting, regional and proper-noun
+words were added by hand (`extras.txt`, `capitals.txt`). The generated `en.txt` and
 `en_GB.txt` are shared under the same CC BY-SA 4.0 licence.

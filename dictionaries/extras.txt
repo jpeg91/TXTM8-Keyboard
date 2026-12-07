@@ -1,0 +1,140 @@
+# dictionaries/extras.txt
+# Words to add to the dictionaries, or to raise if they are already there (never lowered).
+# Line format:  word  count  [all|us|gb]      (region defaults to all; "#" starts a comment)
+# The count is on the same scale as the frequency list (see tools/build_dictionary.py): about 1000 is an
+# uncommon word, 10000 a fairly common one, 50000 an everyday one. A word is only worth listing here when the
+# subtitle list ranks it too low for how people text.
+# Rebuilt into en.txt and en_GB.txt by the "Build dictionary" workflow.
+
+# ---- texting ---------------------------------------------------------------------------------
+lol 40000
+omg 30000
+lmao 9000
+rofl 1200
+haha 20000
+hahaha 8000
+hehe 4000
+awww 3000
+aww 8000
+btw 9000
+brb 5000
+idk 8000
+imo 3000
+imho 1500
+tbh 9000
+ikr 2000
+smh 2500
+wtf 15000
+np 3000
+thx 3000
+pls 6000
+plz 4000
+yw 1000
+ttyl 1000
+gtg 2500
+afaik 1000
+irl 2500
+nvm 3000
+jk 3000
+gg 2000
+xx 3000
+xoxo 1500
+hbu 800
+wbu 800
+ily 3000
+gn 1500
+dm 3000
+bff 3000
+fomo 1500
+yolo 1500
+ofc 1500
+ngl 1500
+rn 3000
+fyi 3000
+asap 8000
+
+# ---- everyday modern words -------------------------------------------------------------------
+emoji 3000
+emojis 2000
+selfie 5000
+selfies 2500
+wifi 8000
+bluetooth 4000
+hashtag 3000
+podcast 3000
+podcasts 1500
+tiktok 3000
+spotify 3000
+streaming 5000
+unfollow 800
+retweet 800
+inbox 4000
+screenshot 3000
+livestream 800
+vlog 600
+binge 3000
+ghosting 1000
+ghosted 1200
+
+# ---- UK ----------------------------------------------------------------------------------------
+telly 8000 gb
+quid 15000 gb
+loo 8000 gb
+innit 8000 gb
+cuppa 6000 gb
+brolly 1500 gb
+minging 800 gb
+naff 1500 gb
+skint 3000 gb
+chuffed 3000 gb
+knackered 5000 gb
+gutted 8000 gb
+bloke 20000 gb
+fortnight 8000 gb
+takeaway 5000 gb
+lorry 5000 gb
+pavement 5000 gb
+roundabout 4000 gb
+motorway 4000 gb
+fiver 4000 gb
+tenner 4000 gb
+trainers 5000 gb
+jumper 6000 gb
+biscuit 8000 gb
+biscuits 6000 gb
+queue 8000 gb
+queues 3000 gb
+mobile 20000 gb
+blimey 3000 gb
+cheerio 2000 gb
+sarnie 600 gb
+barista 1500 gb
+wonky 1500 gb
+snog 800 gb
+chippy 1000 gb
+kebab 3000 gb
+cardigan 2500 gb
+anorak 600 gb
+bobbins 500 gb
+mardy 500 gb
+nowt 1000 gb
+owt 800 gb
+summat 700 gb
+oi 6000 gb
+ta 8000 gb
+cheeky 6000 gb
+lush 3000 gb
+mucky 800 gb
+manky 600 gb
+gobsmacked 1000 gb
+poppadom 400 gb
+
+# ---- US ----------------------------------------------------------------------------------------
+yall 8000 us
+gotten 35000 us
+sidewalk 6000 us
+diaper 6000 us
+diapers 3000 us
+faucet 3000 us
+cellphone 8000 us
+moms 8000 us

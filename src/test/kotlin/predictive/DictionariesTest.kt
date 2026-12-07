@@ -48,7 +48,7 @@ class DictionariesTest {
     fun theListsAreTheSameSizeAndShareNearlyEveryWord() {
         val us = File("dictionaries/en.txt").readLines().filter { !it.startsWith("#") }.map { it.substringBefore(' ') }.toSet()
         val uk = File("dictionaries/en_GB.txt").readLines().filter { !it.startsWith("#") }.map { it.substringBefore(' ') }.toSet()
-        assertEquals(us.size, uk.size)
+        assertTrue(kotlin.math.abs(us.size - uk.size) <= us.size / 100, "the two lists should be about the same size")
         assertTrue((us intersect uk).size > us.size * 99 / 100, "more than 1% of the words differ")
     }
 

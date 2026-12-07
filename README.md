@@ -138,6 +138,7 @@ The main screen shows these steps first. Once both are done, the theme and test 
 ## Requirements
 
 - Android 8.0 (API 26) or later.
+- Names, places, days, months, nationalities and brands are shown with capitals (London, Monday, English, iPhone). Words that are also ordinary words (will, may, march, mark, turkey, polish) are left in lower case.
 - Two English dictionaries are included: US spelling (color, realize) and UK spelling (colour, realise). Automatic picks one from the phone's region, and any region without UK spelling gets the US list.
 
 ---
@@ -183,7 +184,7 @@ The dictionary is filtered to remove invalid words, fragments and unwanted apost
 
 The dictionary's source and licence information is in `dictionaries/ATTRIBUTION.md`.
 
-The dictionaries can be rebuilt using `tools/build_dictionary.py`. `dictionaries/en.txt` is the US list; `dictionaries/en_GB.txt` is built from the same word counts with `--spelling gb`, which respells each word the British way (`tools/uk_spelling.py`) and adds the counts of the two spellings together, so "colour" ranks by how often either spelling is used. Words that are right in both countries (tire, check, license, program) are left alone.
+The dictionaries can be rebuilt using `tools/build_dictionary.py`. `dictionaries/en.txt` is the US list; `dictionaries/en_GB.txt` is built from the same word counts with `--spelling gb`, which respells each word the British way (`tools/uk_spelling.py`) and adds the counts of the two spellings together, so "colour" ranks by how often either spelling is used. Words that are right in both countries (tire, check, license, program) are left alone. Texting words (lol, omg, brb) and regional words (telly, brolly for UK; yall for US) are added or raised from `dictionaries/extras.txt`, and `dictionaries/capitals.txt` lists the names, places, days and brands that are shown with capitals (London, Monday, iPhone, BBC); both are applied by the same build, so edit them and push to rebuild.
 
 ### Key mapping
 
