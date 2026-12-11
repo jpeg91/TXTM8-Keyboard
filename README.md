@@ -99,6 +99,7 @@ There are more than 60 inspired themes to choose from, in sections:
 - **Web and media players:** Netscape Navigator, GeoCities, Winamp and Media Player.
 - **Twinkling stars:** Glitter Graphics, Night Sky, Winter, Aurora, Synthwave and Gold on Black. Pixel-edged keys with stars that flash at the corners.
 - **Tap animations:** Bubbles, Embers, Sakura and Neon Ripples. Things appear wherever you tap, not just on the key.
+- **+ many more!**
 
 Many of them have their own custom animations behind the keys or under your finger taps.
 
