@@ -830,6 +830,9 @@ class KeyboardService :
     /** The space after a tapped suggestion, unless the setting for it is off. */
     private fun addSuggestionSpace() {
         if (!settings.spaceAfterSuggestion) return
+        // Correcting a word in the middle of a sentence: a space already follows it, so none is added and the
+        // cursor stays right after the word, in front of that space (punctuation then lands against the word).
+        if (currentInputConnection?.getTextAfterCursor(1, 0)?.toString() == " ") return
         insertSpace()
         markAutoSpace()
     }
