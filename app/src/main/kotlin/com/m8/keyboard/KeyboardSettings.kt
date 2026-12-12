@@ -40,6 +40,7 @@ data class KeyboardSettings(
     val spaceAfterSuggestion: Boolean = true, // tapping a suggestion also types a space after it
     val capitaliseI: Boolean = true, // I, I'm, I'll and so on always get a capital I
     val qwertyNumberRow: Boolean = false, // a row of digits above the letters on the QWERTY keyboard
+    val qwertyHold: Boolean = true, // holding a letter key types the digit or punctuation mark shown on it
     val qwertyLayout: Int = LAYOUT_QWERTY, // where the letters sit on the full keyboard: QWERTY or Dvorak
     val swapPadKeys: Boolean = false, // number pad: backspace before enter in the top bar
     val swapQwertyKeys: Boolean = false, // QWERTY: enter and backspace trade places
@@ -102,6 +103,7 @@ data class KeyboardSettings(
         const val KEY_CAPITALISE_I = "capitalise_i"
         const val KEY_QWERTY_NUMBER_ROW = "qwerty_number_row"
         const val KEY_QWERTY_LAYOUT = "qwerty_layout"
+        const val KEY_QWERTY_HOLD = "qwerty_hold_symbols"
         const val KEY_SWAP_PAD = "swap_pad_keys"
         const val KEY_SWAP_QWERTY = "swap_qwerty_keys"
         const val KEY_SWAP_EMOJI = "swap_emoji_keys"
@@ -304,6 +306,7 @@ data class KeyboardSettings(
                 spaceAfterSuggestion = p.getBoolean(KEY_SPACE_AFTER_SUGGESTION, true),
                 capitaliseI = p.getBoolean(KEY_CAPITALISE_I, true),
                 qwertyNumberRow = p.getBoolean(KEY_QWERTY_NUMBER_ROW, false),
+                qwertyHold = p.getBoolean(KEY_QWERTY_HOLD, true),
                 qwertyLayout = p.getInt(KEY_QWERTY_LAYOUT, LAYOUT_QWERTY).coerceIn(LAYOUT_QWERTY, LAYOUT_DVORAK),
                 swapPadKeys = p.getBoolean(KEY_SWAP_PAD, false),
                 swapQwertyKeys = p.getBoolean(KEY_SWAP_QWERTY, false),
