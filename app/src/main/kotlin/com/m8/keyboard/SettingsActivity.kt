@@ -77,6 +77,15 @@ class SettingsActivity : ThemedScreen() {
             note = "Adds a row of digits above the letters. It makes the keyboard one row taller.",
         )
         layoutCard.addView(divider())
+        addChoice(
+            layoutCard, "Letter layout", KeyboardSettings.KEY_QWERTY_LAYOUT,
+            listOf("QWERTY", "Dvorak"),
+            listOf(KeyboardSettings.LAYOUT_QWERTY, KeyboardSettings.LAYOUT_DVORAK),
+            KeyboardSettings.LAYOUT_QWERTY,
+            note = "Where the letters sit on the full keyboard. Dvorak puts the apostrophe, comma and full stop at the top left, " +
+                "and the semicolon is on the symbols page. The number pad is not affected.",
+        )
+        layoutCard.addView(divider())
         layoutCard.addView(label("Swap Enter and Backspace"))
         layoutCard.addView(hint("A separate switch for each screen. On the number pad and the emoji page Backspace comes before Enter. On QWERTY, Enter moves to the bottom row and Backspace to the end of the row above."))
         addToggle(layoutCard, "Number pad", KeyboardSettings.KEY_SWAP_PAD, false)
