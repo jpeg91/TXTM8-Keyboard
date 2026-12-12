@@ -86,6 +86,13 @@ class SettingsActivity : ThemedScreen() {
                 "and the semicolon is on the symbols page. The number pad is not affected.",
         )
         layoutCard.addView(divider())
+        addToggle(
+            layoutCard, "Hold a letter for numbers and symbols", KeyboardSettings.KEY_QWERTY_HOLD, true,
+            note = "Small characters show above the letters on the full keyboard: hold a key to type one instead of the letter. " +
+                "The digits sit over the top row, as on the QWERTY layout, and Dvorak keeps the same positions. " +
+                "With the number row switched on, the digits are not shown again.",
+        )
+        layoutCard.addView(divider())
         layoutCard.addView(label("Swap Enter and Backspace"))
         layoutCard.addView(hint("A separate switch for each screen. On the number pad and the emoji page Backspace comes before Enter. On QWERTY, Enter moves to the bottom row and Backspace to the end of the row above."))
         addToggle(layoutCard, "Number pad", KeyboardSettings.KEY_SWAP_PAD, false)
