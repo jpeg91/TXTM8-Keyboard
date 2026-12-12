@@ -3,10 +3,13 @@ package com.m8.keyboard
 
 import android.content.Context
 import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
 import android.graphics.drawable.Drawable
 import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
+import android.util.TypedValue
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -18,6 +21,11 @@ private const val MATCH = ViewGroup.LayoutParams.MATCH_PARENT
 // KeyboardTheme.keyBackground), so there are no dead zones between keys.
 private const val GAP_X_DP = 2
 private const val GAP_Y_DP = 3
+
+// What a held letter key types, by its position in the row: digits over the top row, then the symbols over the home and bottom rows.
+private const val HOLD_TOP = "1234567890"
+private const val HOLD_HOME = "@#\u00A3_&-+()"
+private const val HOLD_BOTTOM = "*\"':;!?"
 
 /** A plain full QWERTY keyboard (letters page and numbers/symbols page) with a key to switch back to the number pad. */
 class QwertyKeypadView(
@@ -95,14 +103,18 @@ class QwertyKeypadView(
         if (!symbolsPage) {
             // The symbols page already starts with the digits, so only the letters page needs the extra row.
             if (settings.qwertyNumberRow) addKeysRow("1234567890", isLetter = false)
+            // What each key types when held, by position in its row (so Dvorak shares them). With a number row, the digits are already there.
+            val holdTop = if (settings.qwertyNumberRow) null else HOLD_TOP
+            val holdHome = HOLD_HOME
+            val holdBottom = HOLD_BOTTOM
             val dvorak = settings.qwertyLayout == KeyboardSettings.LAYOUT_DVORAK
             if (dvorak) {
                 // Dvorak: the apostrophe, comma and full stop are keys in the top row, as on the real layout.
-                addKeysRow("',.pyfgcrl", isLetter = true)
-                addKeysRow("aoeuidhtns", isLetter = true)
+                addKeysRow("',.pyfgcrl", isLetter = true, holds = holdTop)
+                addKeysRow("aoeuidhtns", isLetter = true, holds = holdHome)
             } else {
-                addKeysRow("qwertyuiop", isLetter = true)
-                addKeysRow("asdfghjkl", isLetter = true, pad = 0.5f)
+                addKeysRow("qwertyuiop", isLetter = true, holds = holdTop)
+                addKeysRow("asdfghjkl", isLetter = true, pad = 0.5f, holds = holdHome)
             }
             val shift = makeKey(shiftLabel, 13f, action = true, actionSlot = 2)
             shift.setOnClickListener {
@@ -113,9 +125,9 @@ class QwertyKeypadView(
             val last = if (swap) makeDelKey() else makeEnterKey()
             if (dvorak) {
                 // nine letters, so the end keys are a little narrower to keep the keys a usable size
-                addKeysRow("qjkxbmwvz", isLetter = true, leading = shift, trailing = last, edge = 1f)
+                addKeysRow("qjkxbmwvz", isLetter = true, leading = shift, trailing = last, edge = 1f, holds = holdBottom)
             } else {
-                addKeysRow("zxcvbnm", isLetter = true, leading = shift, trailing = last)
+                addKeysRow("zxcvbnm", isLetter = true, leading = shift, trailing = last, holds = holdBottom)
             }
         } else {
             addKeysRow("1234567890", isLetter = false)
@@ -132,6 +144,7 @@ class QwertyKeypadView(
         trailing: View? = null,
         pad: Float = 0f,
         edge: Float = 1.5f,
+        holds: String? = null, // what the key at each position types when held, shown small above the letter
     ) {
         val row = newRow()
         if (leading != null) row.addView(leading, keyParams(edge))
@@ -149,10 +162,19 @@ class QwertyKeypadView(
                 letter -> theme.keyCycle?.let { it[(ch.lowercaseChar() - 'a').mod(it.size)] }
                 else -> theme.keyCycle?.let { it[ch.code.mod(it.size)] } // symbols and digits take the colours too
             }
-            val key = makeKey(if (letter) shown(ch) else ch.toString(), 20f, leftFrac, rightFrac, keyColour = keyColour)
+            val hold = if (settings.qwertyHold) holds?.getOrNull(i)?.toString() else null
+            val key = makeKey(if (letter) shown(ch) else ch.toString(), 20f, leftFrac, rightFrac, keyColour = keyColour, hint = hold)
             key.setOnClickListener {
                 settings.feedback(it)
                 listener.onQwertyText(ch.toString(), letter)
+            }
+            if (hold != null) {
+                // Held: types the small character instead (the tap that follows a long press is not sent).
+                key.setOnLongClickListener {
+                    settings.feedback(it, isLong = true)
+                    listener.onQwertyText(hold, false)
+                    true
+                }
             }
             if (letter) letterKeys.add(Pair(key, ch))
             row.addView(key, keyParams(weight))
@@ -285,8 +307,9 @@ class QwertyKeypadView(
         action: Boolean = false,
         keyColour: Int? = null,
         actionSlot: Int = 0,
+        hint: String? = null,
     ): TextView {
-        val tv = KeyTextView(context, leftFrac, rightFrac)
+        val tv = KeyTextView(context, leftFrac, rightFrac, hint)
         tv.text = label
         tv.textSize = size
         tv.typeface = theme.typeface
@@ -315,17 +338,26 @@ private class KeyTextView(
     context: Context,
     private val leftFrac: Float,
     private val rightFrac: Float,
+    private val hint: String? = null, // the small character shown in the top right corner (what holding the key types)
 ) : TextView(context) {
+
+    private val hintPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.RIGHT }
 
     override fun onDraw(canvas: Canvas) {
         val shift = (leftFrac - rightFrac) * width / 2f
         if (shift == 0f) {
             super.onDraw(canvas)
-            return
+        } else {
+            canvas.save()
+            canvas.translate(shift, 0f)
+            super.onDraw(canvas)
+            canvas.restore()
         }
-        canvas.save()
-        canvas.translate(shift, 0f)
-        super.onDraw(canvas)
-        canvas.restore()
+        val small = hint ?: return
+        val d = resources.displayMetrics.density
+        hintPaint.typeface = typeface
+        hintPaint.textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 11f, resources.displayMetrics)
+        hintPaint.color = Color.argb(150, Color.red(currentTextColor), Color.green(currentTextColor), Color.blue(currentTextColor))
+        canvas.drawText(small, width * (1f - rightFrac) - 7f * d, (GAP_Y_DP + 3) * d - hintPaint.ascent(), hintPaint)
     }
 }
