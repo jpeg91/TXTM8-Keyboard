@@ -95,15 +95,28 @@ class QwertyKeypadView(
         if (!symbolsPage) {
             // The symbols page already starts with the digits, so only the letters page needs the extra row.
             if (settings.qwertyNumberRow) addKeysRow("1234567890", isLetter = false)
-            addKeysRow("qwertyuiop", isLetter = true)
-            addKeysRow("asdfghjkl", isLetter = true, pad = 0.5f)
+            val dvorak = settings.qwertyLayout == KeyboardSettings.LAYOUT_DVORAK
+            if (dvorak) {
+                // Dvorak: the apostrophe, comma and full stop are keys in the top row, as on the real layout.
+                addKeysRow("',.pyfgcrl", isLetter = true)
+                addKeysRow("aoeuidhtns", isLetter = true)
+            } else {
+                addKeysRow("qwertyuiop", isLetter = true)
+                addKeysRow("asdfghjkl", isLetter = true, pad = 0.5f)
+            }
             val shift = makeKey(shiftLabel, 13f, action = true, actionSlot = 2)
             shift.setOnClickListener {
                 settings.feedback(it)
                 listener.onQwertyShift()
             }
             shiftKey = shift
-            addKeysRow("zxcvbnm", isLetter = true, leading = shift, trailing = if (swap) makeDelKey() else makeEnterKey())
+            val last = if (swap) makeDelKey() else makeEnterKey()
+            if (dvorak) {
+                // nine letters, so the end keys are a little narrower to keep the keys a usable size
+                addKeysRow("qjkxbmwvz", isLetter = true, leading = shift, trailing = last, edge = 1f)
+            } else {
+                addKeysRow("zxcvbnm", isLetter = true, leading = shift, trailing = last)
+            }
         } else {
             addKeysRow("1234567890", isLetter = false)
             addKeysRow("@#\$%&-+()/", isLetter = false)
@@ -118,9 +131,10 @@ class QwertyKeypadView(
         leading: View? = null,
         trailing: View? = null,
         pad: Float = 0f,
+        edge: Float = 1.5f,
     ) {
         val row = newRow()
-        if (leading != null) row.addView(leading, keyParams(1.5f))
+        if (leading != null) row.addView(leading, keyParams(edge))
         for ((i, ch) in chars.withIndex()) {
             // An indented row (pad > 0) folds the indent into its first and last key, so the
             // blank space at the row ends still registers taps on the nearest key.
@@ -129,19 +143,21 @@ class QwertyKeypadView(
             val weight = 1f + (if (first) pad else 0f) + (if (last) pad else 0f)
             val leftFrac = if (first) pad / weight else 0f
             val rightFrac = if (last) pad / weight else 0f
+            // a row of letters can hold a few punctuation keys (Dvorak): those are typed and coloured as symbols
+            val letter = isLetter && ch.isLetter()
             val keyColour = when {
-                isLetter -> theme.keyCycle?.let { it[(ch.lowercaseChar() - 'a').mod(it.size)] }
+                letter -> theme.keyCycle?.let { it[(ch.lowercaseChar() - 'a').mod(it.size)] }
                 else -> theme.keyCycle?.let { it[ch.code.mod(it.size)] } // symbols and digits take the colours too
             }
-            val key = makeKey(if (isLetter) shown(ch) else ch.toString(), 20f, leftFrac, rightFrac, keyColour = keyColour)
+            val key = makeKey(if (letter) shown(ch) else ch.toString(), 20f, leftFrac, rightFrac, keyColour = keyColour)
             key.setOnClickListener {
                 settings.feedback(it)
-                listener.onQwertyText(ch.toString(), isLetter)
+                listener.onQwertyText(ch.toString(), letter)
             }
-            if (isLetter) letterKeys.add(Pair(key, ch))
+            if (letter) letterKeys.add(Pair(key, ch))
             row.addView(key, keyParams(weight))
         }
-        if (trailing != null) row.addView(trailing, keyParams(1.5f))
+        if (trailing != null) row.addView(trailing, keyParams(edge))
         addView(row, LinearLayout.LayoutParams(MATCH, WRAP))
     }
 
