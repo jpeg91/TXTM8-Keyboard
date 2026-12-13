@@ -66,6 +66,9 @@ class NotepadView(
         /** The note was touched: the keyboard types into it (it may have been typing into the app). */
         fun onNotepadFocus()
 
+        /** The App button: type into the app's own field again, with the notepad still showing. */
+        fun onNotepadToApp()
+
         /** A tap put the cursor in the note (not a selection or a tab change). */
         fun onNotepadTapped()
 
@@ -96,6 +99,15 @@ class NotepadView(
 
     private val note = NoteView(context, ink, theme.typeface) { before -> if (before) listener.onNotepadBeforeChange() else listener.onNotepadMoved() }
 
+    /** A pencil and the field it will hand typing to: "App" while typing goes into the note, "Notes" while it goes into the app. */
+    private var typingInNote = true
+    private val switchButton = barButton(switchLabel()) { if (typingInNote) listener.onNotepadToApp() else listener.onNotepadFocus() }
+
+    private fun switchLabel(): String {
+        val word = if (typingInNote) "App" else "Notes"
+        return "\u270E " + if (theme.shoutLabels) word.uppercase() else word
+    }
+
     private val menu = LinearLayout(context)
     private val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
     private val menuCut = menuButton("Cut") { note.cut() }
@@ -112,6 +124,8 @@ class NotepadView(
     /** Whether the keyboard is typing into the note (true) or into the app's own field (false). */
     fun setFocused(focused: Boolean) {
         note.focused = focused
+        typingInNote = focused
+        switchButton.text = switchLabel()
         note.setBackgroundColor(withAlpha(ink, if (focused) 24 else 10))
         if (!focused) menu.visibility = GONE
         note.invalidate()
@@ -132,6 +146,7 @@ class NotepadView(
         bar.gravity = Gravity.CENTER_VERTICAL
         bar.setBackgroundColor(withAlpha(ink, 16))
         bar.addView(scroller, LinearLayout.LayoutParams(0, MATCH, 1f))
+        bar.addView(switchButton, LinearLayout.LayoutParams(WRAP, MATCH))
         bar.addView(barButton("Insert") { insertIntoApp() }, LinearLayout.LayoutParams(WRAP, MATCH))
         bar.addView(barButton("Hide") { hide() }, LinearLayout.LayoutParams(WRAP, MATCH))
         addView(bar, LinearLayout.LayoutParams(MATCH, dp(BAR_HEIGHT_DP)))
