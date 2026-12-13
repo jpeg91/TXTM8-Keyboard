@@ -1,4 +1,4 @@
-// app/src/main/kotlin/com/m8/keyboard/NotepadView.kt
+horns// app/src/main/kotlin/com/m8/keyboard/NotepadView.kt
 package com.m8.keyboard
 
 import android.content.Context
@@ -81,7 +81,7 @@ class NotepadView(
         }
     }
 
-    private val ink = theme.keyText
+    private val ink = readableInk(theme)
     private val tabsRow = LinearLayout(context)
     private val scroller = HorizontalScrollView(context)
     private var activeLabel: TextView? = null
@@ -287,6 +287,35 @@ class NotepadView(
     }
 
     private fun dp(v: Int): Int = (v * resources.displayMetrics.density).toInt()
+}
+
+/** How bright a colour looks (0 black to 1 white), as in the web accessibility contrast rules. */
+private fun luminance(colour: Int): Double {
+    fun channel(v: Int): Double {
+        val c = v / 255.0
+        return if (c <= 0.03928) c / 12.92 else Math.pow((c + 0.055) / 1.055, 2.4)
+    }
+    return 0.2126 * channel(Color.red(colour)) + 0.7152 * channel(Color.green(colour)) + 0.0722 * channel(Color.blue(colour))
+}
+
+private fun contrast(a: Int, b: Int): Double {
+    val la = luminance(a)
+    val lb = luminance(b)
+    return (max(la, lb) + 0.05) / (min(la, lb) + 0.05)
+}
+
+/**
+ * The lettering colour for the notepad, which sits on the theme's plain background colour. A theme's key lettering is
+ * made for its keys and can match the background (white keys on a white background), so the first of the theme's
+ * own colours that can be read on the background is used, and black or white if none can.
+ */
+private fun readableInk(theme: KeyboardTheme): Int {
+    val bg = theme.background
+    for (c in intArrayOf(theme.keyText, theme.text, theme.candidateText, theme.subText)) {
+        val opaque = c or (0xFF shl 24)
+        if (contrast(opaque, bg) >= 4.5) return opaque
+    }
+    return if (luminance(bg) > 0.4) Color.BLACK else Color.WHITE
 }
 
 private fun withAlpha(colour: Int, alpha: Int): Int = Color.argb(alpha, Color.red(colour), Color.green(colour), Color.blue(colour))
