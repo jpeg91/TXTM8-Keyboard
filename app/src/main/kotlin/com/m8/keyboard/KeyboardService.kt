@@ -519,7 +519,14 @@ class KeyboardService :
 
     /** The 0 key held for twice the time it takes to type a 0: opens the notepad. */
     override fun onKeypadZeroHeld() {
-        if (digitsOnly || notepadOpen || emojiOpen) return
+        if (notepadOpen) {
+            // Holding 0 again, with the notepad showing, closes it. The 0 that the hold typed went to whichever field has focus.
+            val typedInto = currentInputConnection
+            if (typedInto?.getTextBeforeCursor(1, 0)?.toString() == "0") typedInto.deleteSurroundingText(1, 0)
+            closeNotepad()
+            return
+        }
+        if (digitsOnly || emojiOpen) return
         // Holding the key typed a 0 first (see onKeypadLongKey); take it back.
         val app = appConnection()
         if (app?.getTextBeforeCursor(1, 0)?.toString() == "0") app.deleteSurroundingText(1, 0)
@@ -718,6 +725,8 @@ class KeyboardService :
         uiHandler.removeCallbacks(notesSaveTask)
         uiHandler.postDelayed(notesSaveTask, NOTES_SAVE_DELAY_MS)
     }
+
+    override fun onNotepadToApp() = focusApp()
 
     override fun onNotepadFocus() {
         if (!notepadOpen || notepadFocused) return
