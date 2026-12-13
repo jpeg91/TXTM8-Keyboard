@@ -149,7 +149,7 @@ class NotepadView(
     private fun labelFor(text: String): String {
         val first = text.trimStart().lineSequence().firstOrNull().orEmpty().trim()
         if (first.isEmpty()) return "New"
-        return if (first.length > TAB_LABEL_CHARS) first.substring(0, TAB_LABEL_CHARS).trimEnd() + "…" else first
+        return if (first.length > TAB_LABEL_CHARS) first.substring(0, TAB_LABEL_CHARS).trimEnd() + "\u2026" else first
     }
 
     private fun rebuildTabs() {
@@ -184,7 +184,7 @@ class NotepadView(
         tab.addView(label, LinearLayout.LayoutParams(WRAP, MATCH))
         if (showing) {
             activeLabel = label
-            val close = tabText(if (pendingDelete) "Delete?" else "×", ink)
+            val close = tabText(if (pendingDelete) "Delete?" else "\u00D7", ink)
             close.setPadding(dp(6), 0, dp(10), 0)
             if (!pendingDelete) close.textSize = 16f
             close.contentDescription = "Close note"
@@ -318,7 +318,6 @@ private fun readableInk(theme: KeyboardTheme): Int {
     return if (luminance(bg) > 0.4) Color.BLACK else Color.WHITE
 }
 
-private fun withAlpha(colour: Int, alpha: Int): Int = Color.argb(alpha, Color.red(colour), Color.green(colour), Color.blue(colour))
 
 /**
  * The note's text area: draws the text, the cursor and any selection itself, and scrolls up and down by dragging.
