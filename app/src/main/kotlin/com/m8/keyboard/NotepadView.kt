@@ -1,6 +1,8 @@
 // app/src/main/kotlin/com/m8/keyboard/NotepadView.kt
 package com.m8.keyboard
 
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
@@ -61,6 +63,12 @@ class NotepadView(
         /** The cursor was moved by a tap in the note. */
         fun onNotepadMoved()
 
+        /** The note was touched: the keyboard types into it (it may have been typing into the app). */
+        fun onNotepadFocus()
+
+        /** A tap put the cursor in the note (not a selection or a tab change). */
+        fun onNotepadTapped()
+
         /** The text of a note, or the tabs, changed: save soon. */
         fun onNotepadEdited()
 
@@ -88,8 +96,26 @@ class NotepadView(
 
     private val note = NoteView(context, ink, theme.typeface) { before -> if (before) listener.onNotepadBeforeChange() else listener.onNotepadMoved() }
 
+    private val menu = LinearLayout(context)
+    private val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+    private val menuCut = menuButton("Cut") { note.cut() }
+    private val menuCopy = menuButton("Copy") { note.copy() }
+    private val menuPaste = menuButton("Paste") { note.paste() }
+    private val menuAll = menuButton("Select all") { note.selectAll() }
+
     /** The keyboard types into this while the notepad is open. */
     val connection: InputConnection get() = note.connection
+
+    /** The cursor (or the end of the selection) in the note, as a position in its text. */
+    fun cursor(): Int = note.cursorOffset()
+
+    /** Whether the keyboard is typing into the note (true) or into the app's own field (false). */
+    fun setFocused(focused: Boolean) {
+        note.focused = focused
+        note.setBackgroundColor(withAlpha(ink, if (focused) 24 else 10))
+        if (!focused) menu.visibility = GONE
+        note.invalidate()
+    }
 
     init {
         orientation = VERTICAL
@@ -112,7 +138,24 @@ class NotepadView(
 
         val area = LinearLayout.LayoutParams(MATCH, dp(NOTE_HEIGHT_DP)).apply { setMargins(dp(4), dp(4), dp(4), dp(4)) }
         note.setBackgroundColor(withAlpha(ink, 24))
-        addView(note, area)
+        val stack = FrameLayout(context)
+        stack.addView(note, FrameLayout.LayoutParams(MATCH, MATCH))
+
+        // The small bar of Cut / Copy / Paste / Select all, over the note (above or below the selection).
+        menu.orientation = HORIZONTAL
+        menu.visibility = GONE
+        menu.background = GradientDrawable().apply {
+            setColor(theme.background or (0xFF shl 24))
+            setStroke(dp(1), withAlpha(ink, 140))
+            cornerRadius = dp(8).toFloat()
+        }
+        for (b in arrayOf(menuCut, menuCopy, menuPaste, menuAll)) menu.addView(b, LinearLayout.LayoutParams(WRAP, dp(30)))
+        stack.addView(menu, FrameLayout.LayoutParams(WRAP, WRAP, Gravity.END or Gravity.TOP).apply { setMargins(dp(6), dp(4), dp(6), dp(4)) })
+        addView(stack, area)
+
+        note.onFocus = { listener.onNotepadFocus() }
+        note.onTap = { listener.onNotepadTapped() }
+        note.onMenu = { show -> showMenu(show) }
 
         note.onChanged = {
             val now = note.text.toString()
@@ -215,6 +258,37 @@ class NotepadView(
         return tv
     }
 
+    private fun menuButton(label: String, action: () -> Unit): TextView {
+        val tv = tabText(label, ink)
+        tv.textSize = 13f
+        tv.setPadding(dp(10), 0, dp(10), 0)
+        tv.setOnClickListener {
+            settings.feedback(it)
+            action()
+        }
+        return tv
+    }
+
+    /** Shows or hides the edit bar; which buttons it has depends on whether text is selected and what can be pasted. */
+    private fun showMenu(show: Boolean) {
+        if (!show) {
+            menu.visibility = GONE
+            return
+        }
+        val hasSelection = note.selectedText().isNotEmpty()
+        val canPaste = clipboard.hasPrimaryClip()
+        menuCut.visibility = if (hasSelection) VISIBLE else GONE
+        menuCopy.visibility = if (hasSelection) VISIBLE else GONE
+        menuPaste.visibility = if (canPaste) VISIBLE else GONE
+        menuAll.visibility = if (note.text.isNotEmpty()) VISIBLE else GONE
+        val any = hasSelection || canPaste || note.text.isNotEmpty()
+        // Away from the selection: at the bottom when the selection is in the top half, else at the top.
+        val lp = menu.layoutParams as FrameLayout.LayoutParams
+        lp.gravity = Gravity.END or (if (note.selectionInTopHalf()) Gravity.BOTTOM else Gravity.TOP)
+        menu.layoutParams = lp
+        menu.visibility = if (any) VISIBLE else GONE
+    }
+
     private fun tabShape(colour: Int): GradientDrawable {
         val r = dp(6).toFloat()
         return GradientDrawable().apply {
@@ -226,6 +300,7 @@ class NotepadView(
     private fun switchTo(i: Int) {
         if (i == active || i !in notes.indices) return
         settings.feedback(this)
+        listener.onNotepadFocus()
         listener.onNotepadBeforeChange()
         active = i
         pendingDelete = false
@@ -237,6 +312,7 @@ class NotepadView(
 
     private fun newTab() {
         settings.feedback(this)
+        listener.onNotepadFocus()
         listener.onNotepadBeforeChange()
         notes.add("")
         active = notes.size - 1
@@ -258,6 +334,7 @@ class NotepadView(
             return
         }
         handler.removeCallbacks(clearPending)
+        listener.onNotepadFocus()
         listener.onNotepadBeforeChange()
         notes.removeAt(active)
         if (notes.isEmpty()) notes.add("")
@@ -322,6 +399,7 @@ private fun readableInk(theme: KeyboardTheme): Int {
 /**
  * The note's text area: draws the text, the cursor and any selection itself, and scrolls up and down by dragging.
  * It is not a real text field (Android does not allow one inside a keyboard); the keyboard edits it through [connection].
+ * Tap places the cursor, a long press selects the word under the finger (with handles to adjust it and an edit bar).
  */
 private class NoteView(
     context: Context,
@@ -332,6 +410,10 @@ private class NoteView(
 
     val text = SpannableStringBuilder()
     var onChanged: (() -> Unit)? = null
+    var onFocus: (() -> Unit)? = null      // the note was touched
+    var onTap: (() -> Unit)? = null        // a tap placed the cursor
+    var onMenu: ((Boolean) -> Unit)? = null // show (true) or hide (false) the edit bar
+    var focused = true
     val connection: InputConnection = NoteInputConnection(this)
 
     private var layout: StaticLayout? = null
@@ -339,9 +421,15 @@ private class NoteView(
     private var dirty = true
     private var scrollPos = 0
     private var wantCursorVisible = false
+    private var followOffset = -1
     private val density = resources.displayMetrics.density
     private val pad = (8 * density).toInt()
     private val slop = ViewConfiguration.get(context).scaledTouchSlop
+    private val handleRadius = 7 * density
+    private val handleDrop = 9 * density     // the handle hangs this far below the line it belongs to
+    private val handleReach = 26 * density   // how close a touch must be to take hold of a handle
+    private val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+    private val ui = Handler(Looper.getMainLooper())
 
     private val textPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
         color = inkColour
@@ -350,11 +438,22 @@ private class NoteView(
     }
     private val selectionPaint = Paint().apply { color = withAlpha(inkColour, 70) }
     private val cursorPaint = Paint().apply { color = inkColour }
+    private val handlePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = withAlpha(inkColour, 230) }
+    private val underlinePaint = Paint().apply {
+        color = inkColour
+        strokeWidth = max(1f, density)
+    }
     private val selectionPath = Path()
+    private val idleSelectionPaint = Paint().apply { color = withAlpha(inkColour, 30) }
 
+    private var downX = 0f
     private var downY = 0f
     private var lastY = 0f
     private var dragging = false
+    private var longPressed = false
+    private var handle = -1        // 0 = the start handle is being dragged, 1 = the end handle, -1 none
+    private var fixedEdge = 0      // the end of the selection that stays put while a handle moves
+    private val longPress = Runnable { onLongPress() }
 
     init {
         Selection.setSelection(text, 0)
@@ -375,12 +474,68 @@ private class NoteView(
         return if (a < 0 || b < 0 || a == b) "" else text.subSequence(min(a, b), max(a, b)).toString()
     }
 
+    fun cursorOffset(): Int = max(Selection.getSelectionEnd(text), 0)
+
+    /** True when the selection (or cursor) is in the upper half of what is showing, so the edit bar goes at the bottom. */
+    fun selectionInTopHalf(): Boolean {
+        val l = ensureLayout() ?: return true
+        val line = l.getLineForOffset(min(Selection.getSelectionStart(text).coerceAtLeast(0), text.length))
+        return l.getLineTop(line) - scrollPos < (height - 2 * pad) / 2
+    }
+
     /** Called after anything changes the text or the cursor. */
     fun contentChanged() {
         dirty = true
         wantCursorVisible = true
         invalidate()
+        onMenu?.invoke(false)
         onChanged?.invoke()
+    }
+
+    // ---- the edit bar's actions ----
+
+    fun copy() {
+        val sel = selectedText()
+        if (sel.isEmpty()) return
+        clipboard.setPrimaryClip(ClipData.newPlainText("note", sel))
+        onMenu?.invoke(false)
+    }
+
+    fun cut() {
+        val sel = selectedText()
+        if (sel.isEmpty()) return
+        touched(true)
+        clipboard.setPrimaryClip(ClipData.newPlainText("note", sel))
+        replaceSelection("")
+    }
+
+    fun paste() {
+        val clip = clipboard.primaryClip ?: return
+        if (clip.itemCount == 0) return
+        val pasted = clip.getItemAt(0).coerceToText(context)?.toString().orEmpty()
+        if (pasted.isEmpty()) return
+        touched(true)
+        replaceSelection(pasted)
+    }
+
+    fun selectAll() {
+        touched(true)
+        BaseInputConnection.removeComposingSpans(text)
+        Selection.setSelection(text, 0, text.length)
+        wantCursorVisible = true
+        invalidate()
+        touched(false)
+        onMenu?.invoke(true)
+    }
+
+    private fun replaceSelection(with: String) {
+        BaseInputConnection.removeComposingSpans(text)
+        val a = max(Selection.getSelectionStart(text), 0)
+        val b = max(Selection.getSelectionEnd(text), 0)
+        text.replace(min(a, b), max(a, b), with)
+        Selection.setSelection(text, min(a, b) + with.length)
+        contentChanged()
+        touched(false)
     }
 
     // ---- keys sent by the service (backspace, cursor keys, enter) ----
@@ -449,6 +604,11 @@ private class NoteView(
 
     private fun maxScroll(l: StaticLayout): Int = max(0, l.height - (height - 2 * pad))
 
+    /** Where on the note (view coordinates) the handle for [offset] is centred. */
+    private fun handleX(l: StaticLayout, offset: Int): Float = pad + l.getPrimaryHorizontal(offset)
+
+    private fun handleY(l: StaticLayout, offset: Int): Float = pad - scrollPos + l.getLineBottom(l.getLineForOffset(offset)) + handleDrop
+
     override fun onDraw(canvas: Canvas) {
         val l = ensureLayout() ?: return
         val visible = height - 2 * pad
@@ -456,8 +616,10 @@ private class NoteView(
         val b = Selection.getSelectionEnd(text)
         if (wantCursorVisible) {
             wantCursorVisible = false
-            if (b >= 0) {
-                val line = l.getLineForOffset(b)
+            val follow = if (followOffset >= 0) followOffset else b
+            followOffset = -1
+            if (follow >= 0) {
+                val line = l.getLineForOffset(min(follow, text.length))
                 if (l.getLineTop(line) < scrollPos) scrollPos = l.getLineTop(line)
                 if (l.getLineBottom(line) > scrollPos + visible) scrollPos = l.getLineBottom(line) - visible
             }
@@ -467,53 +629,169 @@ private class NoteView(
         canvas.save()
         canvas.clipRect(0, pad / 2, width, height - pad / 2)
         canvas.translate(pad.toFloat(), (pad - scrollPos).toFloat())
-        if (a >= 0 && b >= 0 && a != b) {
+        val hasSelection = a >= 0 && b >= 0 && a != b
+        if (hasSelection) {
             l.getSelectionPath(min(a, b), max(a, b), selectionPath)
-            canvas.drawPath(selectionPath, selectionPaint)
+            canvas.drawPath(selectionPath, if (focused) selectionPaint else idleSelectionPaint)
         }
         l.draw(canvas)
-        if (a >= 0 && a == b) {
+        // The word being typed (the suggestions are for it) is underlined, as in a normal text box.
+        val cs = BaseInputConnection.getComposingSpanStart(text)
+        val ce = BaseInputConnection.getComposingSpanEnd(text)
+        if (cs >= 0 && ce > cs) {
+            for (line in l.getLineForOffset(cs)..l.getLineForOffset(min(ce, text.length))) {
+                val from = max(cs, l.getLineStart(line))
+                val to = min(ce, l.getLineEnd(line))
+                if (to <= from) continue
+                val y = l.getLineBaseline(line) + 2 * density
+                canvas.drawLine(l.getPrimaryHorizontal(from), y, l.getPrimaryHorizontal(to), y, underlinePaint)
+            }
+        }
+        if (focused && a >= 0 && a == b) {
             val line = l.getLineForOffset(b)
             val x = l.getPrimaryHorizontal(b)
             canvas.drawRect(x, l.getLineTop(line).toFloat(), x + max(2f, 1.5f * density), l.getLineBottom(line).toFloat(), cursorPaint)
         }
         canvas.restore()
+
+        if (focused && hasSelection) {
+            for (offset in intArrayOf(min(a, b), max(a, b))) {
+                canvas.drawCircle(handleX(l, offset), handleY(l, offset), handleRadius, handlePaint)
+            }
+        }
     }
 
-    // ---- touch: tap to place the cursor, drag to scroll ----
+    // ---- touch: tap to place the cursor, long press to select a word, drag handles, drag to scroll ----
 
     override fun onTouchEvent(e: MotionEvent): Boolean {
         when (e.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
+                onFocus?.invoke()
+                downX = e.x
                 downY = e.y
                 lastY = e.y
                 dragging = false
+                longPressed = false
+                handle = handleAt(e.x, e.y)
                 parent?.requestDisallowInterceptTouchEvent(true)
+                if (handle >= 0) {
+                    touched(true)
+                    val a = Selection.getSelectionStart(text)
+                    val b = Selection.getSelectionEnd(text)
+                    fixedEdge = if (handle == 0) max(a, b) else min(a, b)
+                    onMenu?.invoke(false)
+                } else {
+                    ui.removeCallbacks(longPress)
+                    ui.postDelayed(longPress, ViewConfiguration.getLongPressTimeout().toLong())
+                }
             }
             MotionEvent.ACTION_MOVE -> {
-                if (!dragging && abs(e.y - downY) > slop) dragging = true
-                if (dragging) {
-                    val l = ensureLayout()
-                    if (l != null) scrollPos = (scrollPos - (e.y - lastY).toInt()).coerceIn(0, maxScroll(l))
-                    invalidate()
+                if (handle >= 0) {
+                    dragHandle(e.x, e.y)
+                } else if (!longPressed) {
+                    if (!dragging && hypot(e.x - downX, e.y - downY) > slop) {
+                        dragging = true
+                        ui.removeCallbacks(longPress)
+                        onMenu?.invoke(false)
+                    }
+                    if (dragging) {
+                        val l = ensureLayout()
+                        if (l != null) scrollPos = (scrollPos - (e.y - lastY).toInt()).coerceIn(0, maxScroll(l))
+                        invalidate()
+                    }
                 }
                 lastY = e.y
             }
-            MotionEvent.ACTION_UP -> if (!dragging) placeCursor(e.x, e.y)
+            MotionEvent.ACTION_UP -> {
+                ui.removeCallbacks(longPress)
+                if (handle >= 0) {
+                    handle = -1
+                    touched(false)
+                    onMenu?.invoke(true)
+                } else if (!dragging && !longPressed) {
+                    placeCursor(e.x, e.y)
+                }
+            }
+            MotionEvent.ACTION_CANCEL -> {
+                ui.removeCallbacks(longPress)
+                if (handle >= 0) touched(false)
+                handle = -1
+            }
         }
         return true
+    }
+
+    override fun onDetachedFromWindow() {
+        ui.removeCallbacks(longPress)
+        super.onDetachedFromWindow()
+    }
+
+    /** Which selection handle (0 start, 1 end) a touch is on, or -1. */
+    private fun handleAt(x: Float, y: Float): Int {
+        val a = Selection.getSelectionStart(text)
+        val b = Selection.getSelectionEnd(text)
+        if (!focused || a < 0 || b < 0 || a == b) return -1
+        val l = ensureLayout() ?: return -1
+        val lo = min(a, b)
+        val hi = max(a, b)
+        val dStart = hypot(x - handleX(l, lo), y - handleY(l, lo))
+        val dEnd = hypot(x - handleX(l, hi), y - handleY(l, hi))
+        return when {
+            dStart > handleReach && dEnd > handleReach -> -1
+            dStart <= dEnd -> 0
+            else -> 1
+        }
+    }
+
+    private fun offsetAt(l: StaticLayout, x: Float, y: Float): Int {
+        val line = l.getLineForVertical((y - pad + scrollPos).toInt().coerceAtLeast(0))
+        return l.getOffsetForHorizontal(line, x - pad).coerceIn(0, text.length)
+    }
+
+    private fun dragHandle(x: Float, y: Float) {
+        val l = ensureLayout() ?: return
+        // The handle hangs under its line, so the text being pointed at is the line above the finger.
+        val offset = offsetAt(l, x, y - handleDrop)
+        Selection.setSelection(text, min(fixedEdge, offset), max(fixedEdge, offset))
+        handle = if (offset < fixedEdge) 0 else 1
+        // scroll when the finger is at the top or bottom edge
+        val edge = 14 * density
+        if (y < edge) scrollPos = max(0, scrollPos - (6 * density).toInt())
+        if (y > height - edge) scrollPos = min(maxScroll(l), scrollPos + (6 * density).toInt())
+        invalidate()
+    }
+
+    private fun isWordChar(c: Char): Boolean = c.isLetterOrDigit() || c == '\'' || c == '_'
+
+    private fun onLongPress() {
+        longPressed = true
+        performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS)
+        val l = ensureLayout() ?: return
+        touched(true)
+        BaseInputConnection.removeComposingSpans(text)
+        val at = offsetAt(l, downX, downY)
+        var start = at
+        var end = at
+        while (start > 0 && isWordChar(text[start - 1])) start--
+        while (end < text.length && isWordChar(text[end])) end++
+        if (end > start) Selection.setSelection(text, start, end) else Selection.setSelection(text, at)
+        wantCursorVisible = true
+        invalidate()
+        touched(false)
+        onMenu?.invoke(true)
     }
 
     private fun placeCursor(x: Float, y: Float) {
         touched(true) // finish any word being typed: it may add text, so the position is worked out after
         val l = ensureLayout() ?: return
-        val line = l.getLineForVertical((y - pad + scrollPos).toInt().coerceAtLeast(0))
-        val offset = l.getOffsetForHorizontal(line, x - pad)
+        val offset = offsetAt(l, x, y)
         BaseInputConnection.removeComposingSpans(text)
-        Selection.setSelection(text, offset.coerceIn(0, text.length))
+        Selection.setSelection(text, offset)
         wantCursorVisible = true
         invalidate()
+        onMenu?.invoke(false)
         touched(false)
+        onTap?.invoke()
     }
 }
 
