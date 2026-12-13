@@ -95,6 +95,8 @@ class KeyboardService :
     // the notepad: while it is open the keyboard types into it instead of the app (see getCurrentInputConnection)
     private var notepadView: NotepadView? = null
     private var notepadOpen = false
+    private var notepadFocused = true       // while the notepad is open: true = typing goes into it, false = into the app
+    private var appSelectionQuietUntil = 0L // the app's cursor moves on its own just after we write to it: not a tap
     private var notesDirty = false
     private val notesStore by lazy { NotesStore(this) }
     private val notesSaveTask = Runnable { saveNotesNow() }
@@ -255,7 +257,25 @@ class KeyboardService :
     /** The notepad, while it is open, takes everything the keyboard types; otherwise it is the app's text field. */
     override fun getCurrentInputConnection(): InputConnection? {
         val np = notepadView
-        return if (notepadOpen && np != null) np.connection else super.getCurrentInputConnection()
+        return if (notepadOpen && notepadFocused && np != null) np.connection else super.getCurrentInputConnection()
+    }
+
+    /** The user tapped in the app's text field while the notepad is showing: typing goes to the app until the note is tapped. */
+    private fun focusApp() {
+        if (!notepadOpen || !notepadFocused) return
+        commitWord() // into the note: it is still the current connection
+        resetState()
+        notepadFocused = false
+        notepadView?.setFocused(false)
+        if (caseMode == CaseMode.CAP_NEXT) caseMode = CaseMode.LOWER
+        updateAutoCap()
+        refreshUi()
+    }
+
+    @Suppress("DEPRECATION")
+    override fun onViewClicked(focusChanged: Boolean) {
+        super.onViewClicked(focusChanged)
+        focusApp()
     }
 
     /** The app's own text field, even while the notepad is open. */
@@ -306,7 +326,13 @@ class KeyboardService :
         candidatesEnd: Int,
     ) {
         super.onUpdateSelection(oldSelStart, oldSelEnd, newSelStart, newSelEnd, candidatesStart, candidatesEnd)
-        if (notepadOpen) return // the app's cursor is not the one being typed at
+        if (notepadOpen && notepadFocused) {
+            // The app's cursor is not the one being typed at. If it moved on its own, the user tapped in the app.
+            val moved = newSelStart != oldSelStart || newSelEnd != oldSelEnd
+            if (!moved || SystemClock.uptimeMillis() < appSelectionQuietUntil) return
+            focusApp()
+            return
+        }
         val busy = composing || mtKey != null
         if (busy && candidatesEnd >= 0 && (newSelStart != candidatesEnd || newSelEnd != candidatesEnd)) {
             // The cursor moved away from our word: drop our state.
@@ -631,7 +657,10 @@ class KeyboardService :
         spaceTapAt = 0L
         autoSpace = false
         resetState()
+        appSelectionQuietUntil = SystemClock.uptimeMillis() + APP_SELECTION_QUIET_MS // the word just committed moves the app's cursor
+        notepadFocused = true
         val np = notepadView ?: NotepadView(this, this, settings, kbTheme).also { notepadView = it }
+        np.setFocused(true)
         np.load(notesStore.load())
         notesDirty = false
         host?.let { h ->
@@ -690,11 +719,34 @@ class KeyboardService :
         uiHandler.postDelayed(notesSaveTask, NOTES_SAVE_DELAY_MS)
     }
 
+    override fun onNotepadFocus() {
+        if (!notepadOpen || notepadFocused) return
+        // Back to the note from the app: finish the word in the app first, then type into the note.
+        commitWord()
+        resetState()
+        spaceTapAt = 0L
+        autoSpace = false
+        notepadFocused = true
+        notepadView?.setFocused(true)
+        if (caseMode == CaseMode.CAP_NEXT) caseMode = CaseMode.LOWER
+        updateAutoCap()
+        refreshUi()
+    }
+
+    /** A tap put the cursor in the note: a dictionary word under it comes back as the word being typed, as in the app. */
+    override fun onNotepadTapped() {
+        val np = notepadView ?: return
+        if (!notepadOpen || !notepadFocused || composing) return
+        if (!settings.tapReopen || fullKeyboard || emojiOpen || mode != InputMode.PREDICTIVE) return
+        if (reopenWordAtCursor(np.cursor())) refreshUi()
+    }
+
     override fun onNotepadInsert(text: String) {
         if (text.isEmpty()) return
         commitWord()
         spaceTapAt = 0L
         autoSpace = false
+        appSelectionQuietUntil = SystemClock.uptimeMillis() + APP_SELECTION_QUIET_MS
         appConnection()?.commitText(text, 1)
     }
 
@@ -866,7 +918,7 @@ class KeyboardService :
         commitWord()
         if (fullKeyboard || mode == InputMode.MULTI_TAP) fixContraction()
         if (fullKeyboard) learnTrailingWord() // the full keyboard has no strip, so typed words are learned as they are finished
-        if (notepadOpen) {
+        if (notepadOpen && notepadFocused) {
             // In the notepad, Enter is a new line (not the app's Go or Send).
             currentInputConnection?.commitText("\n", 1)
             if (caseMode == CaseMode.CAP_NEXT) caseMode = CaseMode.LOWER
@@ -1426,6 +1478,7 @@ class KeyboardService :
         val PREV_WORD = Regex("([A-Za-z']+) $")
         const val SAVE_DELAY_MS = 4000L
         const val NOTES_SAVE_DELAY_MS = 1500L
+        const val APP_SELECTION_QUIET_MS = 600L
         const val KEY_PUBLISHED_LANGUAGE = "published_language"
         const val DOUBLE_SPACE_MS = 500L
 
