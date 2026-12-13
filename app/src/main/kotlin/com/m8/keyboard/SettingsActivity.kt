@@ -19,6 +19,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import predictive.SpellingRegion
+import predictive.NotesText
 import predictive.UserData
 
 private const val WRAP = ViewGroup.LayoutParams.WRAP_CONTENT
@@ -201,16 +202,16 @@ class SettingsActivity : ThemedScreen() {
         wordsCard.addView(label("Back up and restore"))
         wordsCard.addView(
             hint(
-                "Save your learned words to a text file, to keep safe or move to another phone. Restore can merge a backup " +
-                    "into what you have now, or replace it.",
+                "Save your learned words and your notepad notes to a text file, to keep safe or move to another phone. " +
+                    "Restore can merge a backup into what you have now, or replace it.",
             ).apply { setPadding(0, 0, 0, dp(4)) },
         )
         wordsCard.addView(
-            button("Back up learned words", action = true) { startBackup() },
+            button("Back up words and notes", action = true) { startBackup() },
             LinearLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(6) },
         )
         wordsCard.addView(
-            button("Restore learned words", action = false) { askHowToRestore() },
+            button("Restore words and notes", action = false) { askHowToRestore() },
             LinearLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(10) },
         )
         wordsCard.addView(
@@ -276,26 +277,27 @@ class SettingsActivity : ThemedScreen() {
     // ---- Back up and restore the learned words (a plain text file, chosen with the system file picker) ----
 
     private fun startBackup() {
-        if (UserDataStore(this).current().isEmpty) {
-            Toast.makeText(this, "Nothing learned yet, so there is nothing to back up", Toast.LENGTH_LONG).show()
+        if (UserDataStore(this).current().isEmpty && NotesStore(this).currentNotes().isEmpty()) {
+            Toast.makeText(this, "Nothing learned or written yet, so there is nothing to back up", Toast.LENGTH_LONG).show()
             return
         }
         val stamp = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
         val intent = Intent(Intent.ACTION_CREATE_DOCUMENT)
             .addCategory(Intent.CATEGORY_OPENABLE)
             .setType("text/plain")
-            .putExtra(Intent.EXTRA_TITLE, "txtm8-learned-words-$stamp.txt")
+            .putExtra(Intent.EXTRA_TITLE, "txtm8-backup-$stamp.txt")
         launchPicker(intent, REQUEST_BACKUP)
     }
 
     /** Asks whether the backup should be merged into the current words or replace them, then lets the user pick the file. */
     private fun askHowToRestore() {
         AlertDialog.Builder(this, AlertDialog.THEME_DEVICE_DEFAULT_DARK)
-            .setTitle("Restore learned words")
+            .setTitle("Restore words and notes")
             .setMessage(
-                "Merge adds the backup to your current words. Nothing you have learned since is lost, and a word in both " +
-                    "keeps its higher count.\n\n" +
-                    "Replace wipes your current words and uses only the backup, so words learned since the backup are lost.",
+                "Merge adds the backup to your current words and notes. Nothing you have learned or written since is lost, " +
+                    "and a word in both keeps its higher count.\n\n" +
+                    "Replace wipes your current words and uses only the backup, so words learned since the backup are lost. " +
+                    "Notepad notes are replaced only if the backup has some.",
             )
             .setPositiveButton("Merge") { _, _ -> pickBackupFile(merge = true) }
             .setNegativeButton("Replace") { _, _ -> pickBackupFile(merge = false) }
@@ -334,14 +336,19 @@ class SettingsActivity : ThemedScreen() {
 
     private fun writeBackup(uri: Uri) {
         val learned = UserDataStore(this).current() // read now, so the file holds what was saved up to this moment
-        if (learned.isEmpty) {
-            Toast.makeText(this, "Nothing learned yet, so there is nothing to back up", Toast.LENGTH_LONG).show()
+        val notes = NotesStore(this).currentNotes()
+        if (learned.isEmpty && notes.isEmpty()) {
+            Toast.makeText(this, "Nothing learned or written yet, so there is nothing to back up", Toast.LENGTH_LONG).show()
             return
         }
         try {
             val out = contentResolver.openOutputStream(uri, "wt") ?: throw java.io.IOException("no stream")
-            out.use { it.write(learned.toText(withHeader = true).toByteArray(Charsets.UTF_8)) }
-            Toast.makeText(this, "Backed up ${describe(learned)}", Toast.LENGTH_LONG).show()
+            var text = learned.toText(withHeader = true)
+            if (notes.isNotEmpty()) {
+                text += "# N = a notepad note (line breaks written as \\n).\n" + NotesText.toLines(notes)
+            }
+            out.use { it.write(text.toByteArray(Charsets.UTF_8)) }
+            Toast.makeText(this, "Backed up ${describe(learned, notes)}", Toast.LENGTH_LONG).show()
         } catch (e: Exception) {
             Toast.makeText(this, "Could not save the backup there", Toast.LENGTH_LONG).show()
         }
@@ -350,33 +357,41 @@ class SettingsActivity : ThemedScreen() {
     private fun readBackupAndRestore(uri: Uri) {
         val text = readSmallText(uri)
         val backup = if (text == null) null else UserData.parse(text)
-        if (backup == null || backup.isEmpty) {
-            Toast.makeText(this, "That file is not a TXTM8 learned words backup", Toast.LENGTH_LONG).show()
+        val notes = if (text == null) emptyList() else NotesText.parse(text)
+        if (backup == null || (backup.isEmpty && notes.isEmpty())) {
+            Toast.makeText(this, "That file is not a TXTM8 backup", Toast.LENGTH_LONG).show()
             return
         }
         if (restoreMerges) {
-            applyRestore(backup, merge = true)
+            applyRestore(backup, notes, merge = true)
         } else {
             AlertDialog.Builder(this, AlertDialog.THEME_DEVICE_DEFAULT_DARK)
-                .setTitle("Replace your learned words?")
-                .setMessage("Your current words will be wiped and replaced with the backup, which has ${describe(backup)}.")
-                .setPositiveButton("Replace") { _, _ -> applyRestore(backup, merge = false) }
+                .setTitle("Replace your words and notes?")
+                .setMessage("What the backup holds will replace what you have now. The backup has ${describe(backup, notes)}.")
+                .setPositiveButton("Replace") { _, _ -> applyRestore(backup, notes, merge = false) }
                 .setNegativeButton("Cancel", null)
                 .show()
         }
     }
 
-    private fun applyRestore(backup: UserData, merge: Boolean) {
+    private fun applyRestore(backup: UserData, notes: List<String>, merge: Boolean) {
         val store = UserDataStore(this)
-        store.replaceWith(if (merge) UserData.merge(store.current(), backup) else backup)
-        // Tells the keyboard to read the saved words again the next time it opens, the same as Clear learned words does.
-        prefs.edit().putLong(KeyboardSettings.KEY_CLEAR_TOKEN, System.currentTimeMillis()).apply()
-        val result = store.current()
-        Toast.makeText(this, (if (merge) "Merged. You now have " else "Restored ") + describe(result), Toast.LENGTH_LONG).show()
+        if (!backup.isEmpty) { // a backup with only notes leaves the learned words alone
+            store.replaceWith(if (merge) UserData.merge(store.current(), backup) else backup)
+            // Tells the keyboard to read the saved words again the next time it opens, the same as Clear learned words does.
+            prefs.edit().putLong(KeyboardSettings.KEY_CLEAR_TOKEN, System.currentTimeMillis()).apply()
+        }
+        val notesStore = NotesStore(this)
+        if (notes.isNotEmpty()) { // the keyboard reads the notes each time the notepad opens
+            notesStore.replaceWith(if (merge) NotesText.merge(notesStore.currentNotes(), notes) else notes)
+        }
+        Toast.makeText(this, (if (merge) "Merged. You now have " else "Restored ") + describe(store.current(), notesStore.currentNotes()), Toast.LENGTH_LONG).show()
     }
 
-    private fun describe(d: UserData): String =
-        "${d.words.size} " + (if (d.words.size == 1) "word" else "words") + " and ${d.pairs.size} word " + (if (d.pairs.size == 1) "pair" else "pairs")
+    private fun describe(d: UserData, notes: List<String> = emptyList()): String {
+        val words = "${d.words.size} " + (if (d.words.size == 1) "word" else "words") + " and ${d.pairs.size} word " + (if (d.pairs.size == 1) "pair" else "pairs")
+        return if (notes.isEmpty()) words else words + " and ${notes.size} " + (if (notes.size == 1) "note" else "notes")
+    }
 
     /** The file's text, or null if it cannot be read or is too large to be a backup. */
     private fun readSmallText(uri: Uri): String? = try {

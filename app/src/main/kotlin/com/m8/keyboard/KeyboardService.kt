@@ -14,11 +14,13 @@ import android.os.SystemClock
 import android.text.InputType
 import android.view.KeyEvent
 import android.view.View
+import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.ExtractedTextRequest
 import android.view.inputmethod.InputMethodManager
 import android.view.inputmethod.InputMethodSubtype
 import android.view.inputmethod.InputConnection
+import android.widget.LinearLayout
 import android.widget.Toast
 import java.util.concurrent.Callable
 import java.util.concurrent.Executors
@@ -52,7 +54,8 @@ class KeyboardService :
     InputMethodService(),
     NumberPadView.Listener,
     QwertyKeypadView.Listener,
-    EmojiKeyboardView.Listener {
+    EmojiKeyboardView.Listener,
+    NotepadView.Listener {
 
     private enum class CaseMode { LOWER, CAP_NEXT, UPPER }
     private enum class InputMode { PREDICTIVE, MULTI_TAP }
@@ -87,6 +90,14 @@ class KeyboardService :
     private var qwertyView: QwertyKeypadView? = null
     private var emojiView: EmojiKeyboardView? = null
     private var shownView: View? = null
+    private var host: LinearLayout? = null  // holds the notepad (when open) above the keyboard view
+
+    // the notepad: while it is open the keyboard types into it instead of the app (see getCurrentInputConnection)
+    private var notepadView: NotepadView? = null
+    private var notepadOpen = false
+    private var notesDirty = false
+    private val notesStore by lazy { NotesStore(this) }
+    private val notesSaveTask = Runnable { saveNotesNow() }
 
     private var emojiOpen = false       // the emoji page is showing (over either layout)
     private var fullKeyboard = false    // QWERTY layout showing
@@ -141,6 +152,7 @@ class KeyboardService :
         uiHandler.removeCallbacks(mtTimeout)
         uiHandler.removeCallbacks(saveTask)
         saveNow()
+        saveNotesNow()
         // Let a save that is still queued or running finish before the service goes (it is a small file).
         loader.shutdown()
         try {
@@ -222,14 +234,38 @@ class KeyboardService :
     override fun onCreateInputView(): View {
         val v = currentView()
         shownView = v
+        val h = LinearLayout(this)
+        h.orientation = LinearLayout.VERTICAL
+        detach(v)
+        h.addView(v, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+        val np = notepadView
+        if (notepadOpen && np != null) {
+            detach(np)
+            h.addView(np, 0, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+        }
+        host = h
         refreshUi()
-        return v
+        return h
     }
+
+    private fun detach(v: View) {
+        (v.parent as? ViewGroup)?.removeView(v)
+    }
+
+    /** The notepad, while it is open, takes everything the keyboard types; otherwise it is the app's text field. */
+    override fun getCurrentInputConnection(): InputConnection? {
+        val np = notepadView
+        return if (notepadOpen && np != null) np.connection else super.getCurrentInputConnection()
+    }
+
+    /** The app's own text field, even while the notepad is open. */
+    private fun appConnection(): InputConnection? = super.getCurrentInputConnection()
 
     override fun onEvaluateFullscreenMode(): Boolean = false
 
     override fun onStartInputView(info: EditorInfo, restarting: Boolean) {
         super.onStartInputView(info, restarting)
+        if (!restarting) closeNotepad() // a new text field: the notepad closes (its notes are saved)
         resetState()
         reloadSettings()
         sessionOrNull?.learning = settings.learnWords
@@ -255,6 +291,7 @@ class KeyboardService :
     }
 
     override fun onFinishInput() {
+        closeNotepad()
         commitWord()
         saveNow()
         super.onFinishInput()
@@ -269,6 +306,7 @@ class KeyboardService :
         candidatesEnd: Int,
     ) {
         super.onUpdateSelection(oldSelStart, oldSelEnd, newSelStart, newSelEnd, candidatesStart, candidatesEnd)
+        if (notepadOpen) return // the app's cursor is not the one being typed at
         val busy = composing || mtKey != null
         if (busy && candidatesEnd >= 0 && (newSelStart != candidatesEnd || newSelEnd != candidatesEnd)) {
             // The cursor moved away from our word: drop our state.
@@ -304,7 +342,14 @@ class KeyboardService :
     private fun showView() {
         val v = currentView()
         if (shownView !== v) {
-            setInputView(v)
+            val h = host
+            if (h == null) {
+                setInputView(v)
+            } else {
+                shownView?.let { h.removeView(it) }
+                detach(v)
+                h.addView(v, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+            }
             shownView = v
         }
     }
@@ -317,6 +362,8 @@ class KeyboardService :
             // A changed default applies at once; otherwise a layout or mode chosen while typing is kept.
             if (s.defaultQwerty != settings.defaultQwerty) userFull = s.defaultQwerty
             if (s.startMode != settings.startMode) userMode = startModeOf(s)
+            closeNotepad() // it is drawn in the old theme; opening it again builds it afresh
+            notepadView = null
             settings = s
             kbTheme = th
             publishLanguage()
@@ -444,6 +491,17 @@ class KeyboardService :
         refreshUi()
     }
 
+    /** The 0 key held for twice the time it takes to type a 0: opens the notepad. */
+    override fun onKeypadZeroHeld() {
+        if (digitsOnly || notepadOpen || emojiOpen) return
+        // Holding the key typed a 0 first (see onKeypadLongKey); take it back.
+        val app = appConnection()
+        if (app?.getTextBeforeCursor(1, 0)?.toString() == "0") app.deleteSurroundingText(1, 0)
+        openNotepad()
+    }
+
+    override fun onKeypadNotepad() = openNotepad()
+
     override fun onKeypadEnter() = doEnter()
 
     override fun onKeypadCursorMove(steps: Int, startDirection: Int) {
@@ -562,6 +620,85 @@ class KeyboardService :
     override fun onQwertyPad() = switchLayout(false)
 
     override fun onQwertyEmoji() = openEmoji()
+
+    override fun onQwertyNotepad() = openNotepad()
+
+    // ---------------------------------------------------------------- notepad
+
+    private fun openNotepad() {
+        if (digitsOnly || notepadOpen) return
+        commitWord()
+        spaceTapAt = 0L
+        autoSpace = false
+        resetState()
+        val np = notepadView ?: NotepadView(this, this, settings, kbTheme).also { notepadView = it }
+        np.load(notesStore.load())
+        notesDirty = false
+        host?.let { h ->
+            detach(np)
+            h.addView(np, 0, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+        }
+        notepadOpen = true
+        padView?.showSymbols(false)
+        if (caseMode == CaseMode.CAP_NEXT) caseMode = CaseMode.LOWER
+        updateAutoCap()
+        refreshUi()
+    }
+
+    private fun closeNotepad() {
+        if (!notepadOpen) return
+        commitWord() // into the notepad: it is still the current connection
+        resetState()
+        saveNotesNow()
+        notepadOpen = false
+        notepadView?.let { host?.removeView(it) }
+        spaceTapAt = 0L
+        autoSpace = false
+        if (caseMode == CaseMode.CAP_NEXT) caseMode = CaseMode.LOWER
+        updateAutoCap()
+        refreshUi()
+    }
+
+    /** Writes the notes if they changed. The text is built here, on the main thread; the file write is on the background thread. */
+    private fun saveNotesNow() {
+        uiHandler.removeCallbacks(notesSaveTask)
+        if (!notesDirty) return
+        val np = notepadView ?: return
+        notesDirty = false
+        val state = np.state()
+        val text = notesStore.encode(state.notes, state.active)
+        if (loader.isShutdown) notesStore.write(text) else loader.execute { notesStore.write(text) }
+    }
+
+    override fun onNotepadBeforeChange() {
+        commitWord()
+        spaceTapAt = 0L
+        autoSpace = false
+    }
+
+    override fun onNotepadMoved() {
+        spaceTapAt = 0L
+        autoSpace = false
+        if (caseMode == CaseMode.CAP_NEXT) caseMode = CaseMode.LOWER
+        updateAutoCap()
+        refreshUi()
+    }
+
+    override fun onNotepadEdited() {
+        notesDirty = true
+        uiHandler.removeCallbacks(notesSaveTask)
+        uiHandler.postDelayed(notesSaveTask, NOTES_SAVE_DELAY_MS)
+    }
+
+    override fun onNotepadInsert(text: String) {
+        if (text.isEmpty()) return
+        commitWord()
+        spaceTapAt = 0L
+        autoSpace = false
+        appConnection()?.commitText(text, 1)
+    }
+
+    override fun onNotepadHide() = closeNotepad()
 
     // ---------------------------------------------------------------- emoji page events
 
@@ -729,6 +866,14 @@ class KeyboardService :
         commitWord()
         if (fullKeyboard || mode == InputMode.MULTI_TAP) fixContraction()
         if (fullKeyboard) learnTrailingWord() // the full keyboard has no strip, so typed words are learned as they are finished
+        if (notepadOpen) {
+            // In the notepad, Enter is a new line (not the app's Go or Send).
+            currentInputConnection?.commitText("\n", 1)
+            if (caseMode == CaseMode.CAP_NEXT) caseMode = CaseMode.LOWER
+            updateAutoCap()
+            refreshUi()
+            return
+        }
         val info = currentInputEditorInfo
         val ic = currentInputConnection
         if (info != null && ic != null) {
@@ -1280,6 +1425,7 @@ class KeyboardService :
         private const val TAP_QUIET_MS = 350L // a cursor move this soon after a key touch is our own typing, not a tap
         val PREV_WORD = Regex("([A-Za-z']+) $")
         const val SAVE_DELAY_MS = 4000L
+        const val NOTES_SAVE_DELAY_MS = 1500L
         const val KEY_PUBLISHED_LANGUAGE = "published_language"
         const val DOUBLE_SPACE_MS = 500L
 

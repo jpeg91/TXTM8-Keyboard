@@ -12,6 +12,7 @@ import android.text.style.RelativeSizeSpan
 import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
+import android.view.ViewConfiguration
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.HorizontalScrollView
@@ -49,6 +50,8 @@ class NumberPadView(
         fun onKeypadBackspaceSlideEnd(delete: Boolean)
         fun onKeypadBackspaceFlick()
         fun onKeypadOneHeld()
+        fun onKeypadZeroHeld()
+        fun onKeypadNotepad()
         fun onKeypadEnter()
         fun onKeypadCursorMove(steps: Int, startDirection: Int)
         fun onKeypadPaste()
@@ -158,7 +161,15 @@ class NumberPadView(
                 if (k == '#') hashKey = key
                 if (k in '2'..'9') letterKeys.add(Pair(key, k))
                 // Slide along the space key to move the cursor.
-                if (k == '0') key.setOnTouchListener(SpaceSlideTouch(settings) { steps, dir -> listener.onKeypadCursorMove(steps, dir) })
+                // Keep holding 0 for twice as long as it takes to type a 0, and the notepad opens.
+                if (k == '0') {
+                    key.setOnTouchListener(
+                        ChainedTouch(
+                            SpaceSlideTouch(settings) { steps, dir -> listener.onKeypadCursorMove(steps, dir) },
+                            HoldOpenTouch(ViewConfiguration.getLongPressTimeout().toLong()) { listener.onKeypadZeroHeld() },
+                        ),
+                    )
+                }
                 // Keep holding 1 after it has typed a 1, and the symbol page opens.
                 if (k == '1') key.setOnTouchListener(LongerHoldTouch(ONE_HOLD_EXTRA_MS) { listener.onKeypadOneHeld() })
                 r.addView(key, keyParams())
@@ -199,6 +210,11 @@ class NumberPadView(
             settings.feedback(it)
             listener.onKeypadSettings()
         }
+        val notepad = makeKey(caps("notes"), 13f)
+        notepad.setOnClickListener {
+            settings.feedback(it)
+            listener.onKeypadNotepad()
+        }
         val space = makeKey(caps("space"), 16f)
         space.setOnClickListener {
             settings.feedback(it)
@@ -207,6 +223,7 @@ class NumberPadView(
         bottom.addView(back, keyParams(1f))
         bottom.addView(emoji, keyParams(1f))
         bottom.addView(gear, keyParams(1f))
+        bottom.addView(notepad, keyParams(1f))
         bottom.addView(space, keyParams(2f))
         symbolPanel.addView(bottom, LinearLayout.LayoutParams(MATCH, WRAP))
         addView(symbolPanel, LinearLayout.LayoutParams(MATCH, WRAP))
