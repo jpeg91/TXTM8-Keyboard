@@ -1,4 +1,4 @@
-horns// app/src/main/kotlin/com/m8/keyboard/NotepadView.kt
+// app/src/main/kotlin/com/m8/keyboard/NotepadView.kt
 package com.m8.keyboard
 
 import android.content.Context
